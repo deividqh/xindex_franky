@@ -371,7 +371,9 @@ class Sdata():
         except Exception as e:
             return ''
         finally:
-            return big_color
+            pass
+
+        return big_color
 
     @staticmethod
     def obtener_tamaño_terminal():
@@ -411,25 +413,25 @@ class Sdata():
                 input("\n--- Presiona Enter para continuar ---\n")
 
 class StringTo():
-    """ 
-    Clase Estática que usa expresiones regulares para validar patrones:
-    Tb es convertidor de tipo int, float, str, date(aun no).
-    Tb tiene funciones utiles con listas y diccionarios.
+    
+    # Clase Estática que usa expresiones regulares para validar patrones:
+    # Tb es convertidor de tipo int, float, str, date(aun no).
+    # Tb tiene funciones utiles con listas y diccionarios.
 
-    partirDNI()       => r"^(\d{8})[-.\s]?([a-zA-Z])$"
-    esMail()          => r'^(\w+)@(\w+)$'
-    esIPValida()      => r'^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])$'
-    partirIP()        => r'^([0-9]{1,3})\.([0-9]{1,3})\.([0-9]{1,3})\.([0-9]{1,3})$'
-    estaEnLista()     => Valida si un elemento está en una lista pasada como argumento.
-    esInt()           => r'^-?\d+$'
-    esFrase()         => r'^[da-zA-Z]+$'
-    esFloat()         => r"^[+-]?(\d*\.\d+|\d+\.\d*|\d+)$"
-    copyDict() copyList() => lo dejo pq ya está hecho, pero se sustituye por: 
-        dicc2=dicc1.copy() 
-        dicc2=dict(dicc1)
-    copyList() => lo dejo pq ya está hecho, pero se sustituye por: 
-        list2=list(list1)
-    """
+    # partirDNI()       => r"^(\d{8})[-.\s]?([a-zA-Z])$"
+    # esMail()          => r'^(\w+)@(\w+)$'
+    # esIPValida()      => r'^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])$'
+    # partirIP()        => r'^([0-9]{1,3})\.([0-9]{1,3})\.([0-9]{1,3})\.([0-9]{1,3})$'
+    # estaEnLista()     => Valida si un elemento está en una lista pasada como argumento.
+    # esInt()           => r'^-?\d+$'
+    # esFrase()         => r'^[da-zA-Z]+$'
+    # esFloat()         => r"^[+-]?(\d*\.\d+|\d+\.\d*|\d+)$"
+    # copyDict() copyList() => lo dejo pq ya está hecho, pero se sustituye por: 
+    #     dicc2=dicc1.copy() 
+    #     dicc2=dict(dicc1)
+    # copyList() => lo dejo pq ya está hecho, pero se sustituye por: 
+    #     list2=list(list1)
+    
     def __init__(self):
         """ 
         Constructor: 

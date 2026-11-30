@@ -89,7 +89,9 @@ class SttS():
             print(f"Error Grave set_dicc_columnas_min::: {e}")
             return None, None
         finally:
-            return SttS._min_ln , SttS._min_nl
+            pass
+        
+        return SttS._min_ln , SttS._min_nl
     #  [dicc1] ==> 'A':0, 'B':1, ... 'AZ':702  |  [dicc2] ==>   0:'A', 1:'B', ... 702:'AZ'
 
     @staticmethod
@@ -113,7 +115,8 @@ class SttS():
             return None, None
         
         finally:
-            return SttS._may_ln , SttS._may_nl 
+            pass
+        return SttS._may_ln , SttS._may_nl 
 
     # Convierte una cadena del tipo 20x15 en (20,15)   ó   A:13 en (A,13)
     @staticmethod
@@ -148,7 +151,9 @@ class SttS():
             print(f"Error::: desata_binomio::: {e}")
             return None, None
         finally:
-            return primer_binomio, segundo_binomio
+            pass
+
+        return primer_binomio, segundo_binomio
 
     # VALIDA UNA FILA ENTRE DOS VALORES POSIBLES FROM Y TO ________________
     @staticmethod
@@ -291,7 +296,9 @@ class SttS():
         except Exception as e:
             return None
         finally:
-            return lst_retorno
+            pass
+
+        return lst_retorno
 
     # 'frase ejemplo' en 'f r a s e  E j e m p l o' 
     @staticmethod
@@ -306,7 +313,9 @@ class SttS():
         except Exception as e:
             return frase
         finally:
-            return ' '.join(lista_caracteres)
+            pass
+
+        return ' '.join(lista_caracteres)
     
     # ENTRA UNA CELDA (C:2) Y DEVUELVO   3 , 2 . HACE VALIDACIONES DE TIPO
     @staticmethod
@@ -329,7 +338,9 @@ class SttS():
             print(f'Error en num_col_by_celda{e}')
             return None, None
         finally:
-            return abs(fila), abs(columna)        
+            pass
+
+        return abs(fila), abs(columna)        
 
     # ENTRA UNA fila y columna (3 , 2) y devuelvo una celda (C:2)
     @staticmethod
@@ -2543,7 +2554,9 @@ class Tablero(Rango):
             print(f'{e}')
             return None
         finally:
-            return True
+            pass
+
+        return True
 
     # ███████████████████████████████████████████████████████████████████████████████████
     # - C R E A R   R A N G O  - 
