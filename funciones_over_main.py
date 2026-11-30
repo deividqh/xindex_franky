@@ -17,12 +17,19 @@ def montañas():
     SD = Sdata.get_data(key_dict='cont', tipo=str, msg_entrada='INTRO Continente: ', permite_nulo=False)
     print(f'Introducido {SD["cont"]} ')
 
-def continentes():
+def continentes(what_continente=None):
     print("\n✅ Contientes.")
+    if what_continente:
+        print(f'Introducido {what_continente} ')
+
 
 def alta_edad():
     print("\n✅ Alta Edad Media.")
 
 def baja_edad():
     print("\n✅ Baja Edad Media.")
+
+def guerra_mundial(what_war):
+    print(f"\n✅ {what_war}ª Guerra Mundial.")
+    
 

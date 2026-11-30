@@ -21,19 +21,13 @@ def main():
     Menu1 = The_X_Men.addX(titulo='Menu1', padre=None , ipadre=None, 
                     lst_items = [   
                         ("Historia" , None), 
-                        ("Matematicas" , None),
                         ("Geografia" ,  None) ,
                         ] )
     # ■                                    
     The_X_Men.addX( titulo='sub-hist' , padre='Menu1'  , ipadre="Historia" , 
                     lst_items = [   ("Historia Medieval" , None) , 
-                                    ("2ª Guerra Mundial", None ) , 
+                                    ("Guerra Mundial", None ) , 
                                     ("Guerra Civil Española" , None ) 
-                                    ] )    
-    The_X_Men.addX( titulo='sub-mates', padre='Menu1'  , ipadre='Matematicas' , 
-                    lst_items = [   ("Teorema de Pitagoras", OVER.pitagoras) , 
-                                    ("Teorema de Tales" ,  OVER.tales) ,
-                                    ("Logaritmos" ,  None) ,
                                     ] )    
     The_X_Men.addX( titulo='sub-geograf', padre='Menu1' , ipadre='Geografia' , 
                     lst_items = [   ("Oceanos",  OVER.oceanos) , 
@@ -41,9 +35,22 @@ def main():
                                     ("Continentes" , OVER.continentes) ,
                                     ] )    
     # ■ ■                                    
-    The_X_Men.addX( titulo='sub-histII', padre='sub-hist' , ipadre="Historia Medieval" , 
+    The_X_Men.addX( titulo='sub-hist_I', padre='sub-hist' , ipadre="Historia Medieval" , 
                     lst_items = [   ("Alta Edad Media",  OVER.alta_edad) , 
                                     ("Baja Edad Media" ,  OVER.baja_edad) , 
+                                    ] )    
+    # Le puedo pasar parametros con la funcion lambda:
+    The_X_Men.addX( titulo='sub-hist_II', padre='sub-hist' , ipadre="Guerra Mundial" , 
+                    lst_items = [   ("Primera Guerra Mundial", lambda: OVER.guerra_mundial(1)) , 
+                                    ("Segunda Guerra Mundial", lambda: OVER.guerra_mundial(2)) , 
+                                    ] )    
+    
+    The_X_Men.addX( titulo='sub-geograf_I', padre='sub-geograf' , ipadre="Continentes" , 
+                    lst_items = [   ("Africa", lambda: OVER.continentes("Africa")) , 
+                                    ("America", lambda: OVER.continentes("America")) , 
+                                    ("Asia", lambda: OVER.continentes("Asia")) , 
+                                    ("Europa", lambda: OVER.continentes("Europa")) , 
+                                    ("Oceania", lambda: OVER.continentes("Oceania")) , 
                                     ] )    
     
     # ■ AÑADE Y CONFIGURA - es el camino largo... o por partes.

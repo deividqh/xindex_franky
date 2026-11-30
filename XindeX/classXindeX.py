@@ -789,9 +789,9 @@ class XindeX(MenuDvd):
 
         if self.F_RANK_Y_DEF.head:
             if self.b_mode_all == True: 
-                self.F_RANK_Y_DEF.head.push(data_push =['  ', " ■  Se ejecutan Padres e Hijos"], celda_inicio=self.DICC_CELDA['definiciones'] , b_lineal=True)
+                self.F_RANK_Y_DEF.head.push(data_push =['  ', " ■  Se ejecutan Padres(D) e Hijos(X)"], celda_inicio=self.DICC_CELDA['definiciones'] , b_lineal=True)
             else:
-                self.F_RANK_Y_DEF.head.push(data_push =['  ', " ■  Sólo se ejecutan los Hijos"], celda_inicio=self.DICC_CELDA['definiciones'], b_lineal=True)
+                self.F_RANK_Y_DEF.head.push(data_push =['  ', " ■  Sólo se ejecutan los Hijos(X)"], celda_inicio=self.DICC_CELDA['definiciones'], b_lineal=True)
 
         lst_max_columnas = self.F_RANK_Y_DEF.get_lst_max_columnas()
         if not lst_max_columnas: return None
