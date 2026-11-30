@@ -88,7 +88,9 @@ class Sdata():
             print(e)
             return None
         finally:
-            return True
+            pass
+
+        return True
 
     @staticmethod
     def reset_valores_bydef():
@@ -619,19 +621,18 @@ class StringTo():
     
     @staticmethod
     def esFloat(cadena):
-        """ 
-        Def: valida si se pasa un float
-        ^[+-]?: Opcionalmente permite un signo + o - al inicio.
-        \d*\.\d+: Opcionalmente dígitos antes del punto, pero al menos uno después del punto (ej. .5 o 0.123)
-        \d+\.\d*: Al menos un dígito antes del punto y opcionalmente dígitos después (ej. 5.)
-        \d+: Solo dígitos, por si deseas considerar números enteros como válidos (ej. 3)
+        
+        # Def: valida si se pasa un float
+        # ^[+-]?: Opcionalmente permite un signo + o - al inicio.
+        # \d*\.\d+: Opcionalmente dígitos antes del punto, pero al menos uno después del punto (ej. .5 o 0.123)
+        # \d+\.\d*: Al menos un dígito antes del punto y opcionalmente dígitos después (ej. 5.)
+        # \d+: Solo dígitos, por si deseas considerar números enteros como válidos (ej. 3)
 
-        Ejemplo: 
-            peso = StringTo.esFloat(peso)
-            if StringTo.estaEnLista(sexo, ['H', 'M']): pass
+        # Ejemplo: 
+        #     peso = StringTo.esFloat(peso)
+        #     if StringTo.estaEnLista(sexo, ['H', 'M']): pass
+       
 
-                
-        """
         patron = r"^[+-]?(\d*\.\d+|\d+\.\d*|\d+)$"
         num = re.match(patron, cadena)
         return float(cadena) if num else False
