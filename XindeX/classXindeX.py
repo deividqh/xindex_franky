@@ -189,8 +189,8 @@ class XindeX(MenuDvd):
         """ ■■ Crea un Menu Principal y gestiona una lista de Menus Secundarios que dependen del principal por su configuración Genética.
         [tipo_index]  ►'1' = Numerico(byDef)  ►'a' = Alfabetico Min  ►'A' = Alfabetico May  ►'A1', '1A', a1, 1a = Mixto
                       OR en Modo CTE ► TIPEX.NUMERIC = 0 | TIPEX.ALF_MAX = 10 | TIPEX.ALF_MIN = 20 | TIPEX.MIXTO = 15
-        [b_mode_all] (bool)   ► True  ::: Solo se ejecutan ( o solo es OPCION-VALIDA) los subMenus Finales (no padres) 
-                              ► False ::: Se ejecuta ( o solo es opcion valida) tanto padres como hijos.
+        [b_mode_all] (bool)   ► True  ::: Solo se ejecutan los subMenus hijo.
+                              ► False ::: Se ejecuta tanto directorios como hijos.
         
         [b_loop] (bool)       ► True  ::: SALES DEL MENÚ INTRODUCIENDO '<<<' 
                               ► False ::: SE PRESENTA EL MENU 1 VEZ Y SALE A MAIN.
@@ -2261,8 +2261,8 @@ class Over_Main(XindeX):
         txt += ENE + f'\t • Mixto May: A1, 1A'  
         txt += ENE + f'\t • Mixto Min: a1, 1a'  
         txt += ENE + f'[{Fore.GREEN}b_mode_all{Fore.RESET}] (bool)'  
-        txt += ENE + f'\t • True: (byDef) Solo se ejecutan (o solo es opcion valida) los subMenus Finales (no padres). '  
-        txt += ENE + f'\t • False: Se ejecuta (solo los que son opcion valida) todo lo que no sea None en func.'  
+        txt += ENE + f'\t • True: (byDef) Solo se ejecutan los terminales que son hijos de un padre. (DIRECTORY)'  
+        txt += ENE + f'\t • False: Se ejecutan tanto directorios como hijos.'  
         txt += ENE + f'[{Fore.GREEN}b_loop{Fore.RESET}] (bool)        '  
         txt += ENE + f'\t • True: (byDef) Ejecuta Items del XindeX y solo sale por {Fore.GREEN}<<<{Fore.RESET}'  
         txt += ENE + f'\t • False: Solo ejecutamos una vez y retorna respuesta'  

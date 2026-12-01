@@ -10,18 +10,10 @@ def tales():
     print("\n✅ Tales.")
 
 def oceanos():
-    print("\n✅ Oceanos.")
+    print("\n✅ Rios de España.")
 
 def montañas():
-    # Ejemplo de uso de Sdata
-    SD = Sdata.get_data(key_dict='cont', tipo=str, msg_entrada='INTRO Continente: ', permite_nulo=False)
-    print(f'Introducido {SD["cont"]} ')
-
-def continentes(what_continente=None):
-    print("\n✅ Contientes.")
-    if what_continente:
-        print(f'Introducido {what_continente} ')
-
+    print("\n✅ Sistemas Montañosos.")
 
 def alta_edad():
     print("\n✅ Alta Edad Media.")
