@@ -3,7 +3,7 @@ import re
 from colorama import Fore, Style, init
 from .Franky import F_r_a_n_k_y
 # import pyfiglet                               # ■ LETRAS GRANDES.
-from .Sdata import Sdata     # Clase de complemento de Over_Main para cachar datos (permite NULL, valores por defecto, validacion de tipos...) por teclado.
+from .dato_seguro import Sdata     # Clase de complemento de Over_Main para cachar datos (permite NULL, valores por defecto, validacion de tipos...) por teclado.
 
 """ 
     VARIABLES GLOBALES Y CONSTANTES 
@@ -1801,12 +1801,18 @@ class Over_Main(XindeX):
             
             elif respuesta == '@':
                 sdata = Sdata.get_data(key_dict='S', tipo=str, msg_entrada='Nombre Estilo(franky/default/unicode/doble/vacio/moderno/elegante)', permite_nulo=False)
+                # ■ SI EL USUARIO CANCELA, CONSERVO EL ESTILO ACTUAL Y VUELVO AL MENU.
+                if sdata is None:
+                    return
                 self.F_RANK_Y.style(estilo=sdata['S'])
                 self.F_RANK_Y_DEF.style(estilo=sdata['S'])
                 print(f'::: Estilo Marco cambiado a {sdata["S"]} ::: ')
 
             elif respuesta == '$':
                 sdata = Sdata.get_data( key_dict='S', tipo=str, msg_entrada='Introduce color(■black ■red ■green ■yellow ■blue ■magenta ■cyan ■white ■lblack ■lred ■lgreen ■lyellow ■lblue ■lmagenta ■lcyan ■lwhite ■grey ■gray ■lgrey ■dgrey ■orange ■purple ■default ■reset ■none ■pink ■lime ■aqua)', permite_nulo=False)
+                # ■ SI EL USUARIO CANCELA, CONSERVO EL COLOR ACTUAL Y VUELVO AL MENU.
+                if sdata is None:
+                    return
                 # self.F_RANK_Y.style(color=sdata['S'])
                 # self.F_RANK_Y_DEF.style(color=sdata['S'])
 
@@ -2053,6 +2059,10 @@ class Over_Main(XindeX):
         ■ SALIDA: 
         """
         respuesta = Sdata.get_data(key_dict='S', tipo=str, msg_entrada='¿Estás seguro de que quieres detener todos los procesos? (s/n)', permite_nulo=False)
+        # ■ CANCELAR LA PREGUNTA NUNCA DEBE DETENER NINGUN PROCESO.
+        if respuesta is None:
+            print("Operación cancelada. No se detendrán los procesos.")
+            return
         if respuesta['S'].lower() != 's':
             print("Operación cancelada. No se detendrán los procesos.")
             return
@@ -2249,7 +2259,7 @@ class Over_Main(XindeX):
         txt += ENE + f'{Fore.BLUE}■ ■ ■ ■ ■ {Style.RESET_ALL} Imports Usados '  
         txt += ENE + f'from {Fore.YELLOW}classXindeX{Style.RESET_ALL} import {Fore.YELLOW}XindeX{Style.RESET_ALL}'  
         txt += ENE + f'from {Fore.YELLOW}classXindeX{Style.RESET_ALL} import {Fore.YELLOW}Over_Main{Style.RESET_ALL}'  
-        txt += ENE + f'from {Fore.YELLOW}Sdata{Style.RESET_ALL} import {Fore.YELLOW}Sdata{Style.RESET_ALL}'
+        txt += ENE + f'from {Fore.YELLOW}XindeX.dato_seguro{Style.RESET_ALL} import {Fore.YELLOW}Sdata{Style.RESET_ALL}'
         
         txt += ENE + f'\n{Fore.CYAN}■■■■■■■■■■■■■{Fore.RESET} PARAMETROS Over_Main'  
         txt += ENE + f'The_X_Men = {Fore.YELLOW}Over_Main{Fore.RESET}({Fore.GREEN}tipo_index{Fore.RESET} = a,{Fore.GREEN}b_mode_all{Fore.RESET} = True, {Fore.GREEN}b_loop{Fore.RESET} = True )'  
@@ -2295,7 +2305,7 @@ class Over_Main(XindeX):
 # 0 ■ ■ ■ ■ CREO UN ARCHIVO over_main.py y escribo en él el bloque de código siguiente 
 #           para crear un XindeX básico. 
 from XindeX.classXindeX import Over_Main       
-from XindeX.Sdata import Sdata  # ■ (OPCIONAL PERO RECOMENDADO) Para pedir datos Seguros al usuario .
+from XindeX.dato_seguro import Sdata  # ■ (OPCIONAL PERO RECOMENDADO) Para pedir datos Seguros al usuario .
     
 # 1 ■ ■ ■ ■ CREO LOS MENUS Y SUS FUNCIONES ASOCIADAS 
 Menu1 = The_X_Men.addX(titulo='menu_principal', padre=None , ipadre=None, 

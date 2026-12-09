@@ -1,65 +1,58 @@
-# ████████████████████████████████████████████ XINDEX 
-# DEF: CREA UN INDICE MULTINIVEL QUE EJECUTA LAS FUNCIONES ASOCIADAS A CADA MENU
-# ████████████████████████████████████████████ XINDEX 
+# ████████████████████████████████████████████ XINDEX
+# DEF: PUNTO DE ENTRADA UNICO PARA CUALQUIER ARCHIVO DE MENU
+# ████████████████████████████████████████████ XINDEX
 
-# ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-from XindeX.classXindeX import Over_Main        # ■ PADRE DE XINDEX CON ■ COLOR EN HEAD Y PIE  ■ BEGIN ** ■ LANZAR DEMONIO << >> ■ LANZA BACKGROUND => 
-# from XindeX.Sdata import Sdata                # ■ AYUDA PARA EL OVER-MAIN PARA PEDIR DATOS SEGUROS AL USUARIO
-from colorama import Fore, Style, init          # ■ COLORAMA PARA COLORES EN TERMINAL....por si se quiere usar colores para 'ayudas'
-# ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-import os                                       # SISTEMA OPERATIVO(PARA LIMPIAR LA TERMINAL)
-import multiprocessing                          # PARA PROCESOS EN BACKGROUND Y DEMONIOS
-# ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
-import funciones_over_main as OVER              # (Opt)FUNCIONES ASOCIADAS A LOS ITEMS DE LOS MENUS, SE DEFINEN EN ESTE ARCHIVO PARA SIMPLIFICAR LA LECTURA DE ESTE ARCHIVO PRINCIPAL Y PARA QUE LAS FUNCIONES PUEDAN ACCEDER AL OBJETO MENU PRINC
+from pathlib import Path
+import multiprocessing
+import os
 
-# ■ INSTANCIO EL OBJETO 
-The_X_Men = Over_Main(tipo_index='a', b_mode_all=True, b_loop=True )
+from XindeX.classXindeX import Over_Main
+from XindeX.prep_menu import ErrorMenu, PreparadorMenu
+import funciones_over_main as ACCIONES
 
-# ( Opt ) Tiene que haber un The_X_Men declarado global en funciones_over_main
-OVER.The_X_Men = The_X_Men
+
+# ■ CAMBIA SOLO ESTA RUTA PARA PROBAR OTRO MENU.
+# ARCHIVO_MENU = Path(__file__).resolve().with_name("menu.txt")
+ARCHIVO_MENU = Path(__file__).resolve().with_name("menu_interactivo.txt")
+
+# ■ PUEDES IMPORTAR CUALQUIER OTRO MODULO COMO ACCIONES.
+# ■ SI NO QUIERES USAR FUNCIONES, ELIMINA EL IMPORT Y USA: ACCIONES = None
+
 
 def main():
-    # ■- CREO LOS MENUS Y SUS FUNCIONES ASOCIADAS ▄▄▄▄▄▄▄▄▄▄▄▄
-    Menu1 = The_X_Men.addX(titulo='Menu1', padre=None , ipadre=None, 
-                    lst_items = [   
-                        ("Historia" , None), 
-                        ("Geografia de España" ,  None) ,
-                        ] )
-    # ■                                    
-    The_X_Men.addX( titulo='sub-hist' , padre='Menu1'  , ipadre="Historia" , 
-                    lst_items = [   ("Historia Medieval" , None) , 
-                                    ("Guerra Mundial", None ) , 
-                                    ("Guerra Civil Española" , None ) 
-                                    ] )    
-    The_X_Men.addX( titulo='sub-geograf', padre='Menu1' , ipadre='Geografia de España' , 
-                    lst_items = [   ("Rios de España",  OVER.oceanos) , 
-                                    ("Sistemas Montañosos" ,  OVER.montañas), 
-                                    ] )    
-    # ■ ■                                    
-    The_X_Men.addX( titulo='sub-hist_I', padre='sub-hist' , ipadre="Historia Medieval" , 
-                    lst_items = [   ("Alta Edad Media",  OVER.alta_edad) , 
-                                    ("Baja Edad Media" ,  OVER.baja_edad) , 
-                                    ] )    
-    # Le puedo pasar parametros con la funcion lambda:
-    The_X_Men.addX( titulo='sub-hist_II', padre='sub-hist' , ipadre="Guerra Mundial" , 
-                    lst_items = [   ("Primera Guerra Mundial", lambda: OVER.guerra_mundial(1)) , 
-                                    ("Segunda Guerra Mundial", lambda: OVER.guerra_mundial(2)) , 
-                                    ] )    
-    
-    # ■ AÑADE Y CONFIGURA - es el camino largo... o por partes.
-    # ■ ■ ■ FORMA LARGA Y MAS ANTIGUA.
-    # The_X_Men.add(titulo='subXindex', lst_items=[("Comunidades Autonomas",None),("Fiestas Populares",None), ])
-    # The_X_Men.config(titulo='subXindex' , suPadre='Menu 1' , indexInPadre='Geografia de España' )    
-    # ■■■■■■■■■■■
+    menu_principal = Over_Main(
+        tipo_index="a",
+        b_mode_all=True,
+        b_loop=True,
+    )
 
-    # ■ LLAMO A MYSTYCA PARA VISUALIZAR EL MENU ■
-    retorno = The_X_Men.mystyca( titulo='Menu1', head_datapush  = " XindeX - Over-Main " , pad_x=5 )
-    
-    # ■ RETORNO DE MYSTYCA 
+    if ACCIONES is not None:
+        ACCIONES.The_X_Men = menu_principal
+
+    preparador = PreparadorMenu(
+        ruta_menu=ARCHIVO_MENU,
+        xindex=menu_principal,
+        acciones=ACCIONES,
+        titulo_raiz="Menu",
+        pad_x=5,
+    )
+
+    try:
+        preparador.cargar_y_crear_menu()
+    except ErrorMenu as error:
+        # ■ DETENGO EL ARRANQUE SI LA CONFIGURACION NO ES SEGURA.
+        raise SystemExit(f"\nERROR AL CARGAR EL MENU\n{error}") from None
+
+    titulo_principal = preparador.seccion_principal
+    retorno = menu_principal.mystyca(
+        titulo=titulo_principal,
+        head_datapush=titulo_principal,
+        pad_x=5,
+    )
     print(f"■■■ THE END en main() ■■■ {retorno if retorno else 'Sin retorno'} ")
 
-# █■████████████████████--- INICIO ---████████████████████■█
+
 if __name__ == "__main__":
-    multiprocessing.freeze_support()    # PARA QUE FUNCIONE CORRECTAMENTE EN WINDOWS LA CREACION DE PROCESOS HIJOS (BACKGROUNDS O DEMONIOS)    
-    os.system('cls')                    
-    main() 
+    multiprocessing.freeze_support()
+    os.system("cls" if os.name == "nt" else "clear")
+    main()
