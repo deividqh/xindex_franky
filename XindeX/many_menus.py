@@ -423,7 +423,7 @@ class Many_Menus:
             acciones: modulo de funciones o None para omitirlo.
 
         Prepara multiprocessing, limpia la consola y llama a cargar_menus().
-        Los errores de carga se presentan mediante SystemExit; los avisos de
+        Los errores del arranque se propagan con su traceback; los avisos de
         acciones permiten continuar. Devuelve el resultado de abrir_menu().
         Debe invocarse desde el bloque de proteccion del punto de entrada.
 
@@ -438,10 +438,7 @@ class Many_Menus:
         """
         multiprocessing.freeze_support()
         os.system("cls" if os.name == "nt" else "clear")
-        try:
-            self.cargar_menus(archivo_menu, acciones)
-        except ErrorMenu as error:
-            raise SystemExit(f"\nERROR AL CARGAR EL MENU\n{error}") from None
+        self.cargar_menus(archivo_menu, acciones)
         return self.abrir_menu()
 
     def _avisar_accion(self, linea: int, accion: str, error: str) -> None:

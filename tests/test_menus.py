@@ -341,6 +341,172 @@ class PruebasManyMenus(CasoMenu):
                     self.assertIn(nombre, menu.dicc_xgenx)
 
 
+class PruebasEjecucion(CasoMenu):
+    def test_error_de_accion_muestra_traceback_y_continua_en_la_misma_seccion(self):
+        estados = []
+
+        def fallar():
+            raise FileNotFoundError("ventas.csv")
+
+        def continuar():
+            estados.append((list(gestor.ruta_actual), acciones.The_X_Men))
+
+        acciones = SimpleNamespace(fallar=fallar, continuar=continuar)
+        gestor = self.cargar(
+            "[Principal]\nAbrir >>> [Acciones]\n[Acciones]\n"
+            "Falla >>> fallar\nContinuar >>> continuar",
+            acciones,
+        )
+        salida, errores = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(salida), contextlib.redirect_stderr(errores):
+            with patch("builtins.input", side_effect=["a", "a", "b", "<<<", "<<<"]):
+                self.assertTrue(gestor.abrir_menu())
+        self.assertIn("Error al ejecutar 'Falla' en el menu 'Acciones'", salida.getvalue())
+        self.assertIn("Traceback (most recent call last)", errores.getvalue())
+        self.assertIn("in fallar", errores.getvalue())
+        self.assertIn("FileNotFoundError: ventas.csv", errores.getvalue())
+        self.assertEqual(estados, [
+            (["Principal", "Acciones"], gestor.menus["Acciones"])
+        ])
+        self.assertEqual(gestor.ruta_actual, [])
+        self.assertFalse(hasattr(acciones, "The_X_Men"))
+
+    def test_ctrl_c_al_pedir_datos_cancela_la_accion_y_permite_otra(self):
+        from XindeX.dato_seguro import Sdata
+
+        pasos = []
+
+        def pedir_datos():
+            try:
+                Sdata.get_data(
+                    key_dict="archivo", tipo=str,
+                    msg_entrada="Ruta del archivo", permite_nulo=False,
+                )
+                pasos.append("dato obtenido")
+            finally:
+                pasos.append("limpieza")
+
+        def continuar():
+            pasos.append(list(gestor.ruta_actual))
+
+        gestor = self.cargar(
+            "Pedir >>> pedir_datos\nContinuar >>> continuar",
+            SimpleNamespace(pedir_datos=pedir_datos, continuar=continuar),
+        )
+        salida, errores = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(salida), contextlib.redirect_stderr(errores):
+            with patch("builtins.input", side_effect=["a", KeyboardInterrupt(), "b", "<<<"]):
+                gestor.abrir_menu()
+        self.assertEqual(pasos, ["limpieza", ["Menu"]])
+        self.assertIn("Operacion cancelada.", salida.getvalue())
+        self.assertEqual(errores.getvalue(), "")
+        self.assertEqual(gestor.ruta_actual, [])
+
+    def test_ctrl_c_en_el_principal_sale_sin_traceback(self):
+        gestor = self.cargar("Sin accion")
+        salida, errores = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(salida), contextlib.redirect_stderr(errores):
+            with patch("builtins.input", side_effect=KeyboardInterrupt()):
+                self.assertTrue(gestor.abrir_menu())
+        self.assertIn("Saliendo del menu actual.", salida.getvalue())
+        self.assertEqual(errores.getvalue(), "")
+        self.assertEqual(gestor.ruta_actual, [])
+        self.assertEqual(gestor.menus["Menu"].ruta_presentacion, ())
+
+    def test_ctrl_c_en_una_seccion_regresa_y_restaura_el_contexto(self):
+        contextos = []
+
+        def comprobar():
+            contextos.append((list(gestor.ruta_actual), acciones.The_X_Men))
+
+        anterior = object()
+        acciones = SimpleNamespace(comprobar=comprobar, The_X_Men=anterior)
+        gestor = self.cargar(
+            "[Principal]\nAbrir >>> [Hija]\nComprobar >>> comprobar\n[Hija]\nSin",
+            acciones,
+        )
+        errores = io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(errores):
+            with patch("builtins.input", side_effect=[
+                "a", KeyboardInterrupt(), "b", KeyboardInterrupt()
+            ]):
+                gestor.abrir_menu()
+        self.assertEqual(contextos, [(["Principal"], gestor.menus["Principal"])])
+        self.assertIs(acciones.The_X_Men, anterior)
+        self.assertEqual(gestor.ruta_actual, [])
+        self.assertEqual(gestor.menus["Hija"].ruta_presentacion, ())
+        self.assertEqual(errores.getvalue(), "")
+
+    def test_los_fallos_del_motor_se_propagan(self):
+        gestor = self.cargar("Accion >>> saludar", SimpleNamespace(saludar=saludar))
+        menu = gestor.menus["Menu"]
+        with patch.object(
+            menu, "get_list_padres_mystyca", side_effect=RuntimeError("fallo del motor")
+        ):
+            with self.assertRaisesRegex(RuntimeError, "fallo del motor"):
+                menu.terminator_executor(
+                    dicc_respuesta={"pre": None, "pos": None, "respuesta": "a", "xindex": 0},
+                    titulo_menu="Menu",
+                )
+
+    def test_system_exit_de_una_accion_no_se_oculta(self):
+        def terminar():
+            raise SystemExit(7)
+
+        gestor = self.cargar("Terminar >>> terminar", SimpleNamespace(terminar=terminar))
+        with contextlib.redirect_stdout(io.StringIO()):
+            with patch("builtins.input", return_value="a"):
+                with self.assertRaises(SystemExit) as error:
+                    gestor.abrir_menu()
+        self.assertEqual(error.exception.code, 7)
+        self.assertEqual(gestor.ruta_actual, [])
+
+    def test_otros_errores_de_entrada_no_se_convierten_en_ctrl_c(self):
+        gestor = self.cargar("Sin")
+        for error in (EOFError("fin de entrada"), RuntimeError("fallo de lectura")):
+            with self.subTest(error=type(error).__name__):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    with patch("builtins.input", side_effect=error):
+                        with self.assertRaises(type(error)):
+                            gestor.abrir_menu()
+                self.assertEqual(gestor.ruta_actual, [])
+
+    def test_fallo_de_arranque_muestra_el_traceback_completo(self):
+        resultado = subprocess.run(
+            [sys.executable, "-B", "-X", "utf8", "-c",
+             "import sys; from XindeX.many_menus import Many_Menus; "
+             "Many_Menus().ejecutar_menu(archivo_menu=sys.argv[1])",
+             str(self.archivo)],
+            text=True, encoding="utf-8", capture_output=True, cwd=RAIZ, timeout=15,
+        )
+        self.assertNotEqual(resultado.returncode, 0)
+        self.assertIn("Traceback (most recent call last)", resultado.stderr)
+        self.assertIn("ErrorMenu", resultado.stderr)
+        self.assertIn("No se encontro el archivo", resultado.stderr)
+        self.assertNotIn("SystemExit", resultado.stderr)
+
+    def test_ctrl_c_durante_el_arranque_se_propaga(self):
+        gestor = Many_Menus()
+        with patch("XindeX.many_menus.multiprocessing.freeze_support"):
+            with patch("XindeX.many_menus.os.system"):
+                with patch.object(gestor, "cargar_menus", side_effect=KeyboardInterrupt()):
+                    with self.assertRaises(KeyboardInterrupt):
+                        gestor.ejecutar_menu(archivo_menu=self.archivo)
+
+    def test_interrogacion_conserva_su_consulta_de_definiciones(self):
+        gestor = self.cargar("Accion >>> saludar", SimpleNamespace(saludar=saludar))
+        menu = gestor.menus["Menu"]
+        with contextlib.redirect_stdout(io.StringIO()):
+            with patch("XindeX.classXindeX.os.system"):
+                with patch.object(menu, "imprimir_mystyca_definiciones") as mostrar:
+                    with patch("builtins.input", side_effect=["?", "<<<"]):
+                        gestor.abrir_menu()
+        mostrar.assert_called_once_with(
+            menu_dvd=menu.get_menudvd("Menu"),
+            lista_m_i_l_a_n_p_i_f=menu.lst__men_itm_lev_ape_name_padr_ipadr_func,
+        )
+
+
 class PruebasEntrada(unittest.TestCase):
     def test_over_main_independiente_muestra_el_titulo_local_en_verde_claro(self):
         menu = Over_Main()

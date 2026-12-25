@@ -75,9 +75,7 @@ class Preparador_Menu:
                 self._avisar(seccion["linea"], f"la seccion [{nombre}] no contiene elementos")
         return self.secciones
 
-    def _crear_seccion(
-        self, nombre: str, numero: int, nombres: dict[str, int]
-    ) -> dict[str, Any]:
+    def _crear_seccion(self, nombre: str, numero: int, nombres: dict[str, int]) -> dict[str, Any]:
         clave = nombre.casefold()
         if clave in nombres:
             raise self._error(
@@ -96,9 +94,7 @@ class Preparador_Menu:
         return seccion
 
     @staticmethod
-    def _nuevo_nivel(
-        titulo: str, padre: str | None = None, ipadre: str | None = None
-    ) -> dict[str, Any]:
+    def _nuevo_nivel(titulo: str, padre: str | None = None, ipadre: str | None = None    ) -> dict[str, Any]:
         return {
             "titulo": titulo,
             "padre": padre,

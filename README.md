@@ -454,6 +454,23 @@ Además de seleccionar un índice visible, `Over_Main` reconoce:
 Los índices son ejemplos. Debes utilizar índices que existan en el menú
 mostrado.
 
+## Errores de acciones y Ctrl+C
+
+- Si una función ejecutada directamente falla, se muestra la opción y el menú
+  afectados, junto con el traceback completo. Después se puede elegir otra
+  opción en el mismo menú.
+- Ctrl+C mientras se ejecuta una función o se solicitan sus datos cancela esa
+  acción y permite continuar. La cancelación no deshace cambios ya realizados.
+- Ctrl+C mientras se espera una opción tiene el mismo efecto que `<<<`:
+  regresa de una sección o sale del menú principal.
+- Los errores del motor fuera de la llamada de la acción se propagan.
+- El arranque conserva sus errores y su traceback. No se captura Ctrl+C durante
+  la carga ni se convierten los errores de configuración en `SystemExit`.
+
+La captura de errores de acciones se aplica a las funciones ejecutadas en el
+proceso del menú. El tratamiento de los procesos secundarios se mantiene.
+El comando `?` conserva su consulta de definiciones y funciones.
+
 ## Configuración de los menús
 
 El punto de entrada crea el gestor con:

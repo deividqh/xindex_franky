@@ -1,5 +1,6 @@
 import os
 import re
+import traceback
 from colorama import Fore, Style, init
 from .Franky import F_r_a_n_k_y
 # import pyfiglet                               # ■ LETRAS GRANDES.
@@ -1593,7 +1594,11 @@ class Over_Main(XindeX):
             ruta = self.ruta_presentacion or (menu_dvd.titulo,)
             partes_ruta = [f"({titulo})" for titulo in ruta]
             partes_ruta[-1] = f"{Fore.LIGHTGREEN_EX}{partes_ruta[-1]}{Style.RESET_ALL}"
-            respuesta_user = input(f"■ {' '.join(partes_ruta)} INTRO___ ").strip()
+            try:
+                respuesta_user = input(f"■ {' '.join(partes_ruta)} INTRO___ ").strip()
+            except KeyboardInterrupt:
+                print("\nSaliendo del menu actual.")
+                return None
 
             # ██ ACCION VACIO
             if respuesta_user == '':
@@ -1840,7 +1845,20 @@ class Over_Main(XindeX):
                 return      # ■ MODO DIRECTORIO Y ESTÁ ENTRE LOS PADRES EN UNA RESPUESTA DE XINDEX
 
             # ██ EJECUTA LA FUNCIONN ██
-            lista_m_i_l_a_n_p_i_f[xindex][COLUMNA_FUNCION]() if lista_m_i_l_a_n_p_i_f[xindex][COLUMNA_FUNCION] else None
+            funcion = lista_m_i_l_a_n_p_i_f[xindex][COLUMNA_FUNCION]
+            opcion = lista_m_i_l_a_n_p_i_f[xindex][COLUMNA_ITEM]
+            if funcion is not None:
+                # Solo se captura la llamada de la accion, no los fallos del motor.
+                try:
+                    funcion()
+                except KeyboardInterrupt:
+                    print("\nOperacion cancelada.")
+                except Exception:
+                    print(
+                        f"\nError al ejecutar {opcion!r} en el menu {titulo_menu!r}.",
+                        flush=True,
+                    )
+                    traceback.print_exc()
         
         # █ █ █ █ █ █ BEGINNER'S 
         elif (_iniciador   is not None and 
