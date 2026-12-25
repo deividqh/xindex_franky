@@ -1,9 +1,9 @@
 [Asignaturas]
-Humanidades    >>> [Humanidades]
-Ciencias       >>> [Ciencias]
+Humanidades    				>>> [Humanidades]
+Ciencias       				>>> [Ciencias]
 
 [Humanidades]
-Historia       >>> funcion_historia
+Historia       				>>> funcion_historia
     Historia Medieval
         Alta Edad Media             >>> exe_alta
         Baja Edad Media             >>> exe_baja
@@ -26,4 +26,4 @@ Fisica                              >>> exe_fisica
 [IA]
 Inteligencia Artificial
 Redes Neuronales
-    la  Neurona
+    la  Neurona                     >>> no_exist

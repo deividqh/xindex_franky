@@ -51,7 +51,9 @@ class PreparadorMenu:
         return self.secciones[self._get_seccion_principal()]["estructura"]
 
     def cargar_y_crear_menu(self) -> Any:
-        """Valida el archivo completo antes de crear el primer menu XindeX."""
+        """Valida el archivo completo antes de crear el primer menu XindeX.
+        API con el menu principal y devuelve el objeto XindeX creado.
+        """
         self.cargar_estructura_menu()
         self._mostrar_avisos()
 
@@ -380,12 +382,11 @@ class PreparadorMenu:
                 f"{ruta_padre} > {titulo}",
             )
 
-    def _resolver_acciones(
-        self,
-        elementos: list[dict[str, Any]],
-        mapa_secciones: dict[str, str],
-    ) -> None:
-        """Resuelve funciones opcionales y referencias entre secciones."""
+    def _resolver_acciones(self,elementos: list[dict[str, Any]],mapa_secciones: dict[str, str],) -> None:
+        """
+        Resuelve funciones opcionales y referencias entre secciones.
+        Si no hay modulo de acciones, las funciones quedan como None.
+        """
         for item in elementos:
             nombre_accion = item["accion"]
 
@@ -403,12 +404,10 @@ class PreparadorMenu:
 
             self._resolver_acciones(item["submenus"], mapa_secciones)
 
-    def _resolver_referencia_seccion(
-        self,
-        item: dict[str, Any],
-        mapa_secciones: dict[str, str],
-    ) -> None:
-        """Asocia una seccion o deja la accion a None si todavia no existe."""
+    def _resolver_referencia_seccion(self, item: dict[str, Any], mapa_secciones: dict[str, str], ) -> None:
+        """
+        Asocia una seccion o deja la accion a None si todavia no existe.
+        """
         referencia = item["accion"]
         if not referencia.endswith("]"):
             raise self._crear_error_linea(
@@ -443,7 +442,9 @@ class PreparadorMenu:
         item["funcion"] = self._crear_abridor_seccion(destino)
 
     def _validar_nombre_funcion(self, nombre: str, numero_linea: int) -> None:
-        """La sintaxis de funcion es obligatoria aunque no haya modulo de acciones."""
+        """
+        La sintaxis de funcion es obligatoria aunque no haya modulo de acciones.
+        """
         if not nombre.isidentifier():
             raise self._crear_error_linea(
                 numero_linea,
@@ -451,7 +452,9 @@ class PreparadorMenu:
             )
 
     def _get_funcion(self, nombre: str, numero_linea: int) -> Any:
-        """Busca una funcion cuando over_main ha proporcionado un modulo."""
+        """
+        Busca una funcion cuando over_main ha proporcionado un modulo.
+        """
         no_encontrado = object()
         funcion = getattr(self.acciones, nombre, no_encontrado)
         if funcion is no_encontrado:
@@ -470,7 +473,9 @@ class PreparadorMenu:
         return funcion
 
     def _crear_abridor_seccion(self, nombre_seccion: str) -> Any:
-        """Crea una accion con nombre legible, nunca una lambda."""
+        """
+        Crea una accion con nombre legible, nunca una lambda.
+        """
         def abrir_seccion() -> None:
             self._abrir_seccion(nombre_seccion)
 
@@ -482,7 +487,9 @@ class PreparadorMenu:
         return abrir_seccion
 
     def _abrir_seccion(self, nombre_seccion: str) -> None:
-        """Abre un Over_Main nuevo y al salir restaura el menu anterior."""
+        """
+        Abre un Over_Main nuevo y al salir restaura el menu anterior.
+        """
         nuevo_xindex = self.crear_xindex_seccion(nombre_seccion)
         sin_atributo = object()
         menu_anterior = sin_atributo
@@ -496,11 +503,7 @@ class PreparadorMenu:
             setattr(self.acciones, "The_X_Men", nuevo_xindex)
 
         try:
-            nuevo_xindex.mystyca(
-                titulo=nombre_seccion,
-                head_datapush=nombre_seccion,
-                pad_x=self.pad_x,
-            )
+            nuevo_xindex.mystyca( titulo=nombre_seccion, head_datapush=nombre_seccion, pad_x=self.pad_x, )
         finally:
             if self.acciones is not None:
                 if menu_anterior is sin_atributo:
@@ -508,11 +511,10 @@ class PreparadorMenu:
                 else:
                     setattr(self.acciones, "The_X_Men", menu_anterior)
 
-    def _estructura_para_crear(
-        self,
-        nombre_seccion: str,
-    ) -> list[dict[str, Any]]:
-        """Devuelve el arbol o un elemento de aviso para una seccion vacia."""
+    def _estructura_para_crear(self, nombre_seccion: str, ) -> list[dict[str, Any]]:
+        """
+        Devuelve el arbol o un elemento de aviso para una seccion vacia.
+        """
         datos = self.secciones[nombre_seccion]
         if datos["estructura"]:
             return datos["estructura"]
@@ -531,13 +533,10 @@ class PreparadorMenu:
             }
         ]
 
-    def _crear_menu_xindex(
-        self,
-        xindex: Any,
-        estructura: list[dict[str, Any]],
-        titulo_raiz: str,
-    ) -> None:
-        """Crea un arbol completo usando addX() recursivamente."""
+    def _crear_menu_xindex(self, xindex: Any, estructura: list[dict[str, Any]], titulo_raiz: str,) -> None:
+        """
+        Crea un arbol completo usando addX() recursivamente.
+        """
         contador_submenus = [0]
         self._crear_nivel_xindex(
             xindex=xindex,

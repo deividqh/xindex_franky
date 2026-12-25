@@ -1531,8 +1531,7 @@ class Over_Main(XindeX):
 
         init(autoreset=True)      # Para usar colorama en Windows
 
-        # self.pie_datapush = self.set_color(texto=self.pie_datapush)
-        self.pie_datapush = f'Salir {self.set_color(texto="<<<", color=Fore.GREEN)}  ■  Help-Exec {self.set_color(texto="?")}  ■  Repeat  {self.set_color(texto="<")}   ■ (Info)  {self.set_color(texto="??")} '
+        self.pie_datapush = f'Salir {self.color_str(texto="<<<", color=Fore.GREEN)}  |  Help-Exec {self.color_str(texto="?")}  |  Repeat  {self.color_str(texto="<")}  |  Info  {self.color_str(texto="??")} '
 
         # ■■ DICCIONARIO PARA EL CONTROL DE HILOS CON LAS EJECUCIONES =>b2 (INDEPENDIENTE)(DEMONIO) Y <<b2>> (DEPENDIETE)
         self.dicc_procesos = {}
@@ -1967,11 +1966,11 @@ class Over_Main(XindeX):
             print('■ NOT FOUND ❌')
             return False
 
-    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ PROCESOS ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+    # ■■■■■■■■■■■■■■■■■■
+    # ■■■■ PROCESOS ■■■■
+    # ■■■■■■■■■■■■■■■■■■
 
-    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+    # ■■■■■■■■■■■■■■■■■■
     def lanzar_proceso(self, proceso, demonio:bool=False, terminal=False, *args, **kwargs):
         """ ■ INICIA UN PROCESO Y LO ALMACENNA EN EL DICCIONARIO
         [proceso](callable), el objeto callable(funcion) que se ejecuta
@@ -2003,7 +2002,7 @@ class Over_Main(XindeX):
             print(e)
             return None
 
-    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+    # ■■■■■■■■■■■■■■■■■■
     def listar_procesos(self):
         """ MUESTRA LOS PROCESOS QUE ESTAN EN EJECUCION LANZADOS CON:  =>a1  ó  [a1]
         ► CALLED: self.terminator__executor()
@@ -2020,7 +2019,7 @@ class Over_Main(XindeX):
             print(f"• Nombre Proceso = {Fore.CYAN}{nombre_proceso}{Fore.RESET}: PID = {Fore.CYAN}{p.pid}{Fore.RESET} - Demonio = {f'{Fore.GREEN}Si{Fore.RESET}' if p.daemon else F'{Fore.RED}No{Fore.RESET}'} ESTADO = {estado}")
         print()
     
-    # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+    # ■■■■■■■■■■■■■■■■■■
     def detener_proceso(self, proceso:str):
         """ DETIENE UN PROCESO Y LO ELIMINA DEL DICCIONARIO
         [proceso](str)(int), el nombre o el pid del proceso que se quiere detener.
@@ -2096,7 +2095,7 @@ class Over_Main(XindeX):
         
         # 
         # ■■■■■■■■ LLAMO A LA GENERACION DEL NUEVO MENU ■ ES RECURSIVA.
-        self.mystyca(titulo=titulo_menu, head_datapush=self.set_color(texto=titulo_menu, color=Fore.RED), pad_x=self.pad_x)
+        self.mystyca(titulo=titulo_menu, head_datapush=self.color_str(texto=titulo_menu, color=Fore.RED), pad_x=self.pad_x)
         
         # ■ HA SALIDO POR <<< Y DEJO LAS COSAS COMO ESTABAN ANTES DEL **
         self.menu_dvd = menu_dvd_aux
@@ -2161,25 +2160,24 @@ class Over_Main(XindeX):
         
         
 
-    # ██████████████████████████████████████████████████████████████████████
-    # ██████████████████████████████ COLOR █████████████████████████████████ 
-    # ██████████████████████████████████████████████████████████████████████
+    # ██████████████████████████████████
+    # █████████████ COLOR ██████████████
+    # ██████████████████████████████████
 
-    def set_color(self, texto, color=None):
+    def color_str(self, texto, color=None):
         """  Pone un color a un texto.
         ■ EJEMPLO: 
-            self.mystyca(titulo=titulo_menu, head_datapush=self.set_color(texto=titulo_menu, color=Fore.RED), pad_x=self.pad_x)
+            self.mystyca(titulo=titulo_menu, head_datapush=self.color_str(texto=titulo_menu, color=Fore.RED), pad_x=self.pad_x)
         ■ SALIDA: el texto con el color asignado.
         """
         if color is None:
-            # Devuelve el texto coloreado en azul.
-            return f"{Fore.LIGHTCYAN_EX}{texto}{Style.RESET_ALL}"
+            return f"{Fore.YELLOW}{texto}{Style.RESET_ALL}"
         else:
             return f"{color}{texto}{Style.RESET_ALL}"
 
-    # ██████████████████████████████████████████████████████████████████████
-    # ██████████████████████████████ AYUDA █████████████████████████████████ 
-    # ██████████████████████████████████████████████████████████████████████
+    # ██████████████████████████████████
+    # █████████████ AYUDA ██████████████
+    # ██████████████████████████████████
     
     @staticmethod
     def ayuda_xindex():

@@ -1,42 +1,35 @@
 from XindeX.dato_seguro import Sdata
-# ■ OBJETO XINDEX ACTIVO. CAMBIA TEMPORALMENTE AL ABRIR OTRA SECCION.
+
+# ■ OBJETO XINDEX ACTIVO. 
 The_X_Men = None
 
 
 def pitagoras():
-    print("\n✅ Pitagoras.")
-
+    print("\n✅ Funcion ejecutada Pitagoras.")
 
 def tales():
-    print("\n✅ Tales.")
-
+    print("\n✅ Funcion ejecutada Tales.")
 
 def oceanos():
     print("\n✅ Rios de España.")
 
-
 def montañas():
-    print("\n✅ Sistemas Montañosos.")
-
+    print("\n✅ Funcion ejecutada Sistemas Montañosos.")
 
 def alta_edad():
-    print("\n✅ Alta Edad Media.")
-
+    print("\n✅ Funcion ejecutada Alta Edad Media.")
 
 def baja_edad():
-    print("\n✅ Baja Edad Media.")
+    print("\n✅ Funcion ejecutada Baja Edad Media.")
 
 def funcion_historia():
-    print("\n✅ Historia.")
-
+    print("\n✅ Funcion ejecutada Historia.")
 
 def exe_alta():
     alta_edad()
 
-
 def exe_baja():
     baja_edad()
-
 
 def exe_mundial():
     # ■ EL ENVOLTORIO PIDE LOS DATOS Y LLAMA A LA FUNCION QUE LOS USA.
@@ -49,38 +42,32 @@ def exe_mundial():
         what = 'Primera'
     elif dict_result.get('guerra') == 'S':
         what = 'Segunda'
-    print(f"\n✅ {what} Guerra Mundial.")
-        
-    
+    print(f"\n✅ Funcion ejecutada {what} Guerra Mundial.")
 
 def _exe_mundial(numero):
     # ■ ESTA FUNCION INTERNA EJECUTA LA ACCION CON LOS PARAMETROS RECIBIDOS.
-    print(f"\n✅ {numero}ª Guerra Mundial.")
-
+    print(f"\n✅ Funcion ejecutada  {numero}ª Guerra Mundial.")
 
 def exe_civil():
-    print("\n✅ Guerra Civil Española.")
-
+    print("\n✅ Funcion ejecutada Guerra Civil Española.")
 
 def exe_rios():
     oceanos()
 
-
 def exe_sistemas():
     montañas()
-
 
 def exe_pitagoras():
     pitagoras()
 
-
 def exe_tales():
     tales()
 
-
 def exe_fisica():
-    print("\n✅ Fisica.")
-
+    print("\n✅ Funcion ejecutada Fisica.")
 
 def exe_arquimedes():
-    print("\n✅ Teorema de Arquimedes.")
+    print("\n✅ Funcion ejecutada Teorema de Arquimedes.")
+
+def no_exist():
+    print("\n❌ Funcion ")
