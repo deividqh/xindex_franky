@@ -11,7 +11,7 @@ texto y cada opción puede ejecutar una función de Python o abrir otra sección
 ## Qué permite hacer
 
 - Crear menús de profundidad variable mediante indentación.
-- Mantener varios archivos de menú y elegir cuál ejecutar desde `over_main.py`.
+- Mantener varios archivos de menú y elegir cuál ejecutar desde `main.py`.
 - Usar una raíz implícita llamada `Menu` o declarar una raíz `[Nombre]`.
 - Abrir secciones independientes desde una opción del menú.
 - Asociar opciones con funciones de un módulo Python opcional.
@@ -21,7 +21,9 @@ texto y cada opción puede ejecutar una función de Python o abrir otra sección
 - Cambiar estilos, colores y marcos de la terminal.
 - Ejecutar acciones directamente, en segundo plano o como procesos demonio.
 
-El proyecto utiliza un único punto de entrada: `over_main.py`.
+El proyecto utiliza un único punto de entrada: `main.py`.
+
+`Preparador_Menu` interpreta el TXT y produce definiciones de niveles. `Many_Menus` contiene un diccionario de objetos `Over_Main`, uno por sección; resuelve sus acciones y relaciones. Cada `Over_Main` construye sus niveles con `addX()` y gestiona su interacción mediante `mystyca()`.
 
 ## Requisitos
 
@@ -78,7 +80,7 @@ python -m pip install -r requirements.txt
 ## Ejecutar la aplicación
 
 ```powershell
-python over_main.py
+python main.py
 ```
 
 La aplicación dibuja el menú seleccionado y espera una opción como `a`, `a.1`
@@ -89,18 +91,18 @@ ejecutar:
 
 ```powershell
 $env:PYTHONUTF8 = "1"
-python over_main.py
+python main.py
 ```
 
 También puede utilizarse:
 
 ```powershell
-python -X utf8 over_main.py
+python -X utf8 main.py
 ```
 
 ## Elegir el archivo de menú
 
-La ruta se declara explícitamente en `over_main.py`:
+La ruta se declara explícitamente en `main.py`:
 
 ```python
 ARCHIVO_MENU = Path(__file__).resolve().with_name("menu.txt")
@@ -134,7 +136,7 @@ Una ruta inexistente detiene el arranque e informa de la ruta buscada.
 ## Elegir el módulo de acciones
 
 El módulo es opcional y puede tener cualquier nombre. Debe importarse en
-`over_main.py` con el alias `ACCIONES`:
+`main.py` con el alias `ACCIONES`:
 
 ```python
 import funciones_over_main as ACCIONES
@@ -161,15 +163,18 @@ En ese modo:
 - Las funciones escritas después de `>>>` quedan como `None`.
 - Las referencias `>>> [Seccion]` continúan funcionando.
 - La aplicación muestra un aviso con las líneas que han quedado sin función.
-- La sintaxis de los nombres de función sigue validándose.
+- Cada acción sin resolver se avisa al cargar, con archivo, línea, error y acción.
 
 ### Validación cuando existe un módulo
 
 Cuando `ACCIONES` contiene un módulo:
 
 - Una función existente y ejecutable se asocia a la opción.
-- Una función inexistente detiene el arranque e indica archivo y línea.
-- Un atributo existente que no sea ejecutable también detiene el arranque.
+- Una función inexistente genera un aviso con archivo, línea, error y acción; se asocia `None`.
+- Un atributo existente que no sea ejecutable genera un aviso y se asocia `None`.
+- La carga continúa y el resto de opciones sigue disponible.
+- Los avisos se imprimen al asociar las acciones y quedan en `Many_Menus.avisos`.
+- Seleccionar una opción con acción `None` no ejecuta nada.
 
 Si deseas dividir muchas acciones entre varios archivos, utiliza un módulo común
 que importe y exponga las funciones de los demás módulos.
@@ -206,11 +211,12 @@ Geografia de España
 
 Las funciones se buscan dentro del módulo importado como `ACCIONES`.
 
-Una línea sin `>>>` conserva la función `None`.
+Una línea sin `>>>`, o con `>>>` vacío, conserva la función `None` sin aviso.
 
 ## Funciones con parámetros
 
-Los argumentos no se escriben dentro del TXT. Esto no es válido:
+El TXT contiene nombres de acciones, no llamadas de Python. Este nombre no se
+resolverá y generará un aviso, dejando la acción como `None`:
 
 ```text
 Primera Guerra Mundial >>> exe_mundial(1)
@@ -261,7 +267,7 @@ nombre y la cabecera del menú raíz.
 ## Menú interactivo por secciones
 
 La primera sección es siempre el menú principal. Una referencia entre corchetes
-abre otro `Over_Main` independiente:
+abre el `Over_Main` independiente registrado para esa sección en `Many_Menus`:
 
 ```text
 [Asignaturas]
@@ -347,7 +353,7 @@ Si `[Humanidades]` todavía no existe:
 - El arranque continúa.
 - Se muestra un aviso con archivo y línea.
 - `Humanidades` permanece visible con función `None`.
-- Al añadir posteriormente `[Humanidades]`, la navegación comienza a funcionar.
+- Al añadir `[Humanidades]` y volver a cargar el archivo, la navegación comienza a funcionar.
 
 ### Sección existente pero vacía
 
@@ -396,7 +402,8 @@ Esto impide conectar accidentalmente una rama con otro padre.
 
 ## Validaciones del archivo
 
-El preparador analiza todo el TXT antes de modificar XindeX.
+`Preparador_Menu` analiza todo el TXT. Después `Many_Menus` asocia las acciones
+y valida las relaciones antes de llamar al primer `addX()`.
 
 | Situación | Resultado |
 |---|---|
@@ -404,10 +411,12 @@ El preparador analiza todo el TXT antes de modificar XindeX.
 | Archivo vacío | Error fatal. |
 | Indentación incorrecta | Aviso; se descarta la línea y su rama. |
 | Salto directo de nivel | Aviso; se descarta la rama. |
-| Título hermano repetido | Error con línea, primera aparición y títulos válidos. |
+| Título hermano repetido | Error con línea y primera aparición. |
 | Sección repetida | Error con línea y primera aparición. |
-| Función con paréntesis o argumentos | Error de nombre de función. |
-| Función inexistente con `ACCIONES` configurado | Error con archivo y línea. |
+| Nombre de acción con paréntesis o argumentos | Aviso si no se encuentra; queda como `None`. |
+| Función inexistente con `ACCIONES` configurado | Aviso con archivo, línea, error y acción; queda como `None`. |
+| Acción sin `>>>` o con `>>>` vacío | Queda como `None`, sin aviso. |
+| Atributo de acción no ejecutable | Aviso; queda como `None`. |
 | Función escrita sin módulo de acciones | Aviso; queda como `None`. |
 | Referencia a sección inexistente | Aviso; queda como `None`. |
 | Referencia circular entre secciones | Error fatal. |
@@ -445,12 +454,12 @@ Además de seleccionar un índice visible, `Over_Main` reconoce:
 Los índices son ejemplos. Debes utilizar índices que existan en el menú
 mostrado.
 
-## Configuración de `Over_Main`
+## Configuración de los menús
 
-El punto de entrada crea el menú con:
+El punto de entrada crea el gestor con:
 
 ```python
-menu_principal = Over_Main(
+menus = Many_Menus(
     tipo_index="a",
     b_mode_all=True,
     b_loop=True,
@@ -463,8 +472,48 @@ menu_principal = Over_Main(
 | `b_mode_all` | `True` permite ejecutar categorías con hijos; `False` las trata como directorios. |
 | `b_loop` | `True` mantiene el menú activo hasta recibir `<<<`. |
 
-Las secciones enlazadas se crean actualmente con índice `a`,
-`b_mode_all=True` y `b_loop=True`.
+Todas las secciones reciben la misma configuración del gestor. `Over_Main` mantiene su API original y sus valores predeterminados propios.
+
+## Gestión de secciones y parentesco
+
+```python
+from XindeX.many_menus import Many_Menus
+import funciones_over_main as ACCIONES
+
+menus = Many_Menus()
+menus.cargar_menus("menu_interactivo.txt", acciones=ACCIONES)
+
+print(menus.principal)                       # Asignaturas
+print(menus.get_padres("IA"))                # ['Ciencias']
+print(menus.get_padres("IA", todos=True))    # ['Ciencias', 'Asignaturas']
+menus.abrir_menu()                           # Abre el principal
+```
+
+`ejecutar_menu(archivo_menu, acciones)` reúne la preparación y apertura para el
+punto de entrada. `cargar_menus()` permite consultar la estructura sin iniciar la
+interacción; `abrir_menu(nombre)` abre una sección ya registrada.
+
+- `menus`: diccionario sección → objeto `Over_Main` independiente.
+- `principal`: primera sección del documento, incluida la implícita `Menu`.
+- `padres`: padres directos por sección. Un destino puede tener varios padres.
+- `get_padres(nombre, todos=True)`: antecesores sin duplicados, empezando por los padres directos.
+- `relaciones`: origen, destino, nivel interno, opción y línea de cada enlace.
+- `ruta_actual`: secciones recorridas en la navegación activa; es distinta de todos los antecesores posibles.
+- `menu_actual`: sección activa, o `None` fuera de la interacción.
+
+El texto de entrada muestra la ruta recorrida, por ejemplo
+`■ (Asignaturas) (Ciencias) (IA) INTRO___`, con la sección actual en verde claro.
+Un `Over_Main` independiente muestra su título local en ese mismo color.
+
+Al regresar de una sección se restaura `ACCIONES.The_X_Men`, incluso si ocurre
+una excepción. Cada sección reutiliza su objeto registrado. Los ciclos se
+rechazan para evitar reabrir recursivamente un objeto que ya está activo.
+
+El preparador devuelve un diccionario ordenado de secciones. Cada sección
+contiene su línea inicial y una lista `niveles`; cada nivel tiene `titulo`,
+`padre`, `ipadre`, `lst_items` y `lineas`. Las acciones de `lst_items` son nombres
+o `None`: `Many_Menus` las sustituye por funciones antes de llamar a `addX()`.
+El preparador conserva el orden y el gestor elige cuál es el principal.
 
 ## Usar XindeX directamente con `addX()`
 
@@ -524,32 +573,23 @@ menu.mystyca(
 
 ## Estructura del proyecto
 
-```text
-XindeXFranky/
-├── XindeX/
-│   ├── __init__.py          # Paquete Python
-│   ├── classXindeX.py       # MenuDvd, XindeX y Over_Main
-│   ├── Franky.py            # Tableros, rangos, marcos y renderizado
-│   ├── prep_menu.py         # Lectura, validación y creación desde TXT
-│   ├── dato_seguro/         # Entrada, validación y utilidades de terminal
-│   │   ├── __init__.py      # Interfaz pública del paquete
-│   │   ├── sdata.py         # Fachada Sdata y validación coordinada
-│   │   ├── sdata_console.py # Petición de datos por consola
-│   │   ├── sdata_validators.py # Conversores y validadores puros
-│   │   └── terminal_utils.py   # big_text y utilidades visuales
-│   └── menuDvd.py           # Utilidades antiguas de menú simple
-├── funciones_over_main.py   # Módulo de acciones predeterminado
-├── menu.txt                 # Ejemplo con raíz implícita Menu
-├── menu_interactivo.txt     # Ejemplo con secciones enlazadas
-├── over_main.py             # Único punto de entrada
-├── requirements.txt         # Dependencias
-└── README.md
-```
+| Ruta | Responsabilidad |
+|---|---|
+| `main.py` | Archivo del menú, módulo de acciones y configuración del gestor. |
+| `XindeX/prep_menu.py` | `Preparador_Menu`: lectura línea a línea y definiciones para `addX()`. |
+| `XindeX/many_menus.py` | `Many_Menus`: registro, acciones, relaciones y navegación entre secciones. |
+| `XindeX/classXindeX.py` | `MenuDvd`, `XindeX` y `Over_Main`: motor original. |
+| `XindeX/Franky.py` | Tableros, rangos, marcos y presentación. |
+| `XindeX/dato_seguro/` | Entrada de datos y validación. |
+| `funciones_over_main.py` | Funciones de ejemplo asociadas a las opciones. |
+| `menu.txt` | Ejemplo sin encabezado explícito. |
+| `menu_interactivo.txt` | Ejemplo con secciones enlazadas. |
+| `tests/test_menus.py` | Pruebas de preparación, relaciones, acciones y navegación. |
 
 ## Componentes principales
 
-- `PreparadorMenu`: interpreta, valida y construye menús normales o por
-  secciones.
+- `Preparador_Menu`: interpreta el documento sin importar acciones ni crear objetos del motor.
+- `Many_Menus`: contiene objetos `Over_Main`, identifica el principal y administra sus relaciones.
 - `MenuDvd`: representa un menú y asocia títulos con funciones.
 - `XindeX`: organiza la genealogía y genera los índices.
 - `Over_Main`: añade navegación, filtros, procesos y controles avanzados.
@@ -561,7 +601,7 @@ XindeXFranky/
 
 ### `No se encontro el archivo ...`
 
-Comprueba `ARCHIVO_MENU` en `over_main.py`. La ruta se resuelve desde la carpeta
+Comprueba `ARCHIVO_MENU` en `main.py`. La ruta se resuelve desde la carpeta
 del lanzador, no desde el directorio desde el que se ejecuta Python.
 
 ### `No module named colorama` o `No module named pyfiglet`
@@ -604,20 +644,22 @@ Ejecuta Python en UTF-8:
 
 ```powershell
 $env:PYTHONUTF8 = "1"
-python over_main.py
+python main.py
 ```
 
 ## Desarrollo
 
-- Las funciones usadas con `multiprocessing` deben declararse en el nivel
-  superior de un módulo.
-- En Windows debe conservarse `multiprocessing.freeze_support()` dentro del
-  bloque `if __name__ == "__main__"`.
-- El archivo completo se valida antes de llamar al primer `addX()`.
+- Las funciones usadas con multiprocessing deben declararse en el nivel superior de un módulo.
+- Las referencias a secciones se abren en el proceso actual; sus abridores internos no son funciones de trabajo para multiprocessing.
+- El arranque permanece dentro del bloque de protección de `main.py`; `ejecutar_menu()` realiza `multiprocessing.freeze_support()` antes de abrir el menú.
+- El documento y los ciclos se comprueban antes del primer `addX()`.
 - Los identificadores internos de submenús se generan automáticamente.
-- `menuDvd.py` es una utilidad antigua y no participa en el flujo actual de
-  `over_main.py`.
-- El proyecto no incluye todavía una suite automatizada de pruebas persistente.
+
+Ejecutar las pruebas:
+
+```powershell
+python -m unittest discover -s tests -v
+```
 
 ## Estado y licencia
 

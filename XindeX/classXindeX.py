@@ -236,7 +236,7 @@ class XindeX(MenuDvd):
         # self.head_datapush  = head_datapush
         # self.pie_datapush   = pie_datapush
         # self.pie_datapush   = f'(Salir).... <<<  ■  (Help).... ?  ■  (Repeat).... <  ■  (Begin).... *opcion'
-        self.pie_datapush   = f'Salir "<<<"  ■  Help-Exec "?"  ■  Repeat  "<"   ■ (Info)  "??" '
+        self.pie_datapush   = f'Salir "<<<"  ||  Help-Exec "?"  ||  Repeat  "<"   || (Info)  "??" '
         
         # self.head_datapush  = " XINDEX - OVER-MAIN "
         # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
@@ -1531,10 +1531,13 @@ class Over_Main(XindeX):
 
         init(autoreset=True)      # Para usar colorama en Windows
 
-        self.pie_datapush = f'Salir {self.color_str(texto="<<<", color=Fore.GREEN)}  |  Help-Exec {self.color_str(texto="?")}  |  Repeat  {self.color_str(texto="<")}  |  Info  {self.color_str(texto="??")} '
+        self.pie_datapush = f'Salir {self.color_str(texto="<<<", color=Fore.RED)}  |  Help-Exec {self.color_str(texto="?")}  |  Repeat  {self.color_str(texto="<")}  |  Info  {self.color_str(texto="??")} '
 
         # ■■ DICCIONARIO PARA EL CONTROL DE HILOS CON LAS EJECUCIONES =>b2 (INDEPENDIENTE)(DEMONIO) Y <<b2>> (DEPENDIETE)
         self.dicc_procesos = {}
+
+        # Contexto de presentacion proporcionado por Many_Menus; no cambia los titulos.
+        self.ruta_presentacion: tuple[str, ...] = ()
 
         self.RESP_ACCION_DIRECTA = ['<' , '?' , '??' , 'help', '<<<', '#' , '@', '$']
         """ ■ DIRECTAS ... SOBRE ESCRITO DE INDEX PARA INCLUIR '►' (Alt+16, listar procesos) y '■' (Alt+254, parar procesos) """
@@ -1587,7 +1590,10 @@ class Over_Main(XindeX):
             # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■
             # ██ PIDE RESPUESTA AL USER ██
             # respuesta_user = input(f"\n• ({menu_dvd.titulo}) {menu_dvd.entradilla_data_user}.... ").strip()
-            respuesta_user = input(f"■ ({menu_dvd.titulo}) INTRO___ ").strip()
+            ruta = self.ruta_presentacion or (menu_dvd.titulo,)
+            partes_ruta = [f"({titulo})" for titulo in ruta]
+            partes_ruta[-1] = f"{Fore.LIGHTGREEN_EX}{partes_ruta[-1]}{Style.RESET_ALL}"
+            respuesta_user = input(f"■ {' '.join(partes_ruta)} INTRO___ ").strip()
 
             # ██ ACCION VACIO
             if respuesta_user == '':
@@ -2171,7 +2177,7 @@ class Over_Main(XindeX):
         ■ SALIDA: el texto con el color asignado.
         """
         if color is None:
-            return f"{Fore.YELLOW}{texto}{Style.RESET_ALL}"
+            return f"{Fore.LIGHTGREEN_EX}{texto}{Style.RESET_ALL}"
         else:
             return f"{color}{texto}{Style.RESET_ALL}"
 
