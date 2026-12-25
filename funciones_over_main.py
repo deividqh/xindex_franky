@@ -6,8 +6,8 @@
 from XindeX.dato_seguro import Sdata
 
 # ■■■■■■■■■■■■■■
-# Funciones del menu. Definidas por el usuario.
-# Quitar y poner las tuyas
+# Este modulo tiene que estar definido en main.py para que el menu interactivo pueda ejecutar las funciones definidas en este modulo.
+# Es Opcional. Le puedes poner el nombre que quieras al archivo.
 # ■■■■■■■■■■■■■■
 
 def pitagoras():

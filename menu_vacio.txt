@@ -1,0 +1,29 @@
+[Asignaturas]
+Humanidades    				>>> [Humanidades]
+Ciencias       				>>> [Ciencias]
+
+[Humanidades]
+Historia       				>>> 
+    Historia Medieval
+        Alta Edad Media         
+        Baja Edad Media         
+    Guerra Mundial
+        Primera Guerra Mundial      
+        Segunda Guerra Mundial      
+    Guerra Civil Española           
+Geografia de España
+    Rios de España                  
+    Sistemas Montañosos             
+
+[Ciencias]
+Matematicas
+    Teorema de Pitagoras            
+    Teorema de Tales                
+Fisica                              
+    Teorema de Arquimedes           
+    Inteligencia A.                 >>> [IA]
+
+[IA]
+Inteligencia Artificial
+Redes Neuronales
+    la  Neurona                     
