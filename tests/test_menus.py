@@ -231,8 +231,8 @@ class PruebasManyMenus(CasoMenu):
         self.assertTrue(any("no es accesible" in aviso for aviso in gestor.avisos))
 
     def test_abrir_y_regresar_restaura_menu_activo_y_contexto(self):
-        anterior = object()
-        acciones = SimpleNamespace(The_X_Men=anterior)
+        acciones = SimpleNamespace(configuracion="intacta")
+        original = vars(acciones).copy()
         gestor = self.cargar("[A]\nIr >>> [B]\n[B]\nSin", acciones)
         principal, hijo = gestor.menus["A"], gestor.menus["B"]
         principal.ruta_presentacion = ("Anterior",)
@@ -240,18 +240,20 @@ class PruebasManyMenus(CasoMenu):
         abrir_hijo = principal.get_menudvd("A").lst_funciones[0]
 
         def dentro_hijo(**kwargs):
-            self.assertIs(acciones.The_X_Men, hijo)
+            self.assertEqual(vars(acciones), original)
             self.assertEqual(gestor.ruta_actual, ["A", "B"])
             self.assertEqual(gestor.menu_actual, "B")
             self.assertEqual(hijo.ruta_presentacion, ("A", "B"))
             return "regreso"
 
         def dentro_principal(**kwargs):
-            self.assertIs(acciones.The_X_Men, principal)
+            self.assertEqual(vars(acciones), original)
+            self.assertEqual(gestor.menu_actual, "A")
             self.assertEqual(principal.ruta_presentacion, ("A",))
             for _ in range(2):
                 self.assertEqual(abrir_hijo(), "regreso")
-                self.assertIs(acciones.The_X_Men, principal)
+                self.assertEqual(gestor.menu_actual, "A")
+                self.assertEqual(vars(acciones), original)
                 self.assertEqual(gestor.ruta_actual, ["A"])
                 self.assertEqual(hijo.ruta_presentacion, ("Otro", "B"))
             return True
@@ -260,13 +262,35 @@ class PruebasManyMenus(CasoMenu):
             with patch.object(hijo, "mystyca", side_effect=dentro_hijo) as mostrar:
                 self.assertTrue(gestor.abrir_menu())
                 self.assertEqual(mostrar.call_count, 2)
-        self.assertIs(acciones.The_X_Men, anterior)
+        self.assertEqual(vars(acciones), original)
         self.assertIsNone(gestor.menu_actual)
         self.assertEqual(gestor.ruta_actual, [])
         self.assertEqual(principal.ruta_presentacion, ("Anterior",))
         self.assertEqual(hijo.ruta_presentacion, ("Otro", "B"))
 
-    def test_excepcion_restaura_atributo_ausente_y_ruta(self):
+    def test_acciones_sin_atributos_modificables_permiten_navegar_y_ejecutar(self):
+        ejecuciones = []
+
+        class Acciones:
+            __slots__ = ()
+
+            def registrar(self):
+                ejecuciones.append(gestor.menu_actual)
+
+        acciones = Acciones()
+        gestor = self.cargar(
+            "[Principal]\nAbrir >>> [Hija]\n[Hija]\nRegistrar >>> registrar",
+            acciones,
+        )
+        with contextlib.redirect_stdout(io.StringIO()):
+            with patch("builtins.input", side_effect=["a", "a", "<<<", "<<<"]):
+                self.assertTrue(gestor.abrir_menu())
+        self.assertEqual(ejecuciones, ["Hija"])
+        self.assertIsNone(gestor.menu_actual)
+        self.assertEqual(gestor.ruta_actual, [])
+        self.assertEqual(gestor.menus["Hija"].ruta_presentacion, ())
+
+    def test_excepcion_restaura_ruta_y_no_modifica_acciones(self):
         acciones = SimpleNamespace()
         gestor = self.cargar("[A]\nIr >>> [B]\n[B]\nSin", acciones)
         principal, hijo = gestor.menus["A"], gestor.menus["B"]
@@ -275,7 +299,7 @@ class PruebasManyMenus(CasoMenu):
             with patch.object(hijo, "mystyca", side_effect=ValueError("fallo")):
                 with self.assertRaisesRegex(ValueError, "fallo"):
                     gestor.abrir_menu()
-        self.assertFalse(hasattr(acciones, "The_X_Men"))
+        self.assertEqual(vars(acciones), {})
         self.assertEqual(gestor.ruta_actual, [])
         self.assertEqual(principal.ruta_presentacion, ())
         self.assertEqual(hijo.ruta_presentacion, ())
@@ -349,7 +373,7 @@ class PruebasEjecucion(CasoMenu):
             raise FileNotFoundError("ventas.csv")
 
         def continuar():
-            estados.append((list(gestor.ruta_actual), acciones.The_X_Men))
+            estados.append((list(gestor.ruta_actual), gestor.menus[gestor.menu_actual]))
 
         acciones = SimpleNamespace(fallar=fallar, continuar=continuar)
         gestor = self.cargar(
@@ -369,7 +393,7 @@ class PruebasEjecucion(CasoMenu):
             (["Principal", "Acciones"], gestor.menus["Acciones"])
         ])
         self.assertEqual(gestor.ruta_actual, [])
-        self.assertFalse(hasattr(acciones, "The_X_Men"))
+        self.assertEqual(vars(acciones), {"fallar": fallar, "continuar": continuar})
 
     def test_ctrl_c_al_pedir_datos_cancela_la_accion_y_permite_otra(self):
         from XindeX.dato_seguro import Sdata
@@ -417,10 +441,9 @@ class PruebasEjecucion(CasoMenu):
         contextos = []
 
         def comprobar():
-            contextos.append((list(gestor.ruta_actual), acciones.The_X_Men))
+            contextos.append((list(gestor.ruta_actual), gestor.menus[gestor.menu_actual]))
 
-        anterior = object()
-        acciones = SimpleNamespace(comprobar=comprobar, The_X_Men=anterior)
+        acciones = SimpleNamespace(comprobar=comprobar)
         gestor = self.cargar(
             "[Principal]\nAbrir >>> [Hija]\nComprobar >>> comprobar\n[Hija]\nSin",
             acciones,
@@ -432,7 +455,7 @@ class PruebasEjecucion(CasoMenu):
             ]):
                 gestor.abrir_menu()
         self.assertEqual(contextos, [(["Principal"], gestor.menus["Principal"])])
-        self.assertIs(acciones.The_X_Men, anterior)
+        self.assertEqual(vars(acciones), {"comprobar": comprobar})
         self.assertEqual(gestor.ruta_actual, [])
         self.assertEqual(gestor.menus["Hija"].ruta_presentacion, ())
         self.assertEqual(errores.getvalue(), "")

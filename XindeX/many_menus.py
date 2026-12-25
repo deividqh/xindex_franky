@@ -73,7 +73,6 @@ class Many_Menus:
         self.ruta_actual: list[str] = []
         self.avisos: list[str] = []
         self.ruta_menu: Path | None = None
-        self.acciones: Any = None
 
     @property
     def menu_actual(self) -> str | None:
@@ -110,7 +109,6 @@ class Many_Menus:
         preparador = Preparador_Menu(archivo_menu)
         secciones = preparador.cargar()
         self.ruta_menu = preparador.ruta_menu
-        self.acciones = acciones
         self.avisos = list(preparador.avisos)
         self.menus = {}
         self.principal = next(iter(secciones))
@@ -378,7 +376,7 @@ class Many_Menus:
         Parametros:
             nombre: seccion que se va a abrir; None selecciona el principal.
 
-        Actualiza ruta_actual, la ruta de presentacion del menu y ACCIONES.The_X_Men.
+        Actualiza ruta_actual y la ruta de presentacion del menu.
         Restaura el contexto incluso si ocurre una excepcion. Devuelve el resultado
         de mystyca(). Lanza ErrorMenu si faltan menus, no existe el destino o
         la seccion solicitada ya esta activa en la ruta actual.
@@ -393,26 +391,17 @@ class Many_Menus:
         nombre = self._nombre_menu(self.principal if nombre is None else nombre)
         if nombre in self.ruta_actual:
             raise ErrorMenu(f"La seccion {nombre!r} ya esta activa en esta ruta.")
-        sin_atributo = object()
-        anterior = getattr(self.acciones, "The_X_Men", sin_atributo)
         menu = self.menus[nombre]
         ruta_anterior = menu.ruta_presentacion
         self.ruta_actual.append(nombre)
         try:
             menu.ruta_presentacion = tuple(self.ruta_actual)
-            if self.acciones is not None:
-                self.acciones.The_X_Men = menu
             return menu.mystyca(
                 titulo=nombre, head_datapush=nombre, pad_x=self.pad_x
             )
         finally:
             menu.ruta_presentacion = ruta_anterior
             self.ruta_actual.pop()
-            if self.acciones is not None:
-                if anterior is sin_atributo:
-                    delattr(self.acciones, "The_X_Men")
-                else:
-                    self.acciones.The_X_Men = anterior
 
     def ejecutar_menu(self, archivo_menu: str | Path, acciones: Any = None) -> Any:
         """

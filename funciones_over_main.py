@@ -1,7 +1,5 @@
 from XindeX.dato_seguro import Sdata
 
-# ■ OBJETO XINDEX ACTIVO. 
-The_X_Men = None
 
 
 def pitagoras():
@@ -70,4 +68,4 @@ def exe_arquimedes():
     print("\n✅ Funcion ejecutada Teorema de Arquimedes.")
 
 def no_exist():
-    print("\n❌ Funcion ")
+    print("\n❌ Funcion no_exist")

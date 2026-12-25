@@ -522,9 +522,11 @@ El texto de entrada muestra la ruta recorrida, por ejemplo
 `■ (Asignaturas) (Ciencias) (IA) INTRO___`, con la sección actual en verde claro.
 Un `Over_Main` independiente muestra su título local en ese mismo color.
 
-Al regresar de una sección se restaura `ACCIONES.The_X_Men`, incluso si ocurre
-una excepción. Cada sección reutiliza su objeto registrado. Los ciclos se
-rechazan para evitar reabrir recursivamente un objeto que ya está activo.
+Al regresar de una sección se restauran la ruta y el menú activo, incluso si
+ocurre una excepción. El contexto permanece dentro de `Many_Menus`: el módulo
+de acciones solo aporta funciones y el gestor no añade ni modifica sus atributos.
+Cada sección reutiliza su objeto registrado. Los ciclos se rechazan para evitar
+reabrir recursivamente un objeto que ya está activo.
 
 El preparador devuelve un diccionario ordenado de secciones. Cada sección
 contiene su línea inicial y una lista `niveles`; cada nivel tiene `titulo`,
