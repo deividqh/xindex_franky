@@ -1,35 +1,43 @@
+# ■■■■■■■■■■■■■■
+# Clase que pide datos seguros al usuario por teclado y los devuelve en un diccionario.
+# La uso en este proyecto para pedir datos de entrada al usuario y que sean validados antes de ser usados en las funciones.
+# Es Opcional. Si no se necesita pedir datos, no hace falta usarla.
+# ■■■■■■■■■■■■■■
 from XindeX.dato_seguro import Sdata
 
-
+# ■■■■■■■■■■■■■■
+# Funciones del menu. Definidas por el usuario.
+# Quitar y poner las tuyas
+# ■■■■■■■■■■■■■■
 
 def pitagoras():
-    print("\n✅ Funcion ejecutada Pitagoras.")
+    print("✅ Funcion ► ejecutada Pitagoras.")
 
 def tales():
-    print("\n✅ Funcion ejecutada Tales.")
+    print("✅ Funcion ► ejecutada Tales.")
 
 def oceanos():
-    print("\n✅ Rios de España.")
+    print(" ✅ Rios de España.")
 
 def montañas():
-    print("\n✅ Funcion ejecutada Sistemas Montañosos.")
+    print("✅ Funcion ► ejecutada Sistemas Montañosos.")
 
 def alta_edad():
-    print("\n✅ Funcion ejecutada Alta Edad Media.")
+    print("✅ Funcion ► ejecutada Alta Edad Media.")
 
 def baja_edad():
-    print("\n✅ Funcion ejecutada Baja Edad Media.")
+    print("✅ Funcion ► ejecutada Baja Edad Media.")
 
 def funcion_historia():
-    print("\n✅ Funcion ejecutada Historia.")
+    print("✅ Funcion ► ejecutada Historia.")
 
-def exe_alta():
+def alta():
     alta_edad()
 
-def exe_baja():
+def baja():
     baja_edad()
 
-def exe_mundial():
+def mundial():
     # ■ EL ENVOLTORIO PIDE LOS DATOS Y LLAMA A LA FUNCION QUE LOS USA.
     dict_result = Sdata.get_data(key_dict='guerra', tipo='BETWEEN' , msg_entrada=['(P)rimera', '(S)egunda'] , valores_between=['P', 'S'] , permite_nulo=False)
     if dict_result is None:
@@ -40,32 +48,26 @@ def exe_mundial():
         what = 'Primera'
     elif dict_result.get('guerra') == 'S':
         what = 'Segunda'
-    print(f"\n✅ Funcion ejecutada {what} Guerra Mundial.")
+    print(f"\n✅ Funcion ► ejecutada {what} Guerra Mundial.")
 
-def _exe_mundial(numero):
+def _mundial(numero):
     # ■ ESTA FUNCION INTERNA EJECUTA LA ACCION CON LOS PARAMETROS RECIBIDOS.
-    print(f"\n✅ Funcion ejecutada  {numero}ª Guerra Mundial.")
+    print(f"\n✅ Funcion ► ejecutada  {numero}ª Guerra Mundial.")
 
-def exe_civil():
-    print("\n✅ Funcion ejecutada Guerra Civil Española.")
+def civil():
+    print("\n✅ Funcion ► ejecutada Guerra Civil Española.")
 
-def exe_rios():
+def rios():
     oceanos()
 
-def exe_sistemas():
+def sistemas():
     montañas()
 
-def exe_pitagoras():
-    pitagoras()
+def fisica():
+    print("✅ Funcion ► ejecutada Fisica.")
 
-def exe_tales():
-    tales()
-
-def exe_fisica():
-    print("\n✅ Funcion ejecutada Fisica.")
-
-def exe_arquimedes():
-    print("\n✅ Funcion ejecutada Teorema de Arquimedes.")
+def arquimedes():
+    print("✅ Funcion ► ejecutada Teorema de Arquimedes.")
 
 def no_exist():
-    print("\n❌ Funcion no_exist")
+    print("✅ Funcion ► no_exist")

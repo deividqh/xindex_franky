@@ -5,22 +5,22 @@ Ciencias       				>>> [Ciencias]
 [Humanidades]
 Historia       				>>> funcion_historia
     Historia Medieval
-        Alta Edad Media             >>> exe_alta
-        Baja Edad Media             >>> exe_baja
+        Alta Edad Media             >>> alta
+        Baja Edad Media             >>> baja
     Guerra Mundial
-        Primera Guerra Mundial      >>> exe_mundial
-        Segunda Guerra Mundial      >>> exe_mundial
-    Guerra Civil Española           >>> exe_civil
+        Primera Guerra Mundial      >>> mundial
+        Segunda Guerra Mundial      >>> mundial
+    Guerra Civil Española           >>> civil
 Geografia de España
-    Rios de España                  >>> exe_rios
-    Sistemas Montañosos             >>> exe_sistemas
+    Rios de España                  >>> rios
+    Sistemas Montañosos             >>> sistemas
 
 [Ciencias]
 Matematicas
-    Teorema de Pitagoras            >>> exe_pitagoras
-    Teorema de Tales                >>> exe_tales
-Fisica                              >>> exe_fisica
-    Teorema de Arquimedes           >>> exe_arquimedes
+    Teorema de Pitagoras            >>> pitagoras
+    Teorema de Tales                >>> tales
+Fisica                              >>> fisica
+    Teorema de Arquimedes           >>> arquimedes
     Inteligencia A.                 >>> [IA]
 
 [IA]

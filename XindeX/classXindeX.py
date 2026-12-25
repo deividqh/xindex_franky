@@ -790,9 +790,9 @@ class XindeX(MenuDvd):
 
         if self.F_RANK_Y_DEF.head:
             if self.b_mode_all == True: 
-                self.F_RANK_Y_DEF.head.push(data_push =['  ', " ■  Se ejecutan Padres(D) e Hijos(X)"], celda_inicio=self.DICC_CELDA['definiciones'] , b_lineal=True)
+                self.F_RANK_Y_DEF.head.push(data_push =['  ', " |  Se ejecutan Padres(D) e Hijos(X)"], celda_inicio=self.DICC_CELDA['definiciones'] , b_lineal=True)
             else:
-                self.F_RANK_Y_DEF.head.push(data_push =['  ', " ■  Sólo se ejecutan los Hijos(X)"], celda_inicio=self.DICC_CELDA['definiciones'], b_lineal=True)
+                self.F_RANK_Y_DEF.head.push(data_push =['  ', " |  Sólo se ejecutan los Hijos(X)"], celda_inicio=self.DICC_CELDA['definiciones'], b_lineal=True)
 
         lst_max_columnas = self.F_RANK_Y_DEF.get_lst_max_columnas()
         if not lst_max_columnas: return None
@@ -1532,7 +1532,7 @@ class Over_Main(XindeX):
 
         init(autoreset=True)      # Para usar colorama en Windows
 
-        self.pie_datapush = f'Salir {self.color_str(texto="<<<", color=Fore.RED)}  |  Help-Exec {self.color_str(texto="?")}  |  Repeat  {self.color_str(texto="<")}  |  Info  {self.color_str(texto="??")} '
+        self.pie_datapush = f'Salir {self.color_str(texto="<<<", color=Fore.LIGHTYELLOW_EX)}  |  Help-Exec {self.color_str(texto="?")}  |  Repeat  {self.color_str(texto="<")}  |  Info  {self.color_str(texto="??")} '
 
         # ■■ DICCIONARIO PARA EL CONTROL DE HILOS CON LAS EJECUCIONES =>b2 (INDEPENDIENTE)(DEMONIO) Y <<b2>> (DEPENDIETE)
         self.dicc_procesos = {}
