@@ -1,0 +1,1187 @@
+{
+  "avanzado": {
+    "a": {
+      "resultado": {
+        "pre": null,
+        "respuesta": "a",
+        "pos": null,
+        "xindex": 0
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "a",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "a1": {
+      "resultado": {
+        "pre": null,
+        "respuesta": "a1",
+        "pos": null,
+        "xindex": 1
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "a1",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "a.1": {
+      "resultado": {
+        "pre": null,
+        "respuesta": "a.1",
+        "pos": null,
+        "xindex": 1
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "a.1",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "a.1.": {
+      "resultado": {
+        "pre": null,
+        "respuesta": "a.1.",
+        "pos": null,
+        "xindex": 1
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "a.1.",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "a 1": {
+      "resultado": {
+        "pre": null,
+        "respuesta": "a 1",
+        "pos": null,
+        "xindex": 1
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "a 1",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "a-1": {
+      "resultado": {
+        "pre": null,
+        "respuesta": "a-1",
+        "pos": null,
+        "xindex": 1
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "a-1",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "a:1": {
+      "resultado": {
+        "pre": null,
+        "respuesta": "a:1",
+        "pos": null,
+        "xindex": 1
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "a:1",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "A": {
+      "resultado": null,
+      "salida": "A NOT FOUND ❌\n",
+      "lecturas": 2,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "A",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "sin valor": {
+      "resultado": null,
+      "salida": "sin valor NOT FOUND ❌\n",
+      "lecturas": 2,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "sin valor",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "": {
+      "resultado": null,
+      "salida": "",
+      "lecturas": 2,
+      "consultas": []
+    },
+    "   ": {
+      "resultado": null,
+      "salida": "",
+      "lecturas": 2,
+      "consultas": []
+    },
+    "  a1  ": {
+      "resultado": {
+        "pre": null,
+        "respuesta": "a1",
+        "pos": null,
+        "xindex": 1
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "a1",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "?": {
+      "resultado": {
+        "pre": null,
+        "respuesta": "?",
+        "pos": null,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "??": {
+      "resultado": {
+        "pre": null,
+        "respuesta": "??",
+        "pos": null,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "help": {
+      "resultado": {
+        "pre": null,
+        "respuesta": "help",
+        "pos": null,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "<": {
+      "resultado": {
+        "pre": null,
+        "respuesta": "<",
+        "pos": null,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "#": {
+      "resultado": {
+        "pre": null,
+        "respuesta": "#",
+        "pos": null,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "@": {
+      "resultado": {
+        "pre": null,
+        "respuesta": "@",
+        "pos": null,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "$": {
+      "resultado": {
+        "pre": null,
+        "respuesta": "$",
+        "pos": null,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "<<<": {
+      "resultado": null,
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "**a": {
+      "resultado": {
+        "pre": "**",
+        "respuesta": "a",
+        "pos": null,
+        "xindex": 0
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": [
+        {
+          "pre": "**",
+          "respuesta": "a",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "**a1": {
+      "resultado": {
+        "pre": "**",
+        "respuesta": "a1",
+        "pos": null,
+        "xindex": 1
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": [
+        {
+          "pre": "**",
+          "respuesta": "a1",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "**": {
+      "resultado": null,
+      "salida": "",
+      "lecturas": 2,
+      "consultas": [
+        {
+          "pre": "**",
+          "respuesta": "",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "**sin": {
+      "resultado": null,
+      "salida": "",
+      "lecturas": 2,
+      "consultas": [
+        {
+          "pre": "**",
+          "respuesta": "sin",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "=>a1": {
+      "resultado": {
+        "pre": "=>",
+        "respuesta": "a1",
+        "pos": null,
+        "xindex": 1
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": [
+        {
+          "pre": "=>",
+          "respuesta": "a1",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "=>a999": {
+      "resultado": null,
+      "salida": "",
+      "lecturas": 2,
+      "consultas": [
+        {
+          "pre": "=>",
+          "respuesta": "a999",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "=a1": {
+      "resultado": {
+        "pre": "=",
+        "respuesta": "a1",
+        "pos": null,
+        "xindex": 1
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": [
+        {
+          "pre": "=",
+          "respuesta": "a1",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "=z": {
+      "resultado": null,
+      "salida": "",
+      "lecturas": 2,
+      "consultas": [
+        {
+          "pre": "=",
+          "respuesta": "z",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "= a1": {
+      "resultado": null,
+      "salida": "",
+      "lecturas": 2,
+      "consultas": [
+        {
+          "pre": "=",
+          "respuesta": " a1",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "[a1]": {
+      "resultado": {
+        "pre": "[",
+        "respuesta": "a1",
+        "pos": "]",
+        "xindex": 1
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": [
+        {
+          "pre": "[",
+          "respuesta": "a1",
+          "pos": "]",
+          "xindex": null
+        }
+      ]
+    },
+    "[a.1]": {
+      "resultado": {
+        "pre": "[",
+        "respuesta": "a.1",
+        "pos": "]",
+        "xindex": 1
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": [
+        {
+          "pre": "[",
+          "respuesta": "a.1",
+          "pos": "]",
+          "xindex": null
+        }
+      ]
+    },
+    "[ a1 ]": {
+      "resultado": null,
+      "salida": "",
+      "lecturas": 2,
+      "consultas": [
+        {
+          "pre": "[",
+          "respuesta": " a1 ",
+          "pos": "]",
+          "xindex": null
+        }
+      ]
+    },
+    "[]": {
+      "resultado": null,
+      "salida": "",
+      "lecturas": 2,
+      "consultas": [
+        {
+          "pre": "[",
+          "respuesta": "",
+          "pos": "]",
+          "xindex": null
+        }
+      ]
+    },
+    "[a1": {
+      "resultado": null,
+      "salida": "[a1 NOT FOUND ❌\n",
+      "lecturas": 2,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "[a1",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "[a1]x": {
+      "resultado": null,
+      "salida": "[a1]x NOT FOUND ❌\n",
+      "lecturas": 2,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "[a1]x",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "\"uno\"": {
+      "resultado": {
+        "pre": "\"",
+        "respuesta": "uno",
+        "pos": "\"",
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "\"1-3\"": {
+      "resultado": {
+        "pre": "\"",
+        "respuesta": "1-3",
+        "pos": "\"",
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "\"\"": {
+      "resultado": {
+        "pre": "\"",
+        "respuesta": "",
+        "pos": "\"",
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "\"": {
+      "resultado": {
+        "pre": "\"",
+        "respuesta": "",
+        "pos": "",
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "\"uno": {
+      "resultado": null,
+      "salida": "\"uno NOT FOUND ❌\n",
+      "lecturas": 2,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "\"uno",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "list": {
+      "resultado": {
+        "pre": "list",
+        "respuesta": "",
+        "pos": null,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "listar": {
+      "resultado": {
+        "pre": "list",
+        "respuesta": "ar",
+        "pos": null,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "listado": {
+      "resultado": {
+        "pre": "list",
+        "respuesta": "ado",
+        "pos": null,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "LIST": {
+      "resultado": null,
+      "salida": "LIST NOT FOUND ❌\n",
+      "lecturas": 2,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "LIST",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "stop 1234": {
+      "resultado": {
+        "pre": "stop",
+        "respuesta": " 1234",
+        "pos": null,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "stopx": {
+      "resultado": {
+        "pre": "stop",
+        "respuesta": "x",
+        "pos": null,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "kill 99": {
+      "resultado": {
+        "pre": "kill",
+        "respuesta": " 99",
+        "pos": null,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "►": {
+      "resultado": {
+        "pre": "►",
+        "respuesta": "",
+        "pos": null,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "■ 99": {
+      "resultado": {
+        "pre": "■",
+        "respuesta": " 99",
+        "pos": null,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "1-3": {
+      "resultado": {
+        "pre": 1,
+        "respuesta": "-",
+        "pos": 3,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "3-1": {
+      "resultado": {
+        "pre": 3,
+        "respuesta": "-",
+        "pos": 1,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "-1-3": {
+      "resultado": {
+        "pre": 1,
+        "respuesta": "-",
+        "pos": 3,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "texto 2-5 fin": {
+      "resultado": {
+        "pre": 2,
+        "respuesta": "-",
+        "pos": 5,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "1-2-3": {
+      "resultado": {
+        "pre": 1,
+        "respuesta": "-",
+        "pos": 2,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "1--3": {
+      "resultado": null,
+      "salida": "1--3 NOT FOUND ❌\n",
+      "lecturas": 2,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "1--3",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "1 - 3": {
+      "resultado": null,
+      "salida": "1 - 3 NOT FOUND ❌\n",
+      "lecturas": 2,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "1 - 3",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "1-": {
+      "resultado": null,
+      "salida": "1- NOT FOUND ❌\n",
+      "lecturas": 2,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "1-",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "0-0": {
+      "resultado": {
+        "pre": 0,
+        "respuesta": "-",
+        "pos": 0,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    }
+  },
+  "numerico": {
+    "1": {
+      "resultado": {
+        "pre": null,
+        "respuesta": "1",
+        "pos": null,
+        "xindex": 0
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "1",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "1.1": {
+      "resultado": {
+        "pre": null,
+        "respuesta": "1.1",
+        "pos": null,
+        "xindex": 1
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "1.1",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "1.1.": {
+      "resultado": {
+        "pre": null,
+        "respuesta": "1.1.",
+        "pos": null,
+        "xindex": 1
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "1.1.",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "1 1": {
+      "resultado": {
+        "pre": null,
+        "respuesta": "1 1",
+        "pos": null,
+        "xindex": 1
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "1 1",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "1:1": {
+      "resultado": {
+        "pre": null,
+        "respuesta": "1:1",
+        "pos": null,
+        "xindex": 1
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "1:1",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "1-1": {
+      "resultado": {
+        "pre": 1,
+        "respuesta": "-",
+        "pos": 1,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "1-2": {
+      "resultado": {
+        "pre": 1,
+        "respuesta": "-",
+        "pos": 2,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "=1.1": {
+      "resultado": {
+        "pre": "=",
+        "respuesta": "1.1",
+        "pos": null,
+        "xindex": 1
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": [
+        {
+          "pre": "=",
+          "respuesta": "1.1",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "[1.1]": {
+      "resultado": {
+        "pre": "[",
+        "respuesta": "1.1",
+        "pos": "]",
+        "xindex": 1
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": [
+        {
+          "pre": "[",
+          "respuesta": "1.1",
+          "pos": "]",
+          "xindex": null
+        }
+      ]
+    }
+  },
+  "mayusculas": {
+    "A": {
+      "resultado": {
+        "pre": null,
+        "respuesta": "A",
+        "pos": null,
+        "xindex": 0
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "A",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "a": {
+      "resultado": null,
+      "salida": "a NOT FOUND ❌\n",
+      "lecturas": 2,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "a",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "A1": {
+      "resultado": {
+        "pre": null,
+        "respuesta": "A1",
+        "pos": null,
+        "xindex": 1
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "A1",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "A.1": {
+      "resultado": {
+        "pre": null,
+        "respuesta": "A.1",
+        "pos": null,
+        "xindex": 1
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "A.1",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "=>A1": {
+      "resultado": {
+        "pre": "=>",
+        "respuesta": "A1",
+        "pos": null,
+        "xindex": 1
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": [
+        {
+          "pre": "=>",
+          "respuesta": "A1",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "[A1]": {
+      "resultado": {
+        "pre": "[",
+        "respuesta": "A1",
+        "pos": "]",
+        "xindex": 1
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": [
+        {
+          "pre": "[",
+          "respuesta": "A1",
+          "pos": "]",
+          "xindex": null
+        }
+      ]
+    }
+  },
+  "basico": {
+    "a1": {
+      "resultado": {
+        "pre": null,
+        "respuesta": "a1",
+        "pos": null,
+        "xindex": 1
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "a1",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "a-1": {
+      "resultado": {
+        "pre": null,
+        "respuesta": "a-1",
+        "pos": null,
+        "xindex": 1
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "a-1",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "1-3": {
+      "resultado": null,
+      "salida": "",
+      "lecturas": 2,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "1-3",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "?": {
+      "resultado": {
+        "pre": null,
+        "respuesta": "?",
+        "pos": null,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "??": {
+      "resultado": {
+        "pre": null,
+        "respuesta": "??",
+        "pos": null,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "help": {
+      "resultado": {
+        "pre": null,
+        "respuesta": "help",
+        "pos": null,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "#": {
+      "resultado": null,
+      "salida": "",
+      "lecturas": 2,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "#",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "": {
+      "resultado": null,
+      "salida": "",
+      "lecturas": 2,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    },
+    "<<<": {
+      "resultado": null,
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "=>a1": {
+      "resultado": null,
+      "salida": "",
+      "lecturas": 2,
+      "consultas": [
+        {
+          "pre": null,
+          "respuesta": "=>a1",
+          "pos": null,
+          "xindex": null
+        }
+      ]
+    }
+  },
+  "procesos_reordenados": {
+    "list": {
+      "resultado": {
+        "pre": "list",
+        "respuesta": "",
+        "pos": null,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "listar": {
+      "resultado": {
+        "pre": "listar",
+        "respuesta": "",
+        "pos": null,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "listado": {
+      "resultado": {
+        "pre": "list",
+        "respuesta": "ado",
+        "pos": null,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    },
+    "stop 12": {
+      "resultado": {
+        "pre": "stop",
+        "respuesta": " 12",
+        "pos": null,
+        "xindex": null
+      },
+      "salida": "",
+      "lecturas": 1,
+      "consultas": []
+    }
+  }
+}

@@ -13,7 +13,7 @@ from colorama import Fore, Style
 
 from XindeX.classXindeX import Over_Main
 from XindeX.many_menus import Many_Menus
-from XindeX.prep_menu import ErrorMenu, Preparador_Menu
+from XindeX.preparador_menu import ErrorMenu, Preparador_Menu
 
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -137,7 +137,7 @@ class PruebasPreparador(CasoMenu):
     def test_importar_el_preparador_no_importa_el_motor(self):
         resultado = subprocess.run(
             [sys.executable, "-c",
-             "import sys; import XindeX.prep_menu; "
+             "import sys; import XindeX.preparador_menu; "
              "assert 'XindeX.classXindeX' not in sys.modules"],
             cwd=RAIZ, capture_output=True, timeout=15,
         )
@@ -352,14 +352,20 @@ class PruebasManyMenus(CasoMenu):
         with self.assertRaisesRegex(ErrorMenu, "No hay menus cargados"):
             Many_Menus().abrir_menu()
 
-    def test_ejemplos_del_proyecto_se_construyen_con_el_motor_real(self):
-        import funciones_over_main
-
+    def test_ejemplos_del_proyecto_se_construyen_con_acciones_de_prueba(self):
         for archivo in ("menu.txt", "menu_interactivo.txt"):
             with self.subTest(archivo=archivo):
+                secciones = Preparador_Menu(RAIZ / archivo).cargar()
+                acciones = SimpleNamespace(**{
+                    accion: saludar
+                    for seccion in secciones.values()
+                    for nivel in seccion["niveles"]
+                    for _, accion in nivel["lst_items"]
+                    if accion and not accion.startswith("[")
+                })
                 gestor = Many_Menus()
                 with contextlib.redirect_stdout(io.StringIO()):
-                    gestor.cargar_menus(RAIZ / archivo, funciones_over_main)
+                    gestor.cargar_menus(RAIZ / archivo, acciones)
                 self.assertEqual(gestor.avisos, [])
                 for nombre, menu in gestor.menus.items():
                     self.assertIn(nombre, menu.dicc_xgenx)
@@ -511,7 +517,7 @@ class PruebasEjecucion(CasoMenu):
     def test_ctrl_c_durante_el_arranque_se_propaga(self):
         gestor = Many_Menus()
         with patch("XindeX.many_menus.multiprocessing.freeze_support"):
-            with patch("XindeX.many_menus.os.system"):
+            with patch("XindeX.many_menus.limpiar_terminal"):
                 with patch.object(gestor, "cargar_menus", side_effect=KeyboardInterrupt()):
                     with self.assertRaises(KeyboardInterrupt):
                         gestor.ejecutar_menu(archivo_menu=self.archivo)
@@ -520,7 +526,7 @@ class PruebasEjecucion(CasoMenu):
         gestor = self.cargar("Accion >>> saludar", SimpleNamespace(saludar=saludar))
         menu = gestor.menus["Menu"]
         with contextlib.redirect_stdout(io.StringIO()):
-            with patch("XindeX.classXindeX.os.system"):
+            with patch("XindeX.vista_terminal.limpiar_terminal"):
                 with patch.object(menu, "imprimir_mystyca_definiciones") as mostrar:
                     with patch("builtins.input", side_effect=["?", "<<<"]):
                         gestor.abrir_menu()

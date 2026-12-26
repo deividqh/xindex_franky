@@ -1,10 +1,10 @@
 import multiprocessing
-import os
 from pathlib import Path
 from typing import Any
 
 from .classXindeX import Over_Main
-from .prep_menu import ErrorMenu, Preparador_Menu
+from .preparador_menu import ErrorMenu, Preparador_Menu
+from .dato_seguro.terminal_utils import limpiar_terminal
 
 
 class Many_Menus:
@@ -14,10 +14,12 @@ class Many_Menus:
     Cada seccion dispone de su propio objeto Over_Main. Un menu puede abrir
     otros desde cualquiera de sus niveles; al regresar se restaura el
     contexto anterior. La primera seccion del TXT es el menu principal.
+    Los acronimos AS solo cambian la ruta visible; las claves y relaciones
+    conservan los nombres reales de las secciones.
 
     Ejemplo de creacion y arranque, desde la carpeta del proyecto:
         from XindeX.many_menus import Many_Menus
-        import funciones_over_main as ACCIONES
+        import funciones_menu as ACCIONES
 
         if __name__ == "__main__":
             gestor = Many_Menus(
@@ -66,6 +68,7 @@ class Many_Menus:
         self.pad_x = pad_x
         
         self.menus: dict[str, Over_Main] = {}
+        self.acronimos: dict[str, str | None] = {}
 
         self.padres: dict[str, list[str]] = {}
         self.relaciones: list[dict[str, Any]] = []
@@ -96,6 +99,7 @@ class Many_Menus:
             acciones: modulo con las funciones; None si no se proporciona uno.
 
         Devuelve el diccionario seccion -> Over_Main, sin abrir la interfaz.
+        Guarda en acronimos el valor AS de cada seccion, o None si no lo tiene.
         Las acciones ausentes se avisan y quedan como None. Los errores del
         documento, los ciclos o un fallo de construccion generan ErrorMenu.
         No permite recargar mientras haya un menu activo.
@@ -114,6 +118,7 @@ class Many_Menus:
         self.principal = next(iter(secciones))
         self.padres = {nombre: [] for nombre in secciones}
         self.relaciones = []
+        self.acronimos = {nombre: seccion.get("acronimo") for nombre, seccion in secciones.items()}
         nombres = {nombre.casefold(): nombre for nombre in secciones}
         definiciones: dict[str, list[dict[str, Any]]] = {}
 
@@ -266,7 +271,7 @@ class Many_Menus:
         generan avisos. cargar_menus() lo llama antes de construir los objetos.
 
         Ejemplo para revisar de nuevo un documento ya cargado en el gestor:
-            from XindeX.prep_menu import Preparador_Menu
+            from XindeX.preparador_menu import Preparador_Menu
 
             secciones = Preparador_Menu("menu_interactivo.txt").cargar()
             gestor._validar_relaciones(secciones=secciones)
@@ -376,7 +381,8 @@ class Many_Menus:
         Parametros:
             nombre: seccion que se va a abrir; None selecciona el principal.
 
-        Actualiza ruta_actual y la ruta de presentacion del menu.
+        Actualiza ruta_actual con nombres reales y la ruta de presentacion con
+        el acronimo de cada seccion, o su nombre si no lo tiene.
         Restaura el contexto incluso si ocurre una excepcion. Devuelve el resultado
         de mystyca(). Lanza ErrorMenu si faltan menus, no existe el destino o
         la seccion solicitada ya esta activa en la ruta actual.
@@ -395,7 +401,9 @@ class Many_Menus:
         ruta_anterior = menu.ruta_presentacion
         self.ruta_actual.append(nombre)
         try:
-            menu.ruta_presentacion = tuple(self.ruta_actual)
+            menu.ruta_presentacion = tuple(
+                self.acronimos.get(seccion) or seccion for seccion in self.ruta_actual
+            )
             return menu.mystyca(
                 titulo=nombre, head_datapush=nombre, pad_x=self.pad_x
             )
@@ -426,7 +434,7 @@ class Many_Menus:
                 )
         """
         multiprocessing.freeze_support()
-        os.system("cls" if os.name == "nt" else "clear")
+        limpiar_terminal()
         self.cargar_menus(archivo_menu, acciones)
         return self.abrir_menu()
 

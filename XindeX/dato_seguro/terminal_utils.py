@@ -1,9 +1,39 @@
 """Utilidades visuales exclusivas de la terminal."""
 
+import os
 import shutil
+import subprocess
+import sys
 
 import pyfiglet
 from colorama import Fore
+
+
+def limpiar_terminal() -> None:
+    """Limpia una terminal interactiva cuando el entorno lo permite.
+
+    Windows conserva cls. En Unix se utiliza clear si esta disponible y TERM
+    no esta vacio ni es dumb. Una salida redirigida o ausente no se limpia.
+    Los fallos del sistema al limpiar se omiten; otros errores se propagan.
+
+    Ejemplo: limpiar_terminal().
+    """
+    try:
+        if sys.stdout is None or not sys.stdout.isatty():
+            return
+        if os.name == 'nt':
+            os.system('cls')
+            return
+        if os.name != 'posix':
+            return
+        if os.environ.get('TERM', '').strip().lower() in ('', 'dumb'):
+            return
+        comando = shutil.which('clear')
+        if comando is not None:
+            subprocess.run([comando], check=False, stderr=subprocess.DEVNULL)
+    except OSError:
+        # La limpieza es visual; no debe impedir el uso del menu.
+        return
 
 
 def big_text(texto:str, color='WHITE'):

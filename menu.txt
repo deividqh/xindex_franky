@@ -1,10 +1,10 @@
 Historia
     Historia Medieval
-        Alta Edad Media     >>> alta_edad
-        Baja Edad Media     >>> baja_edad
+        Alta Edad Media     >>> alta
+        Baja Edad Media     >>> baja
     Guerra Mundial
-        Primera Guerra Mundial >>> exe_mundial
-        Segunda Guerra Mundial >>> exe_mundial
+        Primera Guerra Mundial >>> mundial
+        Segunda Guerra Mundial >>> mundial
     Guerra Civil Española
 Geografia de España
     Rios de España >>> oceanos

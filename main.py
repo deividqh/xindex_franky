@@ -2,15 +2,14 @@ from pathlib import Path
 from XindeX.many_menus import Many_Menus
 
 # ■■■■■■■■■■■■■■■■■■■■■■■■■■■
-# Aquí, defines el módulo donde se encontrarán las funciones del menu. Es opcional.
-# import funciones_over_main as FUNCIONES_MENU
-
+# Aquí, defines el módulo donde se encontrarán las funciones del menu. 
 try:
-    import funciones_over_main as FUNCIONES_MENU
+    import funciones_menu as FUNCIONES_MENU
 except ImportError:
     FUNCIONES_MENU = None
 
 # ■■■■■■■■■■■■■■■■■■■■■■■■■■■
+# Aqui defines el archivo .txt que contiene el menu interactivo. 
 ARCHIVO_MENU = Path(__file__).resolve().with_name("menu_interactivo.txt")
 # ARCHIVO_MENU = Path(__file__).resolve().with_name("menu.txt")
 # ARCHIVO_MENU = Path(__file__).resolve().with_name("menu_vacio.txt")

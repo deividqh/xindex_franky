@@ -34,7 +34,11 @@ class Preparador_Menu:
             raise ErrorMenu("El separador de acciones no puede estar vacio.")
 
     def cargar(self) -> dict[str, dict[str, Any]]:
-        """Lee linea a linea. Conserva el orden, sin elegir el menu principal."""
+        """Lee linea a linea y conserva el orden y los acronimos opcionales AS.
+
+        No elige el menu principal. Cada seccion incluye acronimo=None cuando
+        AS falta o esta vacio. Ejemplo: secciones = preparador.cargar().
+        """
         self.secciones = {}
         self.avisos = []
         self._pila = []
@@ -55,8 +59,10 @@ class Preparador_Menu:
                     if not linea.strip():
                         continue
                     if linea.strip().startswith("["):
-                        nombre = self._leer_encabezado(linea, numero)
-                        seccion_actual = self._crear_seccion(nombre, numero, nombres)
+                        nombre, acronimo = self._leer_encabezado(linea, numero)
+                        seccion_actual = self._crear_seccion(
+                            nombre, numero, nombres, acronimo=acronimo
+                        )
                         continue
                     if seccion_actual is None:
                         seccion_actual = self._crear_seccion(
@@ -75,7 +81,14 @@ class Preparador_Menu:
                 self._avisar(seccion["linea"], f"la seccion [{nombre}] no contiene elementos")
         return self.secciones
 
-    def _crear_seccion(self, nombre: str, numero: int, nombres: dict[str, int]) -> dict[str, Any]:
+    def _crear_seccion(
+        self, nombre: str, numero: int, nombres: dict[str, int],
+        acronimo: str | None = None,
+    ) -> dict[str, Any]:
+        """Registra el nombre real y su acronimo visual opcional.
+
+        Ejemplo: prep._crear_seccion('Ciencias', 10, {}, acronimo='Cien').
+        """
         clave = nombre.casefold()
         if clave in nombres:
             raise self._error(
@@ -85,6 +98,7 @@ class Preparador_Menu:
         nombres[clave] = numero
         seccion = {
             "linea": numero,
+            "acronimo": acronimo,
             "niveles": [self._nuevo_nivel(nombre)],
         }
         self.secciones[nombre] = seccion
@@ -103,16 +117,31 @@ class Preparador_Menu:
             "lineas": [],
         }
 
-    def _leer_encabezado(self, linea: str, numero: int) -> str:
+    def _leer_encabezado(self, linea: str, numero: int) -> tuple[str, str | None]:
+        """Separa [Nombre] y AS sin distinguir el caso de la palabra clave.
+
+        Todo el texto posterior a AS es el acronimo, recortado en los extremos.
+        AS ausente o vacio devuelve None. No modifica el nombre real.
+
+        Ejemplo: prep._leer_encabezado('[Tema] as as', 1) == ('Tema', 'as').
+        """
         contenido = linea.strip()
         if linea != linea.lstrip(" \t"):
             raise self._error(numero, "los encabezados no pueden tener indentacion")
-        if not contenido.endswith("]"):
+        nombre, cierre, resto = contenido[1:].partition("]")
+        if not cierre:
             raise self._error(numero, "encabezado de seccion incompleto")
-        nombre = contenido[1:-1].strip()
+        nombre = nombre.strip()
         if not nombre or "[" in nombre or "]" in nombre:
             raise self._error(numero, f"nombre de seccion no valido: {nombre!r}")
-        return nombre
+        acronimo = None
+        if resto.strip():
+            partes = resto.split(maxsplit=1)
+            if partes[0].casefold() != "as":
+                raise self._error(numero, "solo se admite AS despues del encabezado de seccion")
+            if len(partes) == 2:
+                acronimo = partes[1].strip() or None
+        return nombre, acronimo
 
     def _agregar_linea(
         self, seccion: dict[str, Any], linea: str, numero: int

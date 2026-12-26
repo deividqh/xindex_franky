@@ -2,6 +2,11 @@ import os
 import re
 import traceback
 from colorama import Fore, Style, init
+from .menu_dvd import MenuDvd
+from .gestor_procesos import GestorProcesos
+from .vista_terminal import VistaTerminal
+from .interprete_comandos import InterpreteComandos
+from .ejecutor_acciones import EjecutorAcciones
 from .Franky import F_r_a_n_k_y
 # import pyfiglet                               # ■ LETRAS GRANDES.
 from .dato_seguro import Sdata     # Clase de complemento de Over_Main para cachar datos (permite NULL, valores por defecto, validacion de tipos...) por teclado.
@@ -34,145 +39,6 @@ class COL(Column):
 
 # ============================================================================================
 # ============================================================================================
-class MenuDvd():
-    """ 
-    Def: Define las partes esenciales de un menu Simple: Asociando item a funcion y dando un orden y un índice.  
-    """
-    TAB = '    '        # CTE TABULADO.... usado para los LEVELS
-
-    def __init__(self, titulo:str, lst_items:list, lst_funciones:list=None):               
-        """ 
-        ■ CREA UN MENU. 
-        UN MENU ESTÁ DEFINIDO POR:
-            [titulo](str)
-            [lst_items](list)  : Los Items(Elementos Visibles) del menu que el usuario tiene que seleccionar.
-            [lst_funciones](list)  : Lista de Funciones asociadas a cada lst_items... pueden ser None si no tiene funcion asociada.        
-        """
-        # ■■ RECOGE TITULO
-        self.titulo     = titulo      # El titulo e indice del menu. aparece por defecto en el HEAD es el id del menu.
-
-        # ■■ RECOGE LISTA DE ITEMS
-        self.lst_items = lst_items      # cada item(str) es el contenido del Menu. CUERPO 
-        
-        if lst_funciones == None:
-            # ■■ SI NO PASAS LST_FUNC (LAS FUNCIONES DE CADA ITEM), LAS INICIALIZO A NONE....DON'T WORRY :)
-            self.lst_funciones = [None for i in range(len(self.lst_items))]
-        else:
-            # ■■ La funcion que se pasa asociada por posicion al Item de lst_items
-            self.lst_funciones   = lst_funciones              
-        
-        # ■■ GENERA LA LISTA DE NUMERACION RELATIVA ( del ZERO al n )
-        self.lst_index_rltv = [i for i in range(len(self.lst_items))]
-        
-        # ■■ VALIDACION DE TAMAÑO DE LISTAS. IGUALAR TODAS A:  self.lst_items      
-        self.igualar_listas(listaKeys=self.lst_items, listaToReLong=self.lst_funciones)
-         
-        # ■■■■■■■■■■■■■■■■■■■■■■■■■■
-        # DICCIONARIO RESULTADO ████  
-        #   ■ {'titulo_menu': list( 'item_1_menu' , func_item_1 )  }   ==> Se genera 1 por Menu. 
-        #   ■ Es de donde tiene que coger ■terminator_executor_■ la informacion para ejecutar al funcion.
-        self.dicc_menu = dict(zip(self.lst_items, self.lst_funciones))
-        
-        # ■■ MENSAJE DE PEDIDA DE DATO AL USUARIO
-        # self.entradilla_data_user = '\nIntro Opcion '     
-        self.entradilla_data_user = 'Intro Opcion '     
-    
-    def __str__(self):  
-        """ ■ Cuando se imprime la clase """              
-        return f'Titulo=> {self.titulo} Items =>{self.lst_items}'
-    
-    def valid_unpack(self, lst_items):
-        """  
-        ■ VALIDA LA ESTRUCTURA DE ENTRADA 
-        • CALLED: ...llamada desde self.AddX()
-        [lst_items] 
-            [('F_RANK_Y', <function info_TABLERO at 0x000001E02A476340>), ('IMPRIMIR', <function info_IMPRIMIR at 0x000001E02A4765C0>), ('GET', <function info_GETTING at 0x000001E02A476A20>), ('PUSH', <function info_push at 0x000001E02A477420>), ('DEL', <function info_DEL at 0x000001E02A476DE0>), ('RANGOS', <function info_RANGO at 0x000001E02A477060>), ('MISCELANEA', None)]
-        • SALIDA: 
-            lst_ITM • ['F_RANK_Y', 'IMPRIMIR', 'GET', 'PUSH', 'DEL', 'RANGOS', 'MISCELANEA']
-            lst_FNC • [<function info_TABLERO at 0x000001E02A476340>, <function info_IMPRIMIR at 0x000001E02A4765C0>, <function info_GETTING at 0x000001E02A476A20>, <function info_push at 0x000001E02A477420>, <function info_DEL at 0x000001E02A476DE0>, <function info_RANGO at 0x000001E02A477060>, None]
-        """
-        lst_ITM = []
-        lst_FNC = []
-        try:
-            if isinstance(lst_items, list) or isinstance(lst_items, tuple):                
-                for titulo, funcion in lst_items:
-                    """ TITULO """
-                    if not isinstance(titulo, str): 
-                        print(f'Error en la Estructura de {lst_items} \nLos titulos deben ser String....revisa por favor ')
-                        return None, None
-                    else:
-                        lst_ITM.append(titulo)
-                    """ FUNCION """
-                    if not callable(funcion):       # ► IF NOT funcion ►
-                        if funcion is None:             # ► PERMITE NONE como Funcion.
-                            lst_FNC.append(None)    
-                        else:                           # ► Aqui se puede valorar meter otro tipo de datos que no sea ejecutable(callable) o None.    
-                            return None, None           
-                    else:                           # ► IF FUNCION ►
-                        lst_FNC.append(funcion)
-            else:
-                return None, None
-            
-            return lst_ITM, lst_FNC
-        except:
-            return None, None
-        pass
-    
-    # CAMBIA EL ESTILO(CARACTERES DE CABECERA, PIE, PRE-NUM , POST-NUM)
-    def style(self, entradilla_data_user:str='\nIntro Opt (XindeX)..... '):
-        """ ■■ Pone un Nuevo mensaje de entrada de Usuario.
-        ■ EJEMPLO: 
-            The_X_Men.style( entradilla_data_user = '\n Mete Opcion... ' )
-        """
-        if isinstance(entradilla_data_user, str):
-            self.entradilla_data_user = entradilla_data_user
-        else:
-            self.entradilla_data_user = '\nIntro Opt (XindeX)..... '
-
-    
-    # El item de una fila
-    def get_item(self, indice):
-        """ ■■ Devuelve el ITEM de un Menu. 
-        [row](int): Numero de POSICION (posicion secuencial) del item a recuperar
-        ► CALLED::: ► mystyca_scaner_genetico ► get_list_padres_mystyca ► mystyca_keys
-        ■ EJEMPLO:  
-            item = menu_dvd.get_item(indice=i)
-        ■ RETORNO:
-            1• El nombre del item. Pejemplo 'Matematicas' 
-            2• None, si no encuentra resultado.
-        """
-        fila_menu=f''
-        if 0 <= indice < len(self.lst_items):
-            for i , item_menu in enumerate(self.lst_items):            
-                if i == indice :
-                    return f'{ item_menu }'      
-    
-    # IGUALA LAS LISTAS
-    def igualar_listas(self, listaKeys:list, listaToReLong:list, valorRelleno = ''):
-        """ ■■ Trata las longitudes de las listas e iguala sus longitudes según •listaKeys como referencia.
-        La que se Re-dimensiona tiene que creccer o decrecer •listaToReLong para igualarse con •listaKeys.
-        [listaKeys](list): Lista de referencia a copiar su dimension.
-        [listaToReLong](list): lista a cambiar de dimension.
-        [valorRelleno](any): en caso de que listaKeys>listaToRelong, hay que rellenar con un nuevo valor. en caso de funciones, None(by Def)
-        
-        ■ EJEMPLO: 
-            self.igualar_listas(listaKeys=self.lst_items, listaToReLong=self.lst_funciones)
-        """
-        if len(listaKeys)==len(listaToReLong):
-            return listaToReLong
-        elif len(listaKeys)>len(listaToReLong):
-            # print("long dicc > longTipo.....tipos hasta longTipo y luego Tipo=str y PERMITENULL=False")
-            listaNewTipos=[valorRelleno for i, (k) in enumerate(listaKeys) if i >= len(listaToReLong)]
-            listaToReLong = listaToReLong + listaNewTipos
-            # print(listaToReLong)
-        else:
-            # print("long dicc < longTipo.....vale hasta la long del dicc- hay que reducir la dimension del la listaToReLong")
-            longListaTipos = len(listaToReLong)
-            longListaKeys  = len(listaKeys)
-            for i in range(longListaKeys , longListaTipos ):
-                listaToReLong.pop()
-
-        return listaToReLong
     
 # ███████████████████████████████████████████████████████████████████████████████████████████████████████
 # ███████████████████████████████████████████████████████████████████████████████████████████████████████
@@ -208,6 +74,8 @@ class XindeX(MenuDvd):
               ■ ■ ■ b_loop=True         ► Se Sale por '<<<'
         """        
         # ■■■■■■■■■■■■■■■■■■■■■■■■ RELACIONADASA CON LA LA LOGICA DE LA APLICACION
+        self._vista_terminal = VistaTerminal()
+        self._interprete_comandos = InterpreteComandos()
         self.tipo_index = tipo_index
         self.b_mode_all = b_mode_all
         self.b_loop = b_loop    # ■■ Define si se sale por <<< o nos vale sólo para una ejecución...tb para definir mas adelante una última vuelta. 
@@ -770,36 +638,20 @@ class XindeX(MenuDvd):
     
     # ■■■ CUANDO PULSA   '?' ... Llamada desde terminator__executor
     def imprimir_mystyca_definiciones(self, menu_dvd, lista_m_i_l_a_n_p_i_f:list):
-        """ ■■ CUANDO SE PULSA '?'  ► Imprime el Menú con los Items y las Funciones , definiciones y el modo de ejecución.
-        [menu_dvd](MenuDvd) : Objeto MenuDvd que se va a imprimir. ► <classIndeX.classXindeX.MenuDvd object at 0x0000020E07AD23C0>
-        [lista_m_i_l_a_n_p_i_f](list) : Lista de listas con la configuracion genetica de los menus. ►[('MenuPpal', 'F_RANK_Y', 0, '0.', 0, '-', '-', <function info_TABLERO at 0x0000020F388C9440>), ('SUB_CREAR', '\x1b[92mCOMO\x1b[39m \x1b[31mEMPEZAR\x1b[39m / \x1b[92mHOW\x1b[39m \x1b[31mBEGIN', 1, '0.1.', 0, 'MenuPpal', 0, <function info_begin at 0x0000020F388C93A0>), ('SUB_CREAR', '\x1b[33mCREAR FRANKY\x1b[0m... Crea un Tablero ', 1, '0.1.', 1, 'MenuPpal', 0, <function crear_tablero at 0x0000020F388C94E0>), ('SUB_CREAR', '\x1b[33mINICIALIZA\x1b[0m Tablero (default)', 1, '0.1.', 2, 'MenuPpal', 0, <function iniciar_tablero at 0x0000020F388C9580>), ('SUB_CREAR', '\x1b[92mMODE \x1b[31m(EXCEL)', 1, '0.1.', 3, 'MenuPpal', 0, <function mode_excel at 0x0000020F388C9620>), ('MenuPpal', 'IMPRIMIR', 0, '0.', 1, '-', '-', <function info_IMPRIMIR at 0x0000020F388C96C0>), ('SUB_IMPR', 'IMPRIMIR Modo  \x1b[33mMax', 1, '0.1.', 0, 'MenuPpal', 1, <function print_max at 0x0000020F388C9760>), ('SUB_IMPR', 'IMPRIMIR Modo Literal /  \x1b[33mMosaico\x1b[0m', 1, '0.1.', 1, 'MenuPpal', 1, <function print_literal at 0x0000020F388C9800>), ('SUB_IMPR', 'IMPRIMIR Modo  \x1b[33mFixed', 1, '0.1.', 2, 'MenuPpal', 1, <function print_fixed at 0x0000020F388C98A0>), ('SUB_IMPR', 'IMPRIMIR Modo  \x1b[33mLista', 1, '0.1.', 3, 'MenuPpal', 1, <function print_personal at 0x0000020F388C9940>), ('SUB_IMPR', 'IMPRIMIR \x1b[33mALL IN ONE\x1b[0m (FROM-TO)', 1, '0.1.', 4, 'MenuPpal', 1, <function print_from_to at 0x0000020F388C9A80>), ('MenuPpal', 'GET', 0, '0.', 2, '-', '-', <function info_GETTING at 0x0000020F388C9B20>), ('SUB_GET', 'GETTING \x1b[36mFila', 1, '0.1.', 0, 'MenuPpal', 2, <function get_fila at 0x0000020F388C9D00>), ('SUB_GET', 'GETTING \x1b[36mColumna', 1, '0.1.', 1, 'MenuPpal', 2, <function get_columna at 0x0000020F388C9DA0>), ('SUB_GET', 'GETTING Valor By \x1b[36mFila-Columna\x1b[0m', 1, '0.1.', 2, 'MenuPpal', 2, <function get_fila_columna at 0x0000020F388C9C60>), ('SUB_GET', 'GETTING Valor By \x1b[36mCelda\x1b[0m(A:0)', 1, '0.1.', 3, 'MenuPpal', 2, <function get_celda at 0x0000020F388C9BC0>), ('SUB_GET', 'GETTING \x1b[36mMatriz Values', 1, '0.1.', 4, 'MenuPpal', 2, <function get_matriz_values at 0x0000020F388C9E40>), ('MenuPpal', 'PUSH', 0, '0.', 3, '-', '-', <function info_push at 0x0000020F388CA520>), ('SUB_PUSH', 'PUSH \x1b[32mMATRIZ', 1, '0.1.', 0, 'MenuPpal', 3, <function matriz_to_tablero at 0x0000020F388CA5C0>), ('SUB_PUSH', 'PUSH \x1b[32mLISTA', 1, '0.1.', 1, 'MenuPpal', 3, <function push_lista at 0x0000020F388CA8E0>), ('SUB_PUSH', 'PUSH OVER \x1b[32mFila', 1, '0.1.', 2, 'MenuPpal', 3, <function push_valor_over_fila at 0x0000020F388CA7A0>), ('SUB_PUSH', 'PUSH OVER \x1b[32mColumn', 1, '0.1.', 3, 'MenuPpal', 3, <function push_valor_over_columna at 0x0000020F388CA840>), ('SUB_PUSH', 'PUSH Valor \x1b[32mBy Celda (C:3)', 1, '0.1.', 4, 'MenuPpal', 3, <function push_celda at 0x0000020F388CA700>), ('SUB_PUSH', 'PUSH valor \x1b[32mBy fila / columna', 1, '0.1.', 5, 'MenuPpal', 3, <function push_fila_columna at 0x0000020F388CA660>), ('MenuPpal', 'DEL', 0, '0.', 4, '-', '-', <function info_DEL at 0x0000020F388C9EE0>), ('SUB_DEL', 'DEL \x1b[36mFila\x1b[0m Over F_RANK_Y', 1, '0.1.', 0, 'MenuPpal', 4, <function del_fila at 0x0000020F388CA020>), ('SUB_DEL', 'Del \x1b[36mColumn\x1b[0m', 1, '0.1.', 1, 'MenuPpal', 4, <function del_columna at 0x0000020F388CA0C0>), ('SUB_DEL', 'Del \x1b[36mCelda\x1b[0m', 1, '0.1.', 2, 'MenuPpal', 4, <function del_celda at 0x0000020F388C9F80>), ('MenuPpal', 'RANGOS', 0, '0.', 5, '-', '-', <function info_RANGO at 0x0000020F388CA160>), ('SUB_RANGOS', '\x1b[32mCREAR\x1b[0m Rango', 1, '0.1.', 0, 'MenuPpal', 5, <function crear_rango at 0x0000020F388CA200>), ('SUB_RANGOS', '\x1b[32mBUSCAR\x1b[0m Rango', 1, '0.1.', 1, 'MenuPpal', 5, <function buscar_rango at 0x0000020F388CA2A0>), ('SUB_RANGOS', '\x1b[32mELIMINAR\x1b[0m Rango', 1, '0.1.', 2, 'MenuPpal', 5, <function delete_rango at 0x0000020F388CA340>), ('SUB_RANGOS', '\x1b[32mIMPRIMIR x \x1b[33mNombre Rango', 1, '0.1.', 3, 'MenuPpal', 5, <function print_rango at 0x0000020F388C99E0>), ('SUB_RANGOS', '\x1b[32mVER\x1b[0m INFO Rangos Tablero', 1, '0.1.', 4, 'MenuPpal', 5, <function ver_info_rangos at 0x0000020F388CA3E0>), ('SUB_RANGOS', '\x1b[32mPULL TO\x1b[0m \x1b[33mRANGO', 1, '0.1.', 5, 'MenuPpal', 5, <function pull at 0x0000020F388CA480>), ('MenuPpal', 'MISCELANEA', 0, '0.', 6, '-', '-', None), ('SUB_MISC', '\x1b[33mPUSH \x1b[31mMASIVO', 1, '0.1.', 0, 'MenuPpal', 6, <function push_masivo at 0x0000020F388CA980>), ('SUB_MISC', 'Prueba \x1b[35mIMPRESION MASIVA', 1, '0.1.', 1, 'MenuPpal', 6, <function impresion_masiva at 0x0000020F388CAAC0>), ('SUB_MISC', 'Get \x1b[32m General Data \x1b[0m', 1, '0.1.', 2, 'MenuPpal', 6, <function get_datos_generales at 0x0000020F388CAA20>), ('SUB_MISC', 'Cambia \x1b[35mHEAD', 1, '0.1.', 3, 'MenuPpal', 6, <function cambia_cabecera at 0x0000020F388CAB60>), ('SUB_MISC', 'Cambia \x1b[35mPIE', 1, '0.1.', 4, 'MenuPpal', 6, <function cambia_pie at 0x0000020F388CAC00>), ('SUB_MISC', '\x1b[33mSet \x1b[35mColor\x1b[0m Marco', 1, '0.1.', 5, 'MenuPpal', 6, <function set_color_marco at 0x0000020F388CAD40>), ('SUB_MISC', 'Set  \x1b[35mTipo de Marco', 1, '0.1.', 6, 'MenuPpal', 6, <function set_estilo_marco at 0x0000020F388CACA0>), ('SUB_MISC', '\x1b[33mCambia \x1b[35mColor\x1b[0m MODE EXCEL', 1, '0.1.', 7, 'MenuPpal', 6, <function set_color_excel at 0x0000020F388CADE0>)]
-        ► CALLED: self.terminator__executor() y self.terminator__executor() sobre-escrito de Over-Main
-        ■ EJEMPLO: 
-            self.imprimir_mystyca_definiciones( menu_dvd = self.menu_dvd , lista_m_i_l_a_n_p_i_f = self.lst__men_itm_lev_ape_name_padr_ipadr_func )
-        ■ SALIDA: 
-            1• None si no se puede imprimir.
-            2• Salida por terminal del XindeX con los Items y las Funciones asociadas o (-) en caso de que funcion == None.
+        """Muestra definiciones y funciones sin cambiar el contrato del comando ?.
+
+        Ejemplo: menu.imprimir_mystyca_definiciones(menu.menu_dvd,
+                                                  menu.lst__men_itm_lev_ape_name_padr_ipadr_func).
         """
-        # ■■ VALIDA TITULO Y EXISTENCIA EN LA GENETICA(CONFIG)
-        if not menu_dvd or not lista_m_i_l_a_n_p_i_f: 
+        if not menu_dvd or not lista_m_i_l_a_n_p_i_f:
             return None
-
-        lst_definicion_item  = self.get_lst_definiciones( menu_dvd = menu_dvd, lista_m_i_l_a_n_p_i_f = lista_m_i_l_a_n_p_i_f )
-        # ■■■ CARGA EL TABLERO CON LA NUEVA DEFINICION DE ITEM, PERO NO LO IMPRIME, SOLO LO PREPARA. LAS FUNCIONES NO SE CARGAN.
-        self.F_RANK_Y_DEF.push( data_push=lst_definicion_item, celda_inicio=self.DICC_CELDA['definiciones'],  eje='Y' )
-
-        if self.F_RANK_Y_DEF.head:
-            if self.b_mode_all == True: 
-                self.F_RANK_Y_DEF.head.push(data_push =['  ', " |  Se ejecutan Padres(D) e Hijos(X)"], celda_inicio=self.DICC_CELDA['definiciones'] , b_lineal=True)
-            else:
-                self.F_RANK_Y_DEF.head.push(data_push =['  ', " |  Sólo se ejecutan los Hijos(X)"], celda_inicio=self.DICC_CELDA['definiciones'], b_lineal=True)
-
-        lst_max_columnas = self.F_RANK_Y_DEF.get_lst_max_columnas()
-        if not lst_max_columnas: return None
-
-        # ■■ IMPRIMIR EL TABLERO DE DEFINICION.
-        # self.F_RANK_Y_DEF.imprimir(lista=lst_max_columnas, sp_between = 3 , ancho_columna = None )
-        self.F_RANK_Y_DEF.imprimir(sp_between = 3 , ancho_columna = None )
+        definiciones = self.get_lst_definiciones(
+            menu_dvd=menu_dvd, lista_m_i_l_a_n_p_i_f=lista_m_i_l_a_n_p_i_f,
+        )
+        self._vista_terminal.imprimir_definiciones(
+            self.F_RANK_Y_DEF, definiciones, self.DICC_CELDA['definiciones'],
+            self.b_mode_all,
+        )
     
     # ■■■ OBTIENE LA LISTA DE DEFINICIONES (B_EXEC_ALL)    
     def get_lst_definiciones( self, menu_dvd, lista_m_i_l_a_n_p_i_f:list ):
@@ -929,61 +781,27 @@ class XindeX(MenuDvd):
     # ███████████████████████████████████████████████████████████████████████████████████
     # ████████████ XAVIER  pide datos al Usuario y le saca un Dato por Teclado ██████████
     def xavier_get_dicc_respuesta(self, menu_dvd, lista_m_i_l_a_n_p_i_f:list=None):
-        """ ■■ Def: Pide Un dato al Usuario y valida (self.get_xindex ) que da una respuesta valida('b2' pejemp) con respecto a la geneticaX
-        [menu_dvd] : el objeto MenuDvd (principal) sobre el que se trabaja. <classIndeX.classXindeX.MenuDvd object at 0x0000020E07AD23C0>
-        [lista_m_i_l_a_n_p_i_f](list): lista genetica.  ►[('MenuPpal', 'F_RANK_Y', 0, '0.', 0, '-', '-', <function info_TABLERO at 0x0000020F388C9440>), ('SUB_CREAR', '\x1b[92mCOMO\x1b[39m \x1b[31mEMPEZAR\x1b[39m / \x1b[92mHOW\x1b[39m \x1b[31mBEGIN', 1, '0.1.', 0, 'MenuPpal', 0, <function info_begin at 0x0000020F388C93A0>), ('SUB_CREAR', '\x1b[33mCREAR FRANKY\x1b[0m... Crea un Tablero ', 1, '0.1.', 1, 'MenuPpal', 0, <function crear_tablero at 0x0000020F388C94E0>), ('SUB_CREAR', '\x1b[33mINICIALIZA\x1b[0m Tablero (default)', 1, '0.1.', 2, 'MenuPpal', 0, <function iniciar_tablero at 0x0000020F388C9580>), ('SUB_CREAR', '\x1b[92mMODE \x1b[31m(EXCEL)', 1, '0.1.', 3, 'MenuPpal', 0, <function mode_excel at 0x0000020F388C9620>), ('MenuPpal', 'IMPRIMIR', 0, '0.', 1, '-', '-', <function info_IMPRIMIR at 0x0000020F388C96C0>), ('SUB_IMPR', 'IMPRIMIR Modo  \x1b[33mMax', 1, '0.1.', 0, 'MenuPpal', 1, <function print_max at 0x0000020F388C9760>), ('SUB_IMPR', 'IMPRIMIR Modo Literal /  \x1b[33mMosaico\x1b[0m', 1, '0.1.', 1, 'MenuPpal', 1, <function print_literal at 0x0000020F388C9800>), ('SUB_IMPR', 'IMPRIMIR Modo  \x1b[33mFixed', 1, '0.1.', 2, 'MenuPpal', 1, <function print_fixed at 0x0000020F388C98A0>), ('SUB_IMPR', 'IMPRIMIR Modo  \x1b[33mLista', 1, '0.1.', 3, 'MenuPpal', 1, <function print_personal at 0x0000020F388C9940>), ('SUB_IMPR', 'IMPRIMIR \x1b[33mALL IN ONE\x1b[0m (FROM-TO)', 1, '0.1.', 4, 'MenuPpal', 1, <function print_from_to at 0x0000020F388C9A80>), ('MenuPpal', 'GET', 0, '0.', 2, '-', '-', <function info_GETTING at 0x0000020F388C9B20>), ('SUB_GET', 'GETTING \x1b[36mFila', 1, '0.1.', 0, 'MenuPpal', 2, <function get_fila at 0x0000020F388C9D00>), ('SUB_GET', 'GETTING \x1b[36mColumna', 1, '0.1.', 1, 'MenuPpal', 2, <function get_columna at 0x0000020F388C9DA0>), ('SUB_GET', 'GETTING Valor By \x1b[36mFila-Columna\x1b[0m', 1, '0.1.', 2, 'MenuPpal', 2, <function get_fila_columna at 0x0000020F388C9C60>), ('SUB_GET', 'GETTING Valor By \x1b[36mCelda\x1b[0m(A:0)', 1, '0.1.', 3, 'MenuPpal', 2, <function get_celda at 0x0000020F388C9BC0>), ('SUB_GET', 'GETTING \x1b[36mMatriz Values', 1, '0.1.', 4, 'MenuPpal', 2, <function get_matriz_values at 0x0000020F388C9E40>), ('MenuPpal', 'PUSH', 0, '0.', 3, '-', '-', <function info_push at 0x0000020F388CA520>), ('SUB_PUSH', 'PUSH \x1b[32mMATRIZ', 1, '0.1.', 0, 'MenuPpal', 3, <function matriz_to_tablero at 0x0000020F388CA5C0>), ('SUB_PUSH', 'PUSH \x1b[32mLISTA', 1, '0.1.', 1, 'MenuPpal', 3, <function push_lista at 0x0000020F388CA8E0>), ('SUB_PUSH', 'PUSH OVER \x1b[32mFila', 1, '0.1.', 2, 'MenuPpal', 3, <function push_valor_over_fila at 0x0000020F388CA7A0>), ('SUB_PUSH', 'PUSH OVER \x1b[32mColumn', 1, '0.1.', 3, 'MenuPpal', 3, <function push_valor_over_columna at 0x0000020F388CA840>), ('SUB_PUSH', 'PUSH Valor \x1b[32mBy Celda (C:3)', 1, '0.1.', 4, 'MenuPpal', 3, <function push_celda at 0x0000020F388CA700>), ('SUB_PUSH', 'PUSH valor \x1b[32mBy fila / columna', 1, '0.1.', 5, 'MenuPpal', 3, <function push_fila_columna at 0x0000020F388CA660>), ('MenuPpal', 'DEL', 0, '0.', 4, '-', '-', <function info_DEL at 0x0000020F388C9EE0>), ('SUB_DEL', 'DEL \x1b[36mFila\x1b[0m Over F_RANK_Y', 1, '0.1.', 0, 'MenuPpal', 4, <function del_fila at 0x0000020F388CA020>), ('SUB_DEL', 'Del \x1b[36mColumn\x1b[0m', 1, '0.1.', 1, 'MenuPpal', 4, <function del_columna at 0x0000020F388CA0C0>), ('SUB_DEL', 'Del \x1b[36mCelda\x1b[0m', 1, '0.1.', 2, 'MenuPpal', 4, <function del_celda at 0x0000020F388C9F80>), ('MenuPpal', 'RANGOS', 0, '0.', 5, '-', '-', <function info_RANGO at 0x0000020F388CA160>), ('SUB_RANGOS', '\x1b[32mCREAR\x1b[0m Rango', 1, '0.1.', 0, 'MenuPpal', 5, <function crear_rango at 0x0000020F388CA200>), ('SUB_RANGOS', '\x1b[32mBUSCAR\x1b[0m Rango', 1, '0.1.', 1, 'MenuPpal', 5, <function buscar_rango at 0x0000020F388CA2A0>), ('SUB_RANGOS', '\x1b[32mELIMINAR\x1b[0m Rango', 1, '0.1.', 2, 'MenuPpal', 5, <function delete_rango at 0x0000020F388CA340>), ('SUB_RANGOS', '\x1b[32mIMPRIMIR x \x1b[33mNombre Rango', 1, '0.1.', 3, 'MenuPpal', 5, <function print_rango at 0x0000020F388C99E0>), ('SUB_RANGOS', '\x1b[32mVER\x1b[0m INFO Rangos Tablero', 1, '0.1.', 4, 'MenuPpal', 5, <function ver_info_rangos at 0x0000020F388CA3E0>), ('SUB_RANGOS', '\x1b[32mPULL TO\x1b[0m \x1b[33mRANGO', 1, '0.1.', 5, 'MenuPpal', 5, <function pull at 0x0000020F388CA480>), ('MenuPpal', 'MISCELANEA', 0, '0.', 6, '-', '-', None), ('SUB_MISC', '\x1b[33mPUSH \x1b[31mMASIVO', 1, '0.1.', 0, 'MenuPpal', 6, <function push_masivo at 0x0000020F388CA980>), ('SUB_MISC', 'Prueba \x1b[35mIMPRESION MASIVA', 1, '0.1.', 1, 'MenuPpal', 6, <function impresion_masiva at 0x0000020F388CAAC0>), ('SUB_MISC', 'Get \x1b[32m General Data \x1b[0m', 1, '0.1.', 2, 'MenuPpal', 6, <function get_datos_generales at 0x0000020F388CAA20>), ('SUB_MISC', 'Cambia \x1b[35mHEAD', 1, '0.1.', 3, 'MenuPpal', 6, <function cambia_cabecera at 0x0000020F388CAB60>), ('SUB_MISC', 'Cambia \x1b[35mPIE', 1, '0.1.', 4, 'MenuPpal', 6, <function cambia_pie at 0x0000020F388CAC00>), ('SUB_MISC', '\x1b[33mSet \x1b[35mColor\x1b[0m Marco', 1, '0.1.', 5, 'MenuPpal', 6, <function set_color_marco at 0x0000020F388CAD40>), ('SUB_MISC', 'Set  \x1b[35mTipo de Marco', 1, '0.1.', 6, 'MenuPpal', 6, <function set_estilo_marco at 0x0000020F388CACA0>), ('SUB_MISC', '\x1b[33mCambia \x1b[35mColor\x1b[0m MODE EXCEL', 1, '0.1.', 7, 'MenuPpal', 6, <function set_color_excel at 0x0000020F388CADE0>)]
-        ► CALLED: ► self.mystyca()  en XindeX
-        ■ EJEMPLO: 
-            dicc_xavier = self.xavier_get_dicc__respuesta(menu_dvd = menu_dvd , lista_m_i_l_a_n_p_i_f = lista_m_i_l_a_n_p_i_f )
-        ■ SALIDA: 
-                1• {'pre': None, 'respuesta': 'a1', 'pos': None, 'xindex': 1} 
-                2• {'pre': None, 'respuesta': '?', 'pos': None, 'xindex': None}
-                3• {'pre': None, 'respuesta': '<', 'pos': None, 'xindex': None}
-                4• None, <<< salir
+        """Lee una opcion simple y pide al motor resolver su indice.
+
+        Ejemplo: menu.xavier_get_dicc_respuesta(menu.menu_dvd,
+            menu.lst__men_itm_lev_ape_name_padr_ipadr_func).
         """
-        MONO_FROM   = 0
-        MONO_TO     = 1
-        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-        # BUCLE HASTA OPCION VALIDA or SALIR +  DESEMPAQUETA LAS  RESUPUESTAS
-        respuesta_user=None
-        dicc_xavier = {}
-
-        while(True):
-            dicc_xavier['pre'] = None
-            dicc_xavier['respuesta'] = None
-            dicc_xavier['pos'] = None
-            dicc_xavier['xindex'] = None
-            
-            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-            # ██ PIDE RESPUESTA AL USER ██
-            respuesta_user = input(f"{menu_dvd.entradilla_data_user}").strip()
-
-            # ACCION DIRECTA
-            if respuesta_user in self.RESP_ACCION_DIRECTA:
-                # ■■ SI HAY ALGUNA RESPUESTA DE ACCION DIRECTA NO HAY XINDEX, SOLO RESPUESTA.... para terminator_executor_
-                if respuesta_user == SALIR:
-                    return None
-                else:
-                    dicc_xavier['pre'] = None
-                    dicc_xavier['respuesta'] = respuesta_user
-                    dicc_xavier['pos'] = None
-                    dicc_xavier['xindex'] = None
-                    
-                    return dicc_xavier      # RETORNO LA ACCION ? , < , <<< PARA QUE LA EVALUE TERMINATOR.            
-            else:
-                # ██ XINDEX: OPCION BUENA
-                dicc_xavier['pre']       = None
-                dicc_xavier['respuesta'] = respuesta_user
-                dicc_xavier['pos']       = None
-                xindex = self.get_xindex(menu_dvd = menu_dvd , dicc_respuesta = dicc_xavier, lista_m_i_l_a_n_p_i_f = lista_m_i_l_a_n_p_i_f)
-                if  xindex is None:
+        while True:
+            texto = input(f'{menu_dvd.entradilla_data_user}').strip()
+            tipo, respuesta = self._interprete_comandos.interpretar_simple(
+                texto, self.RESP_ACCION_DIRECTA, salir=SALIR,
+            )
+            if tipo == 'salir':
+                return None
+            if tipo == 'indice':
+                indice = self.get_xindex(
+                    menu_dvd=menu_dvd, dicc_respuesta=respuesta,
+                    lista_m_i_l_a_n_p_i_f=lista_m_i_l_a_n_p_i_f,
+                )
+                if indice is None:
                     continue
-                else:
-                    dicc_xavier['xindex'] = xindex
-                    return dicc_xavier
-
-        # RETORNO ██████ evaluo si hay una respuesta o varias y las devuelvo.
-        return dicc_xavier if dicc_xavier else None
+                respuesta['xindex'] = indice
+            return respuesta
 
     def get_xindex(self, menu_dvd , dicc_respuesta:dict, lista_m_i_l_a_n_p_i_f:list):
         """ DEVUELVE EL INDICE DEL ITEM EN LA LISTA GENETICA O NONE  SI LA RESPUESTA ESTA EN EL XINDEX y COORDINA CON b_mode_all.
@@ -1238,13 +1056,13 @@ class XindeX(MenuDvd):
             
             # ■ INFO (FRANKY_DEF)
             if respuesta == '?':                                            
-                os.system('cls')              
+                self._vista_terminal.limpiar()
                 self.imprimir_mystyca_definiciones(menu_dvd=self.menu_dvd, lista_m_i_l_a_n_p_i_f=self.lst__men_itm_lev_ape_name_padr_ipadr_func)
             
             # ■ REPETIR MENU
             elif respuesta == '<':                                          
-                os.system('cls')              
-                self.F_RANK_Y.imprimir(sp_between = 2, ancho_columna = None )
+                self._vista_terminal.limpiar()
+                self._vista_terminal.imprimir_menu(self.F_RANK_Y)
             
             # ■ ACCION DIRECTA  NOT FOUND
             else:                                                           
@@ -1306,65 +1124,22 @@ class XindeX(MenuDvd):
         
     # DEVUELVE UNA MATRIZ DEL BODY DEL MENU. RECONFIGURACION PARA IMPRIMIR
     def get_matriz_impresion_literal(self, menu_dvd, lista_m_i_l_a_n_p_i_f:list, lst_keys:list, lst_opts_ok:list ):
-        """ DEVUELVE LA MATRIZ DE IMPRESION GENETICA RELLENA.
-        
-        [menu_dvd](MenuDvd): instancia del objeto MenuDvd. ► <classIndeX.classXindeX.MenuDvd object at 0x0000020E07AD23C0>
-        [lista_m_i_l_a_n_p_i_f](list): Lista Genética del menu_dvd.
-            ► [('MenuPpal', 'F_RANK_Y', 0, '0.', 0, '-', '-', <function info_TABLERO at 0x0000020F388C9440>), ('SUB_CREAR', '\x1b[92mCOMO\x1b[39m \x1b[31mEMPEZAR\x1b[39m / \x1b[92mHOW\x1b[39m \x1b[31mBEGIN', 1, '0.1.', 0, 'MenuPpal', 0, <function info_begin at 0x0000020F388C93A0>), ('SUB_CREAR', '\x1b[33mCREAR FRANKY\x1b[0m... Crea un Tablero ', 1, '0.1.', 1, 'MenuPpal', 0, <function crear_tablero at 0x0000020F388C94E0>), ('SUB_CREAR', '\x1b[33mINICIALIZA\x1b[0m Tablero (default)', 1, '0.1.', 2, 'MenuPpal', 0, <function iniciar_tablero at 0x0000020F388C9580>), ('SUB_CREAR', '\x1b[92mMODE \x1b[31m(EXCEL)', 1, '0.1.', 3, 'MenuPpal', 0, <function mode_excel at 0x0000020F388C9620>), ('MenuPpal', 'IMPRIMIR', 0, '0.', 1, '-', '-', <function info_IMPRIMIR at 0x0000020F388C96C0>), ('SUB_IMPR', 'IMPRIMIR Modo  \x1b[33mMax', 1, '0.1.', 0, 'MenuPpal', 1, <function print_max at 0x0000020F388C9760>), ('SUB_IMPR', 'IMPRIMIR Modo Literal /  \x1b[33mMosaico\x1b[0m', 1, '0.1.', 1, 'MenuPpal', 1, <function print_literal at 0x0000020F388C9800>), ('SUB_IMPR', 'IMPRIMIR Modo  \x1b[33mFixed', 1, '0.1.', 2, 'MenuPpal', 1, <function print_fixed at 0x0000020F388C98A0>), ('SUB_IMPR', 'IMPRIMIR Modo  \x1b[33mLista', 1, '0.1.', 3, 'MenuPpal', 1, <function print_personal at 0x0000020F388C9940>), ('SUB_IMPR', 'IMPRIMIR \x1b[33mALL IN ONE\x1b[0m (FROM-TO)', 1, '0.1.', 4, 'MenuPpal', 1, <function print_from_to at 0x0000020F388C9A80>), ('MenuPpal', 'GET', 0, '0.', 2, '-', '-', <function info_GETTING at 0x0000020F388C9B20>), ('SUB_GET', 'GETTING \x1b[36mFila', 1, '0.1.', 0, 'MenuPpal', 2, <function get_fila at 0x0000020F388C9D00>), ('SUB_GET', 'GETTING \x1b[36mColumna', 1, '0.1.', 1, 'MenuPpal', 2, <function get_columna at 0x0000020F388C9DA0>), ('SUB_GET', 'GETTING Valor By \x1b[36mFila-Columna\x1b[0m', 1, '0.1.', 2, 'MenuPpal', 2, <function get_fila_columna at 0x0000020F388C9C60>), ('SUB_GET', 'GETTING Valor By \x1b[36mCelda\x1b[0m(A:0)', 1, '0.1.', 3, 'MenuPpal', 2, <function get_celda at 0x0000020F388C9BC0>), ('SUB_GET', 'GETTING \x1b[36mMatriz Values', 1, '0.1.', 4, 'MenuPpal', 2, <function get_matriz_values at 0x0000020F388C9E40>), ('MenuPpal', 'PUSH', 0, '0.', 3, '-', '-', <function info_push at 0x0000020F388CA520>), ('SUB_PUSH', 'PUSH \x1b[32mMATRIZ', 1, '0.1.', 0, 'MenuPpal', 3, <function matriz_to_tablero at 0x0000020F388CA5C0>), ('SUB_PUSH', 'PUSH \x1b[32mLISTA', 1, '0.1.', 1, 'MenuPpal', 3, <function push_lista at 0x0000020F388CA8E0>), ('SUB_PUSH', 'PUSH OVER \x1b[32mFila', 1, '0.1.', 2, 'MenuPpal', 3, <function push_valor_over_fila at 0x0000020F388CA7A0>), ('SUB_PUSH', 'PUSH OVER \x1b[32mColumn', 1, '0.1.', 3, 'MenuPpal', 3, <function push_valor_over_columna at 0x0000020F388CA840>), ('SUB_PUSH', 'PUSH Valor \x1b[32mBy Celda (C:3)', 1, '0.1.', 4, 'MenuPpal', 3, <function push_celda at 0x0000020F388CA700>), ('SUB_PUSH', 'PUSH valor \x1b[32mBy fila / columna', 1, '0.1.', 5, 'MenuPpal', 3, <function push_fila_columna at 0x0000020F388CA660>), ('MenuPpal', 'DEL', 0, '0.', 4, '-', '-', <function info_DEL at 0x0000020F388C9EE0>), ('SUB_DEL', 'DEL \x1b[36mFila\x1b[0m Over F_RANK_Y', 1, '0.1.', 0, 'MenuPpal', 4, <function del_fila at 0x0000020F388CA020>), ('SUB_DEL', 'Del \x1b[36mColumn\x1b[0m', 1, '0.1.', 1, 'MenuPpal', 4, <function del_columna at 0x0000020F388CA0C0>), ('SUB_DEL', 'Del \x1b[36mCelda\x1b[0m', 1, '0.1.', 2, 'MenuPpal', 4, <function del_celda at 0x0000020F388C9F80>), ('MenuPpal', 'RANGOS', 0, '0.', 5, '-', '-', <function info_RANGO at 0x0000020F388CA160>), ('SUB_RANGOS', '\x1b[32mCREAR\x1b[0m Rango', 1, '0.1.', 0, 'MenuPpal', 5, <function crear_rango at 0x0000020F388CA200>), ('SUB_RANGOS', '\x1b[32mBUSCAR\x1b[0m Rango', 1, '0.1.', 1, 'MenuPpal', 5, <function buscar_rango at 0x0000020F388CA2A0>), ('SUB_RANGOS', '\x1b[32mELIMINAR\x1b[0m Rango', 1, '0.1.', 2, 'MenuPpal', 5, <function delete_rango at 0x0000020F388CA340>), ('SUB_RANGOS', '\x1b[32mIMPRIMIR x \x1b[33mNombre Rango', 1, '0.1.', 3, 'MenuPpal', 5, <function print_rango at 0x0000020F388C99E0>), ('SUB_RANGOS', '\x1b[32mVER\x1b[0m INFO Rangos Tablero', 1, '0.1.', 4, 'MenuPpal', 5, <function ver_info_rangos at 0x0000020F388CA3E0>), ('SUB_RANGOS', '\x1b[32mPULL TO\x1b[0m \x1b[33mRANGO', 1, '0.1.', 5, 'MenuPpal', 5, <function pull at 0x0000020F388CA480>), ('MenuPpal', 'MISCELANEA', 0, '0.', 6, '-', '-', None), ('SUB_MISC', '\x1b[33mPUSH \x1b[31mMASIVO', 1, '0.1.', 0, 'MenuPpal', 6, <function push_masivo at 0x0000020F388CA980>), ('SUB_MISC', 'Prueba \x1b[35mIMPRESION MASIVA', 1, '0.1.', 1, 'MenuPpal', 6, <function impresion_masiva at 0x0000020F388CAAC0>), ('SUB_MISC', 'Get \x1b[32m General Data \x1b[0m', 1, '0.1.', 2, 'MenuPpal', 6, <function get_datos_generales at 0x0000020F388CAA20>), ('SUB_MISC', 'Cambia \x1b[35mHEAD', 1, '0.1.', 3, 'MenuPpal', 6, <function cambia_cabecera at 0x0000020F388CAB60>), ('SUB_MISC', 'Cambia \x1b[35mPIE', 1, '0.1.', 4, 'MenuPpal', 6, <function cambia_pie at 0x0000020F388CAC00>), ('SUB_MISC', '\x1b[33mSet \x1b[35mColor\x1b[0m Marco', 1, '0.1.', 5, 'MenuPpal', 6, <function set_color_marco at 0x0000020F388CAD40>), ('SUB_MISC', 'Set  \x1b[35mTipo de Marco', 1, '0.1.', 6, 'MenuPpal', 6, <function set_estilo_marco at 0x0000020F388CACA0>), ('SUB_MISC', '\x1b[33mCambia \x1b[35mColor\x1b[0m MODE EXCEL', 1, '0.1.', 7, 'MenuPpal', 6, <function set_color_excel at 0x0000020F388CADE0>)]
-        [lst_keys](list), 
-            ['F_RANK_Y', '\x1b[92mCOMO\x1b[39m \x1b[31mEMPEZAR\x1b[39m / \x1b[92mHOW\x1b[39m \x1b[31mBEGIN', '\x1b[33mCREAR FRANKY\x1b[0m... Crea un Tablero ', '\x1b[33mINICIALIZA\x1b[0m Tablero (default)', '\x1b[92mMODE \x1b[31m(EXCEL)', 'IMPRIMIR', 'IMPRIMIR Modo  \x1b[33mMax', 'IMPRIMIR Modo Literal /  \x1b[33mMosaico\x1b[0m', 'IMPRIMIR Modo  \x1b[33mFixed', 'IMPRIMIR Modo  \x1b[33mLista', 'IMPRIMIR \x1b[33mALL IN ONE\x1b[0m (FROM-TO)', 'GET', 'GETTING \x1b[36mFila', 'GETTING \x1b[36mColumna', 'GETTING Valor By \x1b[36mFila-Columna\x1b[0m', 'GETTING Valor By \x1b[36mCelda\x1b[0m(A:0)', 'GETTING \x1b[36mMatriz Values', 'PUSH', 'PUSH \x1b[32mMATRIZ', 'PUSH \x1b[32mLISTA', 'PUSH OVER \x1b[32mFila', 'PUSH OVER \x1b[32mColumn', 'PUSH Valor \x1b[32mBy Celda (C:3)', 'PUSH valor \x1b[32mBy fila / columna', 'DEL', 'DEL \x1b[36mFila\x1b[0m Over F_RANK_Y', 'Del \x1b[36mColumn\x1b[0m', 'Del \x1b[36mCelda\x1b[0m', 'RANGOS', '\x1b[32mCREAR\x1b[0m Rango', '\x1b[32mBUSCAR\x1b[0m Rango', '\x1b[32mELIMINAR\x1b[0m Rango', '\x1b[32mIMPRIMIR x \x1b[33mNombre Rango', '\x1b[32mVER\x1b[0m INFO Rangos Tablero', '\x1b[32mPULL TO\x1b[0m \x1b[33mRANGO', 'MISCELANEA', '\x1b[33mPUSH \x1b[31mMASIVO', 'Prueba \x1b[35mIMPRESION MASIVA', 'Get \x1b[32m General Data \x1b[0m', 'Cambia \x1b[35mHEAD', 'Cambia \x1b[35mPIE', '\x1b[33mSet \x1b[35mColor\x1b[0m Marco', 'Set  \x1b[35mTipo de Marco', '\x1b[33mCambia \x1b[35mColor\x1b[0m MODE EXCEL']
-        [lst_opts_ok]:(list): Lista de las opciones validas que tiene que coincidir con la dimensión de lst_keys.
-            ['a', 'a.1', 'a.2', 'a.3', 'a.4', 'b', 'b.1', 'b.2', 'b.3', 'b.4', 'b.5', 'c', 'c.1', 'c.2', 'c.3', 'c.4', 'c.5', 'd', 'd.1', 'd.2', 'd.3', 'd.4', 'd.5', 'd.6', 'e', 'e.1', 'e.2', 'e.3', 'f', 'f.1', 'f.2', 'f.3', 'f.4', 'f.5', 'f.6', 'g', 'g.1', 'g.2', 'g.3', 'g.4', 'g.5', 'g.6', 'g.7', 'g.8']            
-        
-        ► CALLED: self.load_modulo_impresion_x()
-        ■ EJEMPLO: 
-            self.matriz_impresion_xindex = self.get_matriz_impresion_literal(menu_dvd = <classIndeX.classXindeX.MenuDvd object at 0x0000020E07AD23C0> , 
-                                                                        lista_m_i_l_a_n_p_i_f = lista_m_i_l_a_n_p_i_f , 
-                                                                        lst_keys = lst_keys, 
-                                                                        lst_opts_ok = lst_opts_ok )
-        ■ SALIDA: 
-            [['', 'a', '.', ' ', 'F_RANK_Y', '', '', '', ''], ['    ', 'a.1', '.', ' ', '\x1b[92mCOMO\x1b[39m \x1b[31mEMPEZAR\x1b[39m / \x1b[92mHOW\x1b[39m \x1b[31mBEGIN', '', '', '', ''], ['    ', 'a.2', '.', ' ', '\x1b[33mCREAR FRANKY\x1b[0m... Crea un Tablero ', '', '', '', ''], ['    ', 'a.3', '.', ' ', '\x1b[33mINICIALIZA\x1b[0m Tablero (default)', '', '', '', ''], ['    ', 'a.4', '.', ' ', '\x1b[92mMODE \x1b[31m(EXCEL)', '', '', '', ''], ['', 'b', '.', ' ', 'IMPRIMIR', '', '', '', ''], ['    ', 'b.1', '.', ' ', 'IMPRIMIR Modo  \x1b[33mMax', '', '', '', ''], ['    ', 'b.2', '.', ' ', 'IMPRIMIR Modo Literal /  \x1b[33mMosaico\x1b[0m', '', '', '', ''], ['    ', 'b.3', '.', ' ', 'IMPRIMIR Modo  \x1b[33mFixed', '', '', '', ''], ['    ', 'b.4', '.', ' ', 'IMPRIMIR Modo  \x1b[33mLista', '', '', '', ''], ['    ', 'b.5', '.', ' ', 'IMPRIMIR \x1b[33mALL IN ONE\x1b[0m (FROM-TO)', '', '', '', ''], ['', 'c', '.', ' ', 'GET', '', '', '', ''], ['    ', 'c.1', '.', ' ', 'GETTING \x1b[36mFila', '', '', '', ''], ['    ', 'c.2', '.', ' ', 'GETTING \x1b[36mColumna', '', '', '', ''], ['    ', 'c.3', '.', ' ', 'GETTING Valor By \x1b[36mFila-Columna\x1b[0m', '', '', '', ''], ['    ', 'c.4', '.', ' ', 'GETTING Valor By \x1b[36mCelda\x1b[0m(A:0)', '', '', '', ''], ['    ', 'c.5', '.', ' ', 'GETTING \x1b[36mMatriz Values', '', '', '', ''], ['', 'd', '.', ' ', 'PUSH', '', '', '', ''], ['    ', 'd.1', '.', ' ', 'PUSH \x1b[32mMATRIZ', '', '', '', ''], ['    ', 'd.2', '.', ' ', 'PUSH \x1b[32mLISTA', '', '', '', ''], ['    ', 'd.3', '.', ' ', 'PUSH OVER \x1b[32mFila', '', '', '', ''], ['    ', 'd.4', '.', ' ', 'PUSH OVER \x1b[32mColumn', '', '', '', ''], ['    ', 'd.5', '.', ' ', 'PUSH Valor \x1b[32mBy Celda (C:3)', '', '', '', ''], ['    ', 'd.6', '.', ' ', 'PUSH valor \x1b[32mBy fila / columna', '', '', '', ''], ['', 'e', '.', ' ', 'DEL', '', '', '', ''], ['    ', 'e.1', '.', ' ', 'DEL \x1b[36mFila\x1b[0m Over F_RANK_Y', '', '', '', ''], ['    ', 'e.2', '.', ' ', 'Del \x1b[36mColumn\x1b[0m', '', '', '', ''], ['    ', 'e.3', '.', ' ', 'Del \x1b[36mCelda\x1b[0m', '', '', '', ''], ['', 'f', '.', ' ', 'RANGOS', '', '', '', ''], ['    ', 'f.1', '.', ' ', '\x1b[32mCREAR\x1b[0m Rango', '', '', '', ''], ['    ', 'f.2', '.', ' ', '\x1b[32mBUSCAR\x1b[0m Rango', '', '', '', ''], ['    ', 'f.3', '.', ' ', '\x1b[32mELIMINAR\x1b[0m Rango', '', '', '', ''], ['    ', 'f.4', '.', ' ', '\x1b[32mIMPRIMIR x \x1b[33mNombre Rango', '', '', '', ''], ['    ', 'f.5', '.', ' ', '\x1b[32mVER\x1b[0m INFO Rangos Tablero', '', '', '', ''], ['    ', 'f.6', '.', ' ', '\x1b[32mPULL TO\x1b[0m \x1b[33mRANGO', '', '', '', ''], ['', 'g', '.', ' ', 'MISCELANEA', '', '', '', ''], ['    ', 'g.1', '.', ' ', '\x1b[33mPUSH \x1b[31mMASIVO', '', '', '', ''], ['    ', 'g.2', '.', ' ', 'Prueba \x1b[35mIMPRESION MASIVA', '', '', '', ''], ['    ', 'g.3', '.', ' ', 'Get \x1b[32m General Data \x1b[0m', '', '', '', ''], ['    ', 'g.4', '.', ' ', 'Cambia \x1b[35mHEAD', '', '', '', ''], ['    ', 'g.5', '.', ' ', 'Cambia \x1b[35mPIE', '', '', '', ''], ['    ', 'g.6', '.', ' ', '\x1b[33mSet \x1b[35mColor\x1b[0m Marco', '', '', '', ''], ['    ', 'g.7', '.', ' ', 'Set  \x1b[35mTipo de Marco', '', '', '', ''], ['    ', 'g.8', '.', ' ', '\x1b[33mCambia \x1b[35mColor\x1b[0m MODE EXCEL', '', '', '', '']]
-        """
-        # VALIDACION
-        # if not lst_keys: return None
-        ITEM = 1
-        LEVEL = 2
-        # ■■ CADA LISTA REPRESENTA UNA COLUMNA. LUEGO SE MONTA
-        # ■■ La impresion trabaja linea a linea, al trabajar con lista de lista de str, puedo trabajar como matriz y alterar las columnas antes de ser impreso todo como lineas.
-        lst_col_0_lvl        = [f'{ int(row[LEVEL]) * self.TAB }' for row in lista_m_i_l_a_n_p_i_f]     # 1-LEVEL   
-        lst_col_1_xindex     = [f'{ xindex }'  for xindex in lst_opts_ok]                               # 2-XINDEX
-        lst_col_2_pto        = [f'{ '.' }'     for i in range(len(lst_keys))]                           # 3-PUNTO
-        lst_col_3_sp1        = [f'{ ' ' * self.sp1}' for i in range(len(lst_keys))]                     # 4-ESPACIO
-        lst_col_4_item       = [f'{ row[ITEM] }'  for row in lista_m_i_l_a_n_p_i_f]                     # 5-ITEM
-        lst_col_5_sp2        = [f'{' ' * self.sp2}' for i in range(len(lst_keys))]                      # 6-ESPACIO          
-        lst_col_6_definicion = self.get_lst_definiciones( menu_dvd = menu_dvd, lista_m_i_l_a_n_p_i_f = lista_m_i_l_a_n_p_i_f)    # 7-DEFINICION
-        lst_col_7_sp3        = [f'{' ' * self.sp3}' for i in range(len(lst_keys))]                      # 8-ESPACIO
-        lst_col_8_funcion    = [f'{ self.get_funcion_name(menu_dvd=self.get_menudvd(titulo=row[0]), item = row[1]) }' 
-                                        for row in lista_m_i_l_a_n_p_i_f]                               # 9-FUNCION
+        """Prepara los datos del motor y delega su composicion visual.
 
-        # ■ GENERO UNA MATRIZ VACIA ... que va a ser el molde sobre el que construir self.matriz_index
-        matriz_vacia = [[0] * self.NUMERO_COLUMNAS for _ in range(len(lst_keys))]
-        
-        # ■ GENERA LA MATRIZ DE IMPRESION ASIGNANDO LOS DATOS DE LAS COLUMNAS
-        matriz_impresion_xindex = []
-        for i, lst_fila in enumerate(matriz_vacia):
-            fila = []
-            for j in range(len(lst_fila)):
-                if j == 0:      fila.append( lst_col_0_lvl[i] )
-                elif j == 1:    fila.append( lst_col_1_xindex[i] )
-                elif j == 2:    fila.append( lst_col_2_pto[i] )
-                elif j == 3:    fila.append( lst_col_3_sp1[i] )
-                elif j == 4:    fila.append( lst_col_4_item[i])
-                elif j == 5:    fila.append( '' )                
-                # elif j == 5:    fila.append( lst_col_5_sp2[i] )                
-                elif j == 6:    fila.append( '' )                
-                elif j == 7:    fila.append( '' )                
-                elif j == 8:    fila.append( '' )                
-                
-            matriz_impresion_xindex.append(fila) if fila else None
-        
-        # ■ RETORNO:
-        return matriz_impresion_xindex if matriz_impresion_xindex else None
+        Ejemplo: menu.get_matriz_impresion_literal(menu.menu_dvd,
+            menu.lst__men_itm_lev_ape_name_padr_ipadr_func, menu.lst_keys, menu.lst_opts_ok).
+        """
+        # Conservar las consultas a metodos sobrescribibles de la preparacion original.
+        self.get_lst_definiciones(
+            menu_dvd=menu_dvd, lista_m_i_l_a_n_p_i_f=lista_m_i_l_a_n_p_i_f,
+        )
+        for fila in lista_m_i_l_a_n_p_i_f:
+            self.get_funcion_name(menu_dvd=self.get_menudvd(titulo=fila[0]), item=fila[1])
+        return self._vista_terminal.crear_matriz(
+            filas=[(fila[2], fila[1]) for fila in lista_m_i_l_a_n_p_i_f],
+            indices=lst_opts_ok, cantidad=len(lst_keys), tab=self.TAB,
+            sp1=self.sp1, columnas=self.NUMERO_COLUMNAS,
+        )
 
     # █████████████████████████████████████████████████████████
     # ███ REALIZA TODAS LAS ACCIONES DE GENERACION GENETICA ███
@@ -1405,76 +1180,35 @@ class XindeX(MenuDvd):
     # ████████████████████████████████████████████████████████
     # ███ REALIZA TODAS LAS ACCIONES DE IMPRESION GENETICA ███
     def load_modulo_impresion_x(self, menu_dvd, lista_m_i_l_a_n_p_i_f:list, lst_keys:list,lst_opts_ok:list):
-        """ ■■ Crea 2 Tableros, el normal(F_RANK_Y) con las opciones y los items y el de INFORMACION(F_RANK_Y_DEF) e lo imprime F_RANK_Y.
-        ES LA FUNCION QUE INTERACTUA CON LA CLASE FRANKY PARA HACER LA IMPRESION DEL XINDEX Y XINDEX-FUNCIONES.
-        
-        [menu_dvd]:(MenuDvd), Objeto MenuDvd que contiene el menu a imprimir y ejecutar. 
-            ► <classIndeX.classXindeX.MenuDvd object at 0x0000020E07AD23C0>
-        [lista_m_i_l_a_n_p_i_f](list): lista de datos geneticos que se saca de self.mystica_ScannerX()
-            ► [('MenuPpal', 'F_RANK_Y', 0, '0.', 0, '-', '-', <function info_TABLERO at 0x0000020F388C9440>), ('SUB_CREAR', '\x1b[92mCOMO\x1b[39m \x1b[31mEMPEZAR\x1b[39m / \x1b[92mHOW\x1b[39m \x1b[31mBEGIN', 1, '0.1.', 0, 'MenuPpal', 0, <function info_begin at 0x0000020F388C93A0>), ('SUB_CREAR', '\x1b[33mCREAR FRANKY\x1b[0m... Crea un Tablero ', 1, '0.1.', 1, 'MenuPpal', 0, <function crear_tablero at 0x0000020F388C94E0>), ('SUB_CREAR', '\x1b[33mINICIALIZA\x1b[0m Tablero (default)', 1, '0.1.', 2, 'MenuPpal', 0, <function iniciar_tablero at 0x0000020F388C9580>), ('SUB_CREAR', '\x1b[92mMODE \x1b[31m(EXCEL)', 1, '0.1.', 3, 'MenuPpal', 0, <function mode_excel at 0x0000020F388C9620>), ('MenuPpal', 'IMPRIMIR', 0, '0.', 1, '-', '-', <function info_IMPRIMIR at 0x0000020F388C96C0>), ('SUB_IMPR', 'IMPRIMIR Modo  \x1b[33mMax', 1, '0.1.', 0, 'MenuPpal', 1, <function print_max at 0x0000020F388C9760>), ('SUB_IMPR', 'IMPRIMIR Modo Literal /  \x1b[33mMosaico\x1b[0m', 1, '0.1.', 1, 'MenuPpal', 1, <function print_literal at 0x0000020F388C9800>), ('SUB_IMPR', 'IMPRIMIR Modo  \x1b[33mFixed', 1, '0.1.', 2, 'MenuPpal', 1, <function print_fixed at 0x0000020F388C98A0>), ('SUB_IMPR', 'IMPRIMIR Modo  \x1b[33mLista', 1, '0.1.', 3, 'MenuPpal', 1, <function print_personal at 0x0000020F388C9940>), ('SUB_IMPR', 'IMPRIMIR \x1b[33mALL IN ONE\x1b[0m (FROM-TO)', 1, '0.1.', 4, 'MenuPpal', 1, <function print_from_to at 0x0000020F388C9A80>), ('MenuPpal', 'GET', 0, '0.', 2, '-', '-', <function info_GETTING at 0x0000020F388C9B20>), ('SUB_GET', 'GETTING \x1b[36mFila', 1, '0.1.', 0, 'MenuPpal', 2, <function get_fila at 0x0000020F388C9D00>), ('SUB_GET', 'GETTING \x1b[36mColumna', 1, '0.1.', 1, 'MenuPpal', 2, <function get_columna at 0x0000020F388C9DA0>), ('SUB_GET', 'GETTING Valor By \x1b[36mFila-Columna\x1b[0m', 1, '0.1.', 2, 'MenuPpal', 2, <function get_fila_columna at 0x0000020F388C9C60>), ('SUB_GET', 'GETTING Valor By \x1b[36mCelda\x1b[0m(A:0)', 1, '0.1.', 3, 'MenuPpal', 2, <function get_celda at 0x0000020F388C9BC0>), ('SUB_GET', 'GETTING \x1b[36mMatriz Values', 1, '0.1.', 4, 'MenuPpal', 2, <function get_matriz_values at 0x0000020F388C9E40>), ('MenuPpal', 'PUSH', 0, '0.', 3, '-', '-', <function info_push at 0x0000020F388CA520>), ('SUB_PUSH', 'PUSH \x1b[32mMATRIZ', 1, '0.1.', 0, 'MenuPpal', 3, <function matriz_to_tablero at 0x0000020F388CA5C0>), ('SUB_PUSH', 'PUSH \x1b[32mLISTA', 1, '0.1.', 1, 'MenuPpal', 3, <function push_lista at 0x0000020F388CA8E0>), ('SUB_PUSH', 'PUSH OVER \x1b[32mFila', 1, '0.1.', 2, 'MenuPpal', 3, <function push_valor_over_fila at 0x0000020F388CA7A0>), ('SUB_PUSH', 'PUSH OVER \x1b[32mColumn', 1, '0.1.', 3, 'MenuPpal', 3, <function push_valor_over_columna at 0x0000020F388CA840>), ('SUB_PUSH', 'PUSH Valor \x1b[32mBy Celda (C:3)', 1, '0.1.', 4, 'MenuPpal', 3, <function push_celda at 0x0000020F388CA700>), ('SUB_PUSH', 'PUSH valor \x1b[32mBy fila / columna', 1, '0.1.', 5, 'MenuPpal', 3, <function push_fila_columna at 0x0000020F388CA660>), ('MenuPpal', 'DEL', 0, '0.', 4, '-', '-', <function info_DEL at 0x0000020F388C9EE0>), ('SUB_DEL', 'DEL \x1b[36mFila\x1b[0m Over F_RANK_Y', 1, '0.1.', 0, 'MenuPpal', 4, <function del_fila at 0x0000020F388CA020>), ('SUB_DEL', 'Del \x1b[36mColumn\x1b[0m', 1, '0.1.', 1, 'MenuPpal', 4, <function del_columna at 0x0000020F388CA0C0>), ('SUB_DEL', 'Del \x1b[36mCelda\x1b[0m', 1, '0.1.', 2, 'MenuPpal', 4, <function del_celda at 0x0000020F388C9F80>), ('MenuPpal', 'RANGOS', 0, '0.', 5, '-', '-', <function info_RANGO at 0x0000020F388CA160>), ('SUB_RANGOS', '\x1b[32mCREAR\x1b[0m Rango', 1, '0.1.', 0, 'MenuPpal', 5, <function crear_rango at 0x0000020F388CA200>), ('SUB_RANGOS', '\x1b[32mBUSCAR\x1b[0m Rango', 1, '0.1.', 1, 'MenuPpal', 5, <function buscar_rango at 0x0000020F388CA2A0>), ('SUB_RANGOS', '\x1b[32mELIMINAR\x1b[0m Rango', 1, '0.1.', 2, 'MenuPpal', 5, <function delete_rango at 0x0000020F388CA340>), ('SUB_RANGOS', '\x1b[32mIMPRIMIR x \x1b[33mNombre Rango', 1, '0.1.', 3, 'MenuPpal', 5, <function print_rango at 0x0000020F388C99E0>), ('SUB_RANGOS', '\x1b[32mVER\x1b[0m INFO Rangos Tablero', 1, '0.1.', 4, 'MenuPpal', 5, <function ver_info_rangos at 0x0000020F388CA3E0>), ('SUB_RANGOS', '\x1b[32mPULL TO\x1b[0m \x1b[33mRANGO', 1, '0.1.', 5, 'MenuPpal', 5, <function pull at 0x0000020F388CA480>), ('MenuPpal', 'MISCELANEA', 0, '0.', 6, '-', '-', None), ('SUB_MISC', '\x1b[33mPUSH \x1b[31mMASIVO', 1, '0.1.', 0, 'MenuPpal', 6, <function push_masivo at 0x0000020F388CA980>), ('SUB_MISC', 'Prueba \x1b[35mIMPRESION MASIVA', 1, '0.1.', 1, 'MenuPpal', 6, <function impresion_masiva at 0x0000020F388CAAC0>), ('SUB_MISC', 'Get \x1b[32m General Data \x1b[0m', 1, '0.1.', 2, 'MenuPpal', 6, <function get_datos_generales at 0x0000020F388CAA20>), ('SUB_MISC', 'Cambia \x1b[35mHEAD', 1, '0.1.', 3, 'MenuPpal', 6, <function cambia_cabecera at 0x0000020F388CAB60>), ('SUB_MISC', 'Cambia \x1b[35mPIE', 1, '0.1.', 4, 'MenuPpal', 6, <function cambia_pie at 0x0000020F388CAC00>), ('SUB_MISC', '\x1b[33mSet \x1b[35mColor\x1b[0m Marco', 1, '0.1.', 5, 'MenuPpal', 6, <function set_color_marco at 0x0000020F388CAD40>), ('SUB_MISC', 'Set  \x1b[35mTipo de Marco', 1, '0.1.', 6, 'MenuPpal', 6, <function set_estilo_marco at 0x0000020F388CACA0>), ('SUB_MISC', '\x1b[33mCambia \x1b[35mColor\x1b[0m MODE EXCEL', 1, '0.1.', 7, 'MenuPpal', 6, <function set_color_excel at 0x0000020F388CADE0>)]
-        [lst_keys](list): lista de los keys que aparecen en el menu genetico.
-            ► ['F_RANK_Y', '\x1b[92mCOMO\x1b[39m \x1b[31mEMPEZAR\x1b[39m / \x1b[92mHOW\x1b[39m \x1b[31mBEGIN', '\x1b[33mCREAR FRANKY\x1b[0m... Crea un Tablero ', '\x1b[33mINICIALIZA\x1b[0m Tablero (default)', '\x1b[92mMODE \x1b[31m(EXCEL)', 'IMPRIMIR', 'IMPRIMIR Modo  \x1b[33mMax', 'IMPRIMIR Modo Literal /  \x1b[33mMosaico\x1b[0m', 'IMPRIMIR Modo  \x1b[33mFixed', 'IMPRIMIR Modo  \x1b[33mLista', 'IMPRIMIR \x1b[33mALL IN ONE\x1b[0m (FROM-TO)', 'GET', 'GETTING \x1b[36mFila', 'GETTING \x1b[36mColumna', 'GETTING Valor By \x1b[36mFila-Columna\x1b[0m', 'GETTING Valor By \x1b[36mCelda\x1b[0m(A:0)', 'GETTING \x1b[36mMatriz Values', 'PUSH', 'PUSH \x1b[32mMATRIZ', 'PUSH \x1b[32mLISTA', 'PUSH OVER \x1b[32mFila', 'PUSH OVER \x1b[32mColumn', 'PUSH Valor \x1b[32mBy Celda (C:3)', 'PUSH valor \x1b[32mBy fila / columna', 'DEL', 'DEL \x1b[36mFila\x1b[0m Over F_RANK_Y', 'Del \x1b[36mColumn\x1b[0m', 'Del \x1b[36mCelda\x1b[0m', 'RANGOS', '\x1b[32mCREAR\x1b[0m Rango', '\x1b[32mBUSCAR\x1b[0m Rango', '\x1b[32mELIMINAR\x1b[0m Rango', '\x1b[32mIMPRIMIR x \x1b[33mNombre Rango', '\x1b[32mVER\x1b[0m INFO Rangos Tablero', '\x1b[32mPULL TO\x1b[0m \x1b[33mRANGO', 'MISCELANEA', '\x1b[33mPUSH \x1b[31mMASIVO', 'Prueba \x1b[35mIMPRESION MASIVA', 'Get \x1b[32m General Data \x1b[0m', 'Cambia \x1b[35mHEAD', 'Cambia \x1b[35mPIE', '\x1b[33mSet \x1b[35mColor\x1b[0m Marco', 'Set  \x1b[35mTipo de Marco', '\x1b[33mCambia \x1b[35mColor\x1b[0m MODE EXCEL']
-        [lst_opts_ok](list): lista de las opciones validas que aparecen en el menu genetico.
-            ► ['a', 'a.1', 'a.2', 'a.3', 'a.4', 'b', 'b.1', 'b.2', 'b.3', 'b.4', 'b.5', 'c', 'c.1', 'c.2', 'c.3', 'c.4', 'c.5', 'd', 'd.1', 'd.2', 'd.3', 'd.4', 'd.5', 'd.6', 'e', 'e.1', 'e.2', 'e.3', 'f', 'f.1', 'f.2', 'f.3', 'f.4', 'f.5', 'f.6', 'g', 'g.1', 'g.2', 'g.3', 'g.4', 'g.5', 'g.6', 'g.7', 'g.8']            
-        ► CALLED: ► begin_asterisco() ► mystyca()
-        ■ EJEMPLO: 
-            self.load_modulo_impresion_x(menu_dvd = ► <classIndeX.classXindeX.MenuDvd object at 0x0000020E07AD23C0>, 
-                                    lista_m_i_l_a_n_p_i_f = ► [('MenuPpal', 'F_RANK_Y', 0, '0.', 0, '-', '-', <function info_TABLERO at 0x0000020F388C9440>), ('SUB_CREAR', '\x1b[92mCOMO\x1b[39m \x1b[31mEMPEZAR\x1b[39m / \x1b[92mHOW\x1b[39m \x1b[31mBEGIN', 1, '0.1.', 0, 'MenuPpal', 0, <function info_begin at 0x0000020F388C93A0>), ('SUB_CREAR', '\x1b[33mCREAR FRANKY\x1b[0m... Crea un Tablero ', 1, '0.1.', 1, 'MenuPpal', 0, <function crear_tablero at 0x0000020F388C94E0>), ('SUB_CREAR', '\x1b[33mINICIALIZA\x1b[0m Tablero (default)', 1, '0.1.', 2, 'MenuPpal', 0, <function iniciar_tablero at 0x0000020F388C9580>), ('SUB_CREAR', '\x1b[92mMODE \x1b[31m(EXCEL)', 1, '0.1.', 3, 'MenuPpal', 0, <function mode_excel at 0x0000020F388C9620>), ('MenuPpal', 'IMPRIMIR', 0, '0.', 1, '-', '-', <function info_IMPRIMIR at 0x0000020F388C96C0>), ('SUB_IMPR', 'IMPRIMIR Modo  \x1b[33mMax', 1, '0.1.', 0, 'MenuPpal', 1, <function print_max at 0x0000020F388C9760>), ('SUB_IMPR', 'IMPRIMIR Modo Literal /  \x1b[33mMosaico\x1b[0m', 1, '0.1.', 1, 'MenuPpal', 1, <function print_literal at 0x0000020F388C9800>), ('SUB_IMPR', 'IMPRIMIR Modo  \x1b[33mFixed', 1, '0.1.', 2, 'MenuPpal', 1, <function print_fixed at 0x0000020F388C98A0>), ('SUB_IMPR', 'IMPRIMIR Modo  \x1b[33mLista', 1, '0.1.', 3, 'MenuPpal', 1, <function print_personal at 0x0000020F388C9940>), ('SUB_IMPR', 'IMPRIMIR \x1b[33mALL IN ONE\x1b[0m (FROM-TO)', 1, '0.1.', 4, 'MenuPpal', 1, <function print_from_to at 0x0000020F388C9A80>), ('MenuPpal', 'GET', 0, '0.', 2, '-', '-', <function info_GETTING at 0x0000020F388C9B20>), ('SUB_GET', 'GETTING \x1b[36mFila', 1, '0.1.', 0, 'MenuPpal', 2, <function get_fila at 0x0000020F388C9D00>), ('SUB_GET', 'GETTING \x1b[36mColumna', 1, '0.1.', 1, 'MenuPpal', 2, <function get_columna at 0x0000020F388C9DA0>), ('SUB_GET', 'GETTING Valor By \x1b[36mFila-Columna\x1b[0m', 1, '0.1.', 2, 'MenuPpal', 2, <function get_fila_columna at 0x0000020F388C9C60>), ('SUB_GET', 'GETTING Valor By \x1b[36mCelda\x1b[0m(A:0)', 1, '0.1.', 3, 'MenuPpal', 2, <function get_celda at 0x0000020F388C9BC0>), ('SUB_GET', 'GETTING \x1b[36mMatriz Values', 1, '0.1.', 4, 'MenuPpal', 2, <function get_matriz_values at 0x0000020F388C9E40>), ('MenuPpal', 'PUSH', 0, '0.', 3, '-', '-', <function info_push at 0x0000020F388CA520>), ('SUB_PUSH', 'PUSH \x1b[32mMATRIZ', 1, '0.1.', 0, 'MenuPpal', 3, <function matriz_to_tablero at 0x0000020F388CA5C0>), ('SUB_PUSH', 'PUSH \x1b[32mLISTA', 1, '0.1.', 1, 'MenuPpal', 3, <function push_lista at 0x0000020F388CA8E0>), ('SUB_PUSH', 'PUSH OVER \x1b[32mFila', 1, '0.1.', 2, 'MenuPpal', 3, <function push_valor_over_fila at 0x0000020F388CA7A0>), ('SUB_PUSH', 'PUSH OVER \x1b[32mColumn', 1, '0.1.', 3, 'MenuPpal', 3, <function push_valor_over_columna at 0x0000020F388CA840>), ('SUB_PUSH', 'PUSH Valor \x1b[32mBy Celda (C:3)', 1, '0.1.', 4, 'MenuPpal', 3, <function push_celda at 0x0000020F388CA700>), ('SUB_PUSH', 'PUSH valor \x1b[32mBy fila / columna', 1, '0.1.', 5, 'MenuPpal', 3, <function push_fila_columna at 0x0000020F388CA660>), ('MenuPpal', 'DEL', 0, '0.', 4, '-', '-', <function info_DEL at 0x0000020F388C9EE0>), ('SUB_DEL', 'DEL \x1b[36mFila\x1b[0m Over F_RANK_Y', 1, '0.1.', 0, 'MenuPpal', 4, <function del_fila at 0x0000020F388CA020>), ('SUB_DEL', 'Del \x1b[36mColumn\x1b[0m', 1, '0.1.', 1, 'MenuPpal', 4, <function del_columna at 0x0000020F388CA0C0>), ('SUB_DEL', 'Del \x1b[36mCelda\x1b[0m', 1, '0.1.', 2, 'MenuPpal', 4, <function del_celda at 0x0000020F388C9F80>), ('MenuPpal', 'RANGOS', 0, '0.', 5, '-', '-', <function info_RANGO at 0x0000020F388CA160>), ('SUB_RANGOS', '\x1b[32mCREAR\x1b[0m Rango', 1, '0.1.', 0, 'MenuPpal', 5, <function crear_rango at 0x0000020F388CA200>), ('SUB_RANGOS', '\x1b[32mBUSCAR\x1b[0m Rango', 1, '0.1.', 1, 'MenuPpal', 5, <function buscar_rango at 0x0000020F388CA2A0>), ('SUB_RANGOS', '\x1b[32mELIMINAR\x1b[0m Rango', 1, '0.1.', 2, 'MenuPpal', 5, <function delete_rango at 0x0000020F388CA340>), ('SUB_RANGOS', '\x1b[32mIMPRIMIR x \x1b[33mNombre Rango', 1, '0.1.', 3, 'MenuPpal', 5, <function print_rango at 0x0000020F388C99E0>), ('SUB_RANGOS', '\x1b[32mVER\x1b[0m INFO Rangos Tablero', 1, '0.1.', 4, 'MenuPpal', 5, <function ver_info_rangos at 0x0000020F388CA3E0>), ('SUB_RANGOS', '\x1b[32mPULL TO\x1b[0m \x1b[33mRANGO', 1, '0.1.', 5, 'MenuPpal', 5, <function pull at 0x0000020F388CA480>), ('MenuPpal', 'MISCELANEA', 0, '0.', 6, '-', '-', None), ('SUB_MISC', '\x1b[33mPUSH \x1b[31mMASIVO', 1, '0.1.', 0, 'MenuPpal', 6, <function push_masivo at 0x0000020F388CA980>), ('SUB_MISC', 'Prueba \x1b[35mIMPRESION MASIVA', 1, '0.1.', 1, 'MenuPpal', 6, <function impresion_masiva at 0x0000020F388CAAC0>), ('SUB_MISC', 'Get \x1b[32m General Data \x1b[0m', 1, '0.1.', 2, 'MenuPpal', 6, <function get_datos_generales at 0x0000020F388CAA20>), ('SUB_MISC', 'Cambia \x1b[35mHEAD', 1, '0.1.', 3, 'MenuPpal', 6, <function cambia_cabecera at 0x0000020F388CAB60>), ('SUB_MISC', 'Cambia \x1b[35mPIE', 1, '0.1.', 4, 'MenuPpal', 6, <function cambia_pie at 0x0000020F388CAC00>), ('SUB_MISC', '\x1b[33mSet \x1b[35mColor\x1b[0m Marco', 1, '0.1.', 5, 'MenuPpal', 6, <function set_color_marco at 0x0000020F388CAD40>), ('SUB_MISC', 'Set  \x1b[35mTipo de Marco', 1, '0.1.', 6, 'MenuPpal', 6, <function set_estilo_marco at 0x0000020F388CACA0>), ('SUB_MISC', '\x1b[33mCambia \x1b[35mColor\x1b[0m MODE EXCEL', 1, '0.1.', 7, 'MenuPpal', 6, <function set_color_excel at 0x0000020F388CADE0>)], 
-                                    lst_keys = ► ['F_RANK_Y', '\x1b[92mCOMO\x1b[39m \x1b[31mEMPEZAR\x1b[39m / \x1b[92mHOW\x1b[39m \x1b[31mBEGIN', '\x1b[33mCREAR FRANKY\x1b[0m... Crea un Tablero ', '\x1b[33mINICIALIZA\x1b[0m Tablero (default)', '\x1b[92mMODE \x1b[31m(EXCEL)', 'IMPRIMIR', 'IMPRIMIR Modo  \x1b[33mMax', 'IMPRIMIR Modo Literal /  \x1b[33mMosaico\x1b[0m', 'IMPRIMIR Modo  \x1b[33mFixed', 'IMPRIMIR Modo  \x1b[33mLista', 'IMPRIMIR \x1b[33mALL IN ONE\x1b[0m (FROM-TO)', 'GET', 'GETTING \x1b[36mFila', 'GETTING \x1b[36mColumna', 'GETTING Valor By \x1b[36mFila-Columna\x1b[0m', 'GETTING Valor By \x1b[36mCelda\x1b[0m(A:0)', 'GETTING \x1b[36mMatriz Values', 'PUSH', 'PUSH \x1b[32mMATRIZ', 'PUSH \x1b[32mLISTA', 'PUSH OVER \x1b[32mFila', 'PUSH OVER \x1b[32mColumn', 'PUSH Valor \x1b[32mBy Celda (C:3)', 'PUSH valor \x1b[32mBy fila / columna', 'DEL', 'DEL \x1b[36mFila\x1b[0m Over F_RANK_Y', 'Del \x1b[36mColumn\x1b[0m', 'Del \x1b[36mCelda\x1b[0m', 'RANGOS', '\x1b[32mCREAR\x1b[0m Rango', '\x1b[32mBUSCAR\x1b[0m Rango', '\x1b[32mELIMINAR\x1b[0m Rango', '\x1b[32mIMPRIMIR x \x1b[33mNombre Rango', '\x1b[32mVER\x1b[0m INFO Rangos Tablero', '\x1b[32mPULL TO\x1b[0m \x1b[33mRANGO', 'MISCELANEA', '\x1b[33mPUSH \x1b[31mMASIVO', 'Prueba \x1b[35mIMPRESION MASIVA', 'Get \x1b[32m General Data \x1b[0m', 'Cambia \x1b[35mHEAD', 'Cambia \x1b[35mPIE', '\x1b[33mSet \x1b[35mColor\x1b[0m Marco', 'Set  \x1b[35mTipo de Marco', '\x1b[33mCambia \x1b[35mColor\x1b[0m MODE EXCEL'] ,
-                                    lst_opts_ok = ['a', 'a.1', 'a.2', 'a.3', 'a.4', 'b', 'b.1', 'b.2', 'b.3', 'b.4', 'b.5', 'c', 'c.1', 'c.2', 'c.3', 'c.4', 'c.5', 'd', 'd.1', 'd.2', 'd.3', 'd.4', 'd.5', 'd.6', 'e', 'e.1', 'e.2', 'e.3', 'f', 'f.1', 'f.2', 'f.3', 'f.4', 'f.5', 'f.6', 'g', 'g.1', 'g.2', 'g.3', 'g.4', 'g.5', 'g.6', 'g.7', 'g.8'] )
-        ■ SALIDA: 
-            CREA E IMPRIME EL TABLERO FRANKY    ► self.F_RANK_Y.imprimir(sp_between = 2, ancho_columna = None )   # ■ Imprimir max-Columnas
-            CREA EL TABLERO FRANKY-DEF          ► self.F_RANK_Y_DEF = F_r_a_n_k_y__( dimension = f'{filas}X{columnas}', head_datapush = self.head_datapush , pie_datapush=self.pie_datapush , pad_x = self.pad_x )
-            None, si hay algún error en la carga de la matriz de impresión.
+        """Prepara los tableros activos y dibuja el principal usando VistaTerminal.
 
-        """ 
-            
-        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  TABLERO DE XINDEX 
-        # ■■ MATRIZ DE IMPRESION: ■■■
-        # ■■ b_definicion = False > sin incluir las columnas de definicion
-        self.matriz_impresion_xindex = self.get_matriz_impresion_literal(menu_dvd = menu_dvd , 
-                                                                        lista_m_i_l_a_n_p_i_f = lista_m_i_l_a_n_p_i_f , 
-                                                                        lst_keys = lst_keys, 
-                                                                        lst_opts_ok = lst_opts_ok )        
-        if not self.matriz_impresion_xindex: 
+        Ejemplo: menu.load_modulo_impresion_x(menu.menu_dvd,
+            menu.lst__men_itm_lev_ape_name_padr_ipadr_func, menu.lst_keys, menu.lst_opts_ok).
+        """
+        self.matriz_impresion_xindex = self.get_matriz_impresion_literal(
+            menu_dvd=menu_dvd, lista_m_i_l_a_n_p_i_f=lista_m_i_l_a_n_p_i_f,
+            lst_keys=lst_keys, lst_opts_ok=lst_opts_ok,
+        )
+        if not self.matriz_impresion_xindex:
             print('ERROR :::: EN MATRIZ IMPRESION PPAL')
-            return None      
-        # ■■ LISTA DE STRING PARA IMPRIMIR 
-        lst_mystyca_impresion = [''.join(mystyca_fila) for mystyca_fila in self.matriz_impresion_xindex]
-        
-        # ■■ LONGITUD MAXIMA DEL MENU..... usado para calcular el ancho de la columna.
-        self.longitud_max_xindex = max(len(line) for line in lst_mystyca_impresion)
-        
-        # ■■ SACO LAS FILAS Y COLUMNAS DE ESTA GENETICA PARA PODER SACAR UNA DIMENSION PARA CREAR EL TABLERO DE IMPRESION FRANKY
-        filas = len(self.matriz_impresion_xindex)
-        columnas = len(self.matriz_impresion_xindex[0])
-
-        self.F_RANK_Y = F_r_a_n_k_y(dimension = f'{filas}X{columnas}', 
-                                    head_datapush = self.head_datapush , 
-                                    pie_datapush=self.pie_datapush , 
-                                    pad_x = self.pad_x )
-        
-        self.F_RANK_Y.push(data_push=lst_mystyca_impresion, eje='Y')    # ■ Ponemos en el Tablero la lista de Impresión.
-
-        self.F_RANK_Y.imprimir(sp_between = 2, ancho_columna = None )   # ■ Imprimir max-Columnas
-        
-        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-        # ■ TABLERO DE INFORMACION ? ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  
-        # ■ Preparo otro Tablero paralelo para la definicion de los items, que se va a imprimir al lado del menu.
-        self.F_RANK_Y_DEF = F_r_a_n_k_y( dimension = f'{filas}X{columnas}', head_datapush = self.head_datapush , pie_datapush=self.pie_datapush , pad_x = self.pad_x )
-        self.F_RANK_Y_DEF.push(data_push=lst_mystyca_impresion, eje='Y')
-        
-        # ■■ LISTA DE DEFINICIONES DE MENU GENETICO
-        lst_definicion_item  = self.get_lst_definiciones( menu_dvd = menu_dvd, lista_m_i_l_a_n_p_i_f = lista_m_i_l_a_n_p_i_f )
-        # lst_definicion_item = [f'{Fore.RED}{item}{Style.RESET_ALL}' for item in lst_definicion_item] if lst_definicion_item else None
-        # ■■ LISTA DE FUNCIONES DE MENU GENETICO
-        lst_funcion_item = self.get_lst_funciones( lista_m_i_l_a_n_p_i_f = lista_m_i_l_a_n_p_i_f )
-
-        # ■■■ CARGA EL TABLERO PERO NO LO IMPRIME, SOLO LO PREPARA.
-        self.F_RANK_Y_DEF.push( data_push=lst_definicion_item, celda_inicio=self.DICC_CELDA['definiciones'],  eje='Y' )
-        self.F_RANK_Y_DEF.push( data_push=lst_funcion_item, celda_inicio=self.DICC_CELDA['funciones'],  eje='Y' )
-        pass
-        # ■■■ RETORNO 
+            return None
+        lineas_menu = self._vista_terminal.lineas_menu(self.matriz_impresion_xindex)
+        self.longitud_max_xindex = max(len(linea) for linea in lineas_menu)
+        self.F_RANK_Y = self._vista_terminal.crear_tablero(
+            self.matriz_impresion_xindex, self.head_datapush, self.pie_datapush, self.pad_x,
+        )
+        self._vista_terminal.imprimir_menu(self.F_RANK_Y)
+        self.F_RANK_Y_DEF = self._vista_terminal.crear_tablero(
+            self.matriz_impresion_xindex, self.head_datapush, self.pie_datapush, self.pad_x,
+        )
+        definiciones = self.get_lst_definiciones(
+            menu_dvd=menu_dvd, lista_m_i_l_a_n_p_i_f=lista_m_i_l_a_n_p_i_f,
+        )
+        funciones = self.get_lst_funciones(lista_m_i_l_a_n_p_i_f=lista_m_i_l_a_n_p_i_f)
+        self._vista_terminal.cargar_definiciones(
+            self.F_RANK_Y_DEF, definiciones, funciones,
+            self.DICC_CELDA['definiciones'], self.DICC_CELDA['funciones'],
+        )
         return True
     
     # ████████████████████████████████████████████████████████
@@ -1535,7 +1269,8 @@ class Over_Main(XindeX):
         self.pie_datapush = f'Salir {self.color_str(texto="<<<", color=Fore.LIGHTYELLOW_EX)}  |  Help-Exec {self.color_str(texto="?")}  |  Repeat  {self.color_str(texto="<")}  |  Info  {self.color_str(texto="??")} '
 
         # ■■ DICCIONARIO PARA EL CONTROL DE HILOS CON LAS EJECUCIONES =>b2 (INDEPENDIENTE)(DEMONIO) Y <<b2>> (DEPENDIETE)
-        self.dicc_procesos = {}
+        self._gestor_procesos = GestorProcesos()
+        self._ejecutor_acciones = EjecutorAcciones()
 
         # Contexto de presentacion proporcionado por Many_Menus; no cambia los titulos.
         self.ruta_presentacion: tuple[str, ...] = ()
@@ -1555,186 +1290,73 @@ class Over_Main(XindeX):
         self.RESP_PROCESOS = ['►', '■' , '■ ', 'list', 'stop', 'stop ', 'kill', 'listar']
         """ ■■ RESPUESTAS PARA CONTROL DE PROCESOS: '►' (Alt+16, listar procesos) y '■' (Alt+254, parar procesos) """
 
+    @property
+    def dicc_procesos(self):
+        """Registro compatible, propiedad del gestor de este menu.
+
+        Ejemplo: procesos = menu.dicc_procesos.
+        """
+        return self._gestor_procesos.procesos
+
+    @dicc_procesos.setter
+    def dicc_procesos(self, procesos):
+        """Conserva la asignacion del registro. Ejemplo: menu.dicc_procesos = {}."""
+        self._gestor_procesos.procesos = procesos
+
     # ██ SOBRE-ESCRIBE XAVIER de XindeX 
     def xavier_get_dicc_respuesta(self, menu_dvd, lista_m_i_l_a_n_p_i_f:list=None):
-        """ ► SOBRE-ESCRIBE el método en MenuDvd.
-        ■■ Pide Un dato al Usuario y valida (self.get_xindex) que da una respuesta_user valida('b2' pejemp) con respecto a la geneticaX. 
+        """Lee comandos avanzados y resuelve sus indices sin ejecutar acciones.
 
-        [menu_dvd] : el objeto MenuDvd (principal) sobre el que se trabaja. el punto de partida del analisis
-            ► <classIndeX.classXindeX.MenuDvd object at 0x0000020E07AD23C0>
-        [lista_m_i_l_a_n_p_i_f]: 
-            ► [('MenuPpal', 'F_RANK_Y', 0, '0.', 0, '-', '-', <function info_TABLERO at 0x0000020F388C9440>), ('SUB_CREAR', '\x1b[92mCOMO\x1b[39m \x1b[31mEMPEZAR\x1b[39m / \x1b[92mHOW\x1b[39m \x1b[31mBEGIN', 1, '0.1.', 0, 'MenuPpal', 0, <function info_begin at 0x0000020F388C93A0>), ('SUB_CREAR', '\x1b[33mCREAR FRANKY\x1b[0m... Crea un Tablero ', 1, '0.1.', 1, 'MenuPpal', 0, <function crear_tablero at 0x0000020F388C94E0>), ('SUB_CREAR', '\x1b[33mINICIALIZA\x1b[0m Tablero (default)', 1, '0.1.', 2, 'MenuPpal', 0, <function iniciar_tablero at 0x0000020F388C9580>), ('SUB_CREAR', '\x1b[92mMODE \x1b[31m(EXCEL)', 1, '0.1.', 3, 'MenuPpal', 0, <function mode_excel at 0x0000020F388C9620>), ('MenuPpal', 'IMPRIMIR', 0, '0.', 1, '-', '-', <function info_IMPRIMIR at 0x0000020F388C96C0>), ('SUB_IMPR', 'IMPRIMIR Modo  \x1b[33mMax', 1, '0.1.', 0, 'MenuPpal', 1, <function print_max at 0x0000020F388C9760>), ('SUB_IMPR', 'IMPRIMIR Modo Literal /  \x1b[33mMosaico\x1b[0m', 1, '0.1.', 1, 'MenuPpal', 1, <function print_literal at 0x0000020F388C9800>), ('SUB_IMPR', 'IMPRIMIR Modo  \x1b[33mFixed', 1, '0.1.', 2, 'MenuPpal', 1, <function print_fixed at 0x0000020F388C98A0>), ('SUB_IMPR', 'IMPRIMIR Modo  \x1b[33mLista', 1, '0.1.', 3, 'MenuPpal', 1, <function print_personal at 0x0000020F388C9940>), ('SUB_IMPR', 'IMPRIMIR \x1b[33mALL IN ONE\x1b[0m (FROM-TO)', 1, '0.1.', 4, 'MenuPpal', 1, <function print_from_to at 0x0000020F388C9A80>), ('MenuPpal', 'GET', 0, '0.', 2, '-', '-', <function info_GETTING at 0x0000020F388C9B20>), ('SUB_GET', 'GETTING \x1b[36mFila', 1, '0.1.', 0, 'MenuPpal', 2, <function get_fila at 0x0000020F388C9D00>), ('SUB_GET', 'GETTING \x1b[36mColumna', 1, '0.1.', 1, 'MenuPpal', 2, <function get_columna at 0x0000020F388C9DA0>), ('SUB_GET', 'GETTING Valor By \x1b[36mFila-Columna\x1b[0m', 1, '0.1.', 2, 'MenuPpal', 2, <function get_fila_columna at 0x0000020F388C9C60>), ('SUB_GET', 'GETTING Valor By \x1b[36mCelda\x1b[0m(A:0)', 1, '0.1.', 3, 'MenuPpal', 2, <function get_celda at 0x0000020F388C9BC0>), ('SUB_GET', 'GETTING \x1b[36mMatriz Values', 1, '0.1.', 4, 'MenuPpal', 2, <function get_matriz_values at 0x0000020F388C9E40>), ('MenuPpal', 'PUSH', 0, '0.', 3, '-', '-', <function info_push at 0x0000020F388CA520>), ('SUB_PUSH', 'PUSH \x1b[32mMATRIZ', 1, '0.1.', 0, 'MenuPpal', 3, <function matriz_to_tablero at 0x0000020F388CA5C0>), ('SUB_PUSH', 'PUSH \x1b[32mLISTA', 1, '0.1.', 1, 'MenuPpal', 3, <function push_lista at 0x0000020F388CA8E0>), ('SUB_PUSH', 'PUSH OVER \x1b[32mFila', 1, '0.1.', 2, 'MenuPpal', 3, <function push_valor_over_fila at 0x0000020F388CA7A0>), ('SUB_PUSH', 'PUSH OVER \x1b[32mColumn', 1, '0.1.', 3, 'MenuPpal', 3, <function push_valor_over_columna at 0x0000020F388CA840>), ('SUB_PUSH', 'PUSH Valor \x1b[32mBy Celda (C:3)', 1, '0.1.', 4, 'MenuPpal', 3, <function push_celda at 0x0000020F388CA700>), ('SUB_PUSH', 'PUSH valor \x1b[32mBy fila / columna', 1, '0.1.', 5, 'MenuPpal', 3, <function push_fila_columna at 0x0000020F388CA660>), ('MenuPpal', 'DEL', 0, '0.', 4, '-', '-', <function info_DEL at 0x0000020F388C9EE0>), ('SUB_DEL', 'DEL \x1b[36mFila\x1b[0m Over F_RANK_Y', 1, '0.1.', 0, 'MenuPpal', 4, <function del_fila at 0x0000020F388CA020>), ('SUB_DEL', 'Del \x1b[36mColumn\x1b[0m', 1, '0.1.', 1, 'MenuPpal', 4, <function del_columna at 0x0000020F388CA0C0>), ('SUB_DEL', 'Del \x1b[36mCelda\x1b[0m', 1, '0.1.', 2, 'MenuPpal', 4, <function del_celda at 0x0000020F388C9F80>), ('MenuPpal', 'RANGOS', 0, '0.', 5, '-', '-', <function info_RANGO at 0x0000020F388CA160>), ('SUB_RANGOS', '\x1b[32mCREAR\x1b[0m Rango', 1, '0.1.', 0, 'MenuPpal', 5, <function crear_rango at 0x0000020F388CA200>), ('SUB_RANGOS', '\x1b[32mBUSCAR\x1b[0m Rango', 1, '0.1.', 1, 'MenuPpal', 5, <function buscar_rango at 0x0000020F388CA2A0>), ('SUB_RANGOS', '\x1b[32mELIMINAR\x1b[0m Rango', 1, '0.1.', 2, 'MenuPpal', 5, <function delete_rango at 0x0000020F388CA340>), ('SUB_RANGOS', '\x1b[32mIMPRIMIR x \x1b[33mNombre Rango', 1, '0.1.', 3, 'MenuPpal', 5, <function print_rango at 0x0000020F388C99E0>), ('SUB_RANGOS', '\x1b[32mVER\x1b[0m INFO Rangos Tablero', 1, '0.1.', 4, 'MenuPpal', 5, <function ver_info_rangos at 0x0000020F388CA3E0>), ('SUB_RANGOS', '\x1b[32mPULL TO\x1b[0m \x1b[33mRANGO', 1, '0.1.', 5, 'MenuPpal', 5, <function pull at 0x0000020F388CA480>), ('MenuPpal', 'MISCELANEA', 0, '0.', 6, '-', '-', None), ('SUB_MISC', '\x1b[33mPUSH \x1b[31mMASIVO', 1, '0.1.', 0, 'MenuPpal', 6, <function push_masivo at 0x0000020F388CA980>), ('SUB_MISC', 'Prueba \x1b[35mIMPRESION MASIVA', 1, '0.1.', 1, 'MenuPpal', 6, <function impresion_masiva at 0x0000020F388CAAC0>), ('SUB_MISC', 'Get \x1b[32m General Data \x1b[0m', 1, '0.1.', 2, 'MenuPpal', 6, <function get_datos_generales at 0x0000020F388CAA20>), ('SUB_MISC', 'Cambia \x1b[35mHEAD', 1, '0.1.', 3, 'MenuPpal', 6, <function cambia_cabecera at 0x0000020F388CAB60>), ('SUB_MISC', 'Cambia \x1b[35mPIE', 1, '0.1.', 4, 'MenuPpal', 6, <function cambia_pie at 0x0000020F388CAC00>), ('SUB_MISC', '\x1b[33mSet \x1b[35mColor\x1b[0m Marco', 1, '0.1.', 5, 'MenuPpal', 6, <function set_color_marco at 0x0000020F388CAD40>), ('SUB_MISC', 'Set  \x1b[35mTipo de Marco', 1, '0.1.', 6, 'MenuPpal', 6, <function set_estilo_marco at 0x0000020F388CACA0>), ('SUB_MISC', '\x1b[33mCambia \x1b[35mColor\x1b[0m MODE EXCEL', 1, '0.1.', 7, 'MenuPpal', 6, <function set_color_excel at 0x0000020F388CADE0>)]
-        
-        ► CALLED: ►self.mystyca()
-        ■ EJEMPLO: 
-            dicc_xavier = self.xavier_get_dicc__respuesta( menu_dvd = menu_dvd , lista_m_i_l_a_n_p_i_f = lista_m_i_l_a_n_p_i_f)
-        ■ SALIDA:   1• {'pre': None, 'respuesta': 'a1', 'pos': None, 'xindex': 1} 
-                    2• {'pre': '=>', 'respuesta': 'a1', 'pos': None, 'xindex': 1}
-                    3• {'pre': '[', 'respuesta': 'a1', 'pos': ']', 'xindex': 1}
-                    4• {'pre': None, 'respuesta': '?', 'pos': None, 'xindex': None}
-                    5• {'pre': None, 'respuesta': '<', 'pos': None, 'xindex': None}
-                    6• None, <<< salir
+        El interprete separa el texto; el motor valida opciones. Ctrl+C conserva
+        su tratamiento exclusivo durante la lectura de la entrada.
+
+        Ejemplo: menu.xavier_get_dicc_respuesta(menu.menu_dvd,
+            menu.lst__men_itm_lev_ape_name_padr_ipadr_func).
         """
-        MONO_FROM   = 0
-        MONO_TO     = 1
-        # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-        # BUCLE HASTA OPCION VALIDA or SALIR +  DESEMPAQUETA LAS  RESUPUESTAS
-        respuesta_user=None
-        dicc_xavier = {}
-
-        while(True):
-            dicc_xavier['pre'] = None
-            dicc_xavier['respuesta'] = None
-            dicc_xavier['pos'] = None
-            dicc_xavier['xindex'] = None
-            
-            # ■■■■■■■■■■■■■■■■■■■■■■■■■■■■
-            # ██ PIDE RESPUESTA AL USER ██
-            # respuesta_user = input(f"\n• ({menu_dvd.titulo}) {menu_dvd.entradilla_data_user}.... ").strip()
+        while True:
             ruta = self.ruta_presentacion or (menu_dvd.titulo,)
-            partes_ruta = [f"({titulo})" for titulo in ruta]
-            partes_ruta[-1] = f"{Fore.LIGHTGREEN_EX}{partes_ruta[-1]}{Style.RESET_ALL}"
             try:
-                respuesta_user = input(f"■ {' '.join(partes_ruta)} INTRO___ ").strip()
+                texto = input(self._vista_terminal.texto_entrada(ruta)).strip()
             except KeyboardInterrupt:
-                print("\nSaliendo del menu actual.")
+                print('\nSaliendo del menu actual.')
                 return None
-
-            # ██ ACCION VACIO
-            if respuesta_user == '':
+            tipo, respuesta = self._interprete_comandos.interpretar(
+                texto, directas=self.RESP_ACCION_DIRECTA,
+                prefijos_indice=self.RESP_BEGINNERS,
+                prefijos_procesos=self.RESP_PROCESOS,
+                envoltorio_proceso=self.RESP_BACKGROUND,
+                envoltorio_busqueda=self.RESP_LIKE_STR,
+                descomponer_rango=self.descomponer_cadena_guion,
+                marca_rango=Over_Main.FROM_TO, salir=SALIR,
+            )
+            if tipo == 'ignorar':
                 continue
-
-            # ██ SI HAY ALGUNA RESPUESTA DE ACCION DIRECTA NO HAY XINDEX, SOLO RESPUESTA.... para terminator_executor_
-            elif respuesta_user in self.RESP_ACCION_DIRECTA:
-                if respuesta_user == SALIR:
-                    return None
-                else:
-                    dicc_xavier['pre'] = None
-                    dicc_xavier['respuesta'] = respuesta_user
-                    dicc_xavier['pos'] = None
-                    dicc_xavier['xindex'] = None
-                    
-                    return dicc_xavier      # RETORNO LA ACCION ? , < , <<< PARA QUE LA EVALUE TERMINATOR.      
-
-            # ██ BUSCA SI HAY ALGUNA RESPUESTA DEL USUARIO QUE EMPIECE POR UN BEGINER 
-            elif any(respuesta_user.startswith(monomio) for monomio in self.RESP_BEGINNERS):
-                
-                # ENCUENTA EL INDICE QUE CUMPLE LA CONDICION EN EL ITERADOR self.RESP_BEGINNERS('**', '=>')
-                indice = next((i for i, monomio in enumerate(self.RESP_BEGINNERS) if respuesta_user.startswith(monomio)), None)
-                if indice is None: 
+            if tipo == 'salir':
+                return None
+            if tipo == 'indice':
+                avisar = respuesta['pre'] is None and respuesta['pos'] is None
+                indice = self.get_xindex(
+                    menu_dvd=menu_dvd, dicc_respuesta=respuesta,
+                    lista_m_i_l_a_n_p_i_f=lista_m_i_l_a_n_p_i_f,
+                )
+                if indice is None:
+                    if avisar and respuesta['respuesta'] != '':
+                        print(f"{respuesta['respuesta']} NOT FOUND ❌")
                     continue
-                
-                # CACHA EL MONOMIO 
-                monomio = self.RESP_BEGINNERS[indice]                                
-                dicc_xavier['pre']       = monomio
-                
-                # A PARTIR DEL MONOMIO PUEDO CACHAR LA RESPUESTA. 
-                dicc_xavier['respuesta'] = respuesta_user[len(monomio):]
-                dicc_xavier['pos']       = None
-
-                # ■ OBTIENE EL INDICE EN self.lst__men_itm_lev_ape_name_padr_ipadr_func
-                xindex = self.get_xindex(menu_dvd = menu_dvd , dicc_respuesta = dicc_xavier , lista_m_i_l_a_n_p_i_f = lista_m_i_l_a_n_p_i_f)
-                if  xindex is not None:
-                    dicc_xavier['xindex'] = xindex
-                    return dicc_xavier
-
-                continue    # ■ SI NO ENCUENTRA UN INDICE VALIDO VUELVO A PREGUNTAR... USUARIO CONFUSO ;)
-            
-            elif any(respuesta_user.startswith(monomio) for monomio in self.RESP_PROCESOS):
-                # ENCUENTA EL INDICE QUE CUMPLE LA CONDICION EN EL ITERADOR self.RESP_PROCESOS('P>>', 'P>', 'p>')
-                indice = next((i for i, monomio in enumerate(self.RESP_PROCESOS) if respuesta_user.startswith(monomio)), None)
-                if indice is None: 
-                    continue
-                
-                # CACHA EL MONOMIO 
-                monomio = self.RESP_PROCESOS[indice]                                
-                dicc_xavier['pre'] = monomio                
-                # A PARTIR DEL MONOMIO PUEDO CACHAR LA RESPUESTA. 
-                dicc_xavier['respuesta'] = respuesta_user[len(monomio):]
-                dicc_xavier['pos']    = None
-                dicc_xavier['xindex'] = None
-                
-                # RETORNO LA RESPUESTA SIN HACER NADA MAS
-                return dicc_xavier
-
-            # ██ LOS PACKS HAY QUE TRATARLOS INDIVIDUALMENTE, PERO CON ESTE PATRON SE PUEDE HACER COPY-PASTE
-            elif respuesta_user.startswith(self.RESP_BACKGROUND[MONO_FROM]) and respuesta_user.endswith(self.RESP_BACKGROUND[MONO_TO]):       
-                dicc_xavier['pre']       = respuesta_user[ :len(self.RESP_BACKGROUND[MONO_FROM]) ]                                    # Desde el inicio(0) hasta 1(2-1) <<
-                dicc_xavier['respuesta'] = respuesta_user[ len(dicc_xavier['pre']) : -len(self.RESP_BACKGROUND[MONO_TO]) ]
-                dicc_xavier['pos']       = respuesta_user[ len(dicc_xavier['pre'])+len(dicc_xavier['respuesta']): ]      # Desde 2 hasta final >>
-                
-                # ■ OBTIENE EL INDICE EN self.lst__men_itm_lev_ape_name_padr_ipadr_func
-                # ■ SI NO ENCUENTRA EL INDICE VUELVE A PREGUNTAR
-                xindex = self.get_xindex(menu_dvd = menu_dvd , dicc_respuesta = dicc_xavier, lista_m_i_l_a_n_p_i_f = lista_m_i_l_a_n_p_i_f)
-                if  xindex is not None:
-                    dicc_xavier['xindex'] = xindex
-                    return dicc_xavier
-                
-                continue
-            
-            elif respuesta_user.startswith(self.RESP_LIKE_STR[MONO_FROM]) and respuesta_user.endswith(self.RESP_LIKE_STR[MONO_TO]):       
-                dicc_xavier['pre']       = respuesta_user[ :len(self.RESP_LIKE_STR[MONO_FROM]) ]                                    # Desde el inicio(0) hasta 1(2-1) <<
-                dicc_xavier['respuesta'] = respuesta_user[ len(dicc_xavier['pre']) : -len(self.RESP_LIKE_STR[MONO_TO]) ]
-                dicc_xavier['pos']       = respuesta_user[ len(dicc_xavier['pre'])+len(dicc_xavier['respuesta']): ]      # Desde 2 hasta final >>
-                
-                # ■ En esta accion(buscar entre-comillas) No hay que buscar indices para ejecutar.
-                # xindex = self.get_xindex(menu_dvd = menu_dvd , dicc_respuesta = dicc_xavier, lista_m_i_l_a_n_p_i_f = lista_m_i_l_a_n_p_i_f)
-                # dicc_xavier['xindex'] = xindex
-                return dicc_xavier
-                
-                continue
-            
-            # ██ FROM-TO : '1-5' pejem.
-            elif self.descomponer_cadena_guion(cadena=respuesta_user ) is not None:
-                NUMERO_FROM = 0
-                POSICION_GUION = 1
-                NUMERO_TO = 2
-                # ■■ DESCOMPONE LA CADENA CON EL PATRON DE GUION '-' Y DEVUELVE UNA TUPLA CON LOS VALORES CONVERTIDOS A INT
-                #       ■■ '1-5' => (1, '-', 5)
-                tupla = self.descomponer_cadena_guion(cadena=respuesta_user)
-                if tupla is not None:
-                    dicc_xavier['pre']       = tupla[0]     # YA VIENE COMO INT
-                    dicc_xavier['respuesta'] = Over_Main.FROM_TO
-                    dicc_xavier['pos']       = tupla[1]     # YA VIENE COMO INT
-                    dicc_xavier['xindex'] = None            # NO TIENE XINDEX, SOLO RESPUESTA   
-                    return dicc_xavier
-
-            # ██ XINDEX: OPCION NATURAL
-            else:
-                dicc_xavier['pre']       = None
-                dicc_xavier['respuesta'] = respuesta_user
-                dicc_xavier['pos']       = None
-                xindex = self.get_xindex(menu_dvd = menu_dvd , dicc_respuesta = dicc_xavier, lista_m_i_l_a_n_p_i_f = lista_m_i_l_a_n_p_i_f)
-                if  xindex is None:
-                    print(f'{dicc_xavier['respuesta']} NOT FOUND ❌') if dicc_xavier['respuesta'] != '' else None
-                    continue
-                else:
-                    dicc_xavier['xindex'] = xindex
-                    return dicc_xavier
-
-        # RETORNO ██████ evaluo si hay una respuesta o varias y las devuelvo.
-        return dicc_xavier if dicc_xavier else None
+                respuesta['xindex'] = indice
+            return respuesta
 
     def descomponer_cadena_guion(self, cadena):
-        """  Separa una cadena por un guion('-'). No permite tener mas de un guión. con lo cual se optienen 3 partes:   a - b
-        Lo que devuelve esta funcion es una tupla (a, b)
-        ► CALLED: xavier_get_dicc__respuesta() de la Clase Over-Main
-        ■ EJEMPLO: 
-            tupla = self.descomponer_cadena_guion(cadena='5-8')
-        ■ SALIDA: 
-            tupla = (5,8)
+        """Conserva la conversion y los avisos numericos del rango original.
+
+        Ejemplo: menu.descomponer_cadena_guion(cadena='texto 2-5 fin') == (2, 5).
+        El reconocimiento del texto se delega; los errores de tipo se propagan.
         """
-        # patron = re.compile(r'(\d+)(Over_Main.FROM_TO)(\d+)')
-        patron = re.compile(r'(\d+)(-)(\d+)')
-        resultado = patron.findall(cadena)
-        if not resultado: 
-            return None
-        if len(resultado[0]) != 3: 
+        partes = self._interprete_comandos.partes_rango(cadena)
+        if partes is None:
             return None
         try:
-            lista = list(resultado[0])
-            lista = [int(elemento)  for elemento in lista if elemento != Over_Main.FROM_TO] 
-            return tuple(lista)
+            return tuple(int(parte) for parte in partes if parte != Over_Main.FROM_TO)
         except Exception as e:
             print(f'Error: {e}')
             return None
@@ -1790,46 +1412,49 @@ class Over_Main(XindeX):
             respuesta   in self.RESP_ACCION_DIRECTA):      
 
             if respuesta == '?':                                            # ■ Muestra el menu de funciones y definiciones.
-                os.system('cls')              
+                self._vista_terminal.limpiar()
                 self.imprimir_mystyca_definiciones(menu_dvd=self.menu_dvd, lista_m_i_l_a_n_p_i_f=self.lst__men_itm_lev_ape_name_padr_ipadr_func)            
             
             elif respuesta == '??':                                          # ■ Ayuda del XindeX
-                os.system('cls')              
+                self._vista_terminal.limpiar()
                 Over_Main.ayuda_xindex()
             
             elif respuesta == 'help':                                       # ■ ayuda sobre la clase.
-                os.system('cls')              
+                self._vista_terminal.limpiar()
                 Over_Main.ayuda_funciones()
             
             elif respuesta == '<':                                          # ■ REPETIR MENU
-                os.system('cls')              
-                self.F_RANK_Y.imprimir(sp_between = 2, ancho_columna = None )
+                self._vista_terminal.limpiar()
+                self._vista_terminal.imprimir_menu(self.F_RANK_Y)
 
             elif respuesta == '#':
                 # os.system('cls')              
                 self.set_style(b_mode_all = not self.b_mode_all)
             
             elif respuesta == '@':
-                sdata = Sdata.get_data(key_dict='S', tipo=str, msg_entrada='Nombre Estilo(franky/default/unicode/doble/vacio/moderno/elegante)', permite_nulo=False)
+                sdata = Sdata.get_data(
+                    key_dict='S', tipo='BETWEEN',
+                    msg_entrada=list(self.F_RANK_Y.ESTILOS_FRANKY),
+                    permite_nulo=False,
+                )
                 # ■ SI EL USUARIO CANCELA, CONSERVO EL ESTILO ACTUAL Y VUELVO AL MENU.
                 if sdata is None:
                     return
-                self.F_RANK_Y.style(estilo=sdata['S'])
-                self.F_RANK_Y_DEF.style(estilo=sdata['S'])
-                print(f'::: Estilo Marco cambiado a {sdata["S"]} ::: ')
+                self._vista_terminal.cambiar_estilo(self.F_RANK_Y, self.F_RANK_Y_DEF, estilo=sdata['S'])
 
             elif respuesta == '$':
-                sdata = Sdata.get_data( key_dict='S', tipo=str, msg_entrada='Introduce color(■black ■red ■green ■yellow ■blue ■magenta ■cyan ■white ■lblack ■lred ■lgreen ■lyellow ■lblue ■lmagenta ■lcyan ■lwhite ■grey ■gray ■lgrey ■dgrey ■orange ■purple ■default ■reset ■none ■pink ■lime ■aqua)', permite_nulo=False)
+                sdata = Sdata.get_data(
+                    key_dict='S', tipo='BETWEEN',
+                    msg_entrada=list(self.F_RANK_Y.COLOR_MAP),
+                    permite_nulo=False,
+                )
                 # ■ SI EL USUARIO CANCELA, CONSERVO EL COLOR ACTUAL Y VUELVO AL MENU.
                 if sdata is None:
                     return
                 # self.F_RANK_Y.style(color=sdata['S'])
                 # self.F_RANK_Y_DEF.style(color=sdata['S'])
 
-                self.F_RANK_Y.color_marco(color=sdata['S'])    
-                self.F_RANK_Y_DEF.color_marco(color=sdata['S'])    
-                self.F_RANK_Y.imprimir()
-                print(f'::: Color Marco cambiado a {sdata["S"]} ::: ')
+                self._vista_terminal.cambiar_color(self.F_RANK_Y, self.F_RANK_Y_DEF, color=sdata['S'])
             else:                                                           
                 return False
 
@@ -1849,16 +1474,9 @@ class Over_Main(XindeX):
             opcion = lista_m_i_l_a_n_p_i_f[xindex][COLUMNA_ITEM]
             if funcion is not None:
                 # Solo se captura la llamada de la accion, no los fallos del motor.
-                try:
-                    funcion()
-                except KeyboardInterrupt:
-                    print("\nOperacion cancelada.")
-                except Exception:
-                    print(
-                        f"\nError al ejecutar {opcion!r} en el menu {titulo_menu!r}.",
-                        flush=True,
-                    )
-                    traceback.print_exc()
+                self._ejecutor_acciones.ejecutar(
+                    funcion=funcion, opcion=opcion, titulo_menu=titulo_menu,
+                )
         
         # █ █ █ █ █ █ BEGINNER'S 
         elif (_iniciador   is not None and 
@@ -1899,20 +1517,9 @@ class Over_Main(XindeX):
             # ■ ■ ■ ■ ■ ■  LIKE =a1 
             elif _iniciador == '=':  
 
-                if not self.matriz_impresion_xindex: return None      
-                # ■■ LISTA DE STRING PARA IMPRIMIR 
-                lst_mystyca_impresion = [''.join(mystyca_fila) for mystyca_fila in self.matriz_impresion_xindex]
-                lst_mystyca_impresion = [linea.strip() for linea in lst_mystyca_impresion]
-                lst_numero_fila = []
-                for i, str_fila in enumerate(lst_mystyca_impresion):
-                    if str_fila.startswith(respuesta):
-                        lst_numero_fila.append(i)
-                        # print(fila)
-                if not lst_numero_fila: return None
-                desde = min(lst_numero_fila)
-                hasta = max(lst_numero_fila)
-                pass
-                self.F_RANK_Y_DEF.imprimir(sp_between = 2, ancho_columna = None , fila_from=desde, fila_to=hasta)                       
+                self._vista_terminal.imprimir_prefijo(
+                    self.F_RANK_Y_DEF, self.matriz_impresion_xindex, respuesta,
+                )
             
             # ■ ■ ■ ■ ■ ■ ESTYLE @moderno
             elif _iniciador == '@':  
@@ -1933,7 +1540,7 @@ class Over_Main(XindeX):
                 if _iniciador > _terminador:
                     _iniciador, _terminador = _terminador, _iniciador
 
-                self.F_RANK_Y_DEF.imprimir(sp_between = 2, ancho_columna = None , fila_from=int(_iniciador), fila_to=_terminador) 
+                self._vista_terminal.imprimir_rango(self.F_RANK_Y_DEF, desde=int(_iniciador), hasta=_terminador)
             except Exception as e:
                 print(f'❌ ERR: {e}') 
                 return None
@@ -1995,32 +1602,21 @@ class Over_Main(XindeX):
     # ■■■■■■■■■■■■■■■■■■
 
     # ■■■■■■■■■■■■■■■■■■
-    def lanzar_proceso(self, proceso, demonio:bool=False, terminal=False, *args, **kwargs):
-        """ ■ INICIA UN PROCESO Y LO ALMACENNA EN EL DICCIONARIO
-        [proceso](callable), el objeto callable(funcion) que se ejecuta
-        [demonio](bool), si se ejecuta como un demonio(dependiente)(para cuando se acaba esta ejecucion.) o como un background(independiente)(aunque muera el ppal el independiente sigue.)
-        [args](dict),   los argumentos que se le pasan al objeto callable. Son necesareos para llamar a multiprocessing.Process(target=proceso, daemon=demonio, args=args, kwargs=kwargs)
-        [kwargs],       los argumentos que se le pasan al objeto callable. Son necesareos para llamar a multiprocessing.Process(target=proceso, daemon=demonio, args=args, kwargs=kwargs)
-        
-        ► CALLED: ► terminator_executor_() de la clase Over_Main
-        ■ EJEMPLO: 
-            self.lanzar_proceso( proceso = funcion,  demonio = False)   ► Lanza un proceso en BackGround. Independiente del proceso que lo lanza.
-            self.lanzar_proceso( proceso = funcion,  demonio = True)    ► Lanza un proceso dependiente del proceso que lo lanza.
-        ■ SALIDA: 
-            print(f"\nProceso '{nombre_funcion}' iniciado con PID... {8860}")
-        """
+    def lanzar_proceso(self, proceso, demonio: bool = False, terminal=False, *args, **kwargs):
+        """Arranca una accion como proceso, conservando la API y su retorno None.
 
-        args = args or ()
-        kwargs = kwargs or {}
+        proceso: callable original; demonio: flag daemon; args/kwargs: sus datos.
+        terminal se conserva por compatibilidad y sigue sin abrir otra terminal.
+
+        Ejemplo, con tarea definida en el nivel superior de un modulo:
+            menu.lanzar_proceso(tarea, False, False, 5, mensaje="prueba")
+        """
         nombre_proceso = proceso.__name__
         try:
-            if nombre_proceso in self.dicc_procesos and self.dicc_procesos[nombre_proceso].is_alive():
+            p = self._gestor_procesos.lanzar(proceso, demonio, *args, **kwargs)
+            if p is None:
                 print(f"El proceso '{nombre_proceso}' ya está en ejecución.")
                 return
-                
-            p = multiprocessing.Process(target=proceso, daemon=demonio, args=args, kwargs=kwargs)
-            p.start()
-            self.dicc_procesos[nombre_proceso] = p
             print(f"\n✅ Proceso '{nombre_proceso}' iniciado con PID... {p.pid}.")
         except Exception as e:
             print(e)
@@ -2028,61 +1624,48 @@ class Over_Main(XindeX):
 
     # ■■■■■■■■■■■■■■■■■■
     def listar_procesos(self):
-        """ MUESTRA LOS PROCESOS QUE ESTAN EN EJECUCION LANZADOS CON:  =>a1  ó  [a1]
-        ► CALLED: self.terminator__executor()
-        ■ EJEMPLO: 
-            print(self.listar_procesos())
-        ■ SALIDA: 
-            None. Muestra por pantalla la lista de procesos lanzados.
+        """Muestra los procesos del menu y conserva el retorno None.
+
+        Ejemplo: menu.listar_procesos(). No recibe parametros.
         """
-        # return {nombre: p.is_alive() for nombre, p in self.dicc_procesos.items()}
-        # aux = input(f'\nPulsa Cualquier tecla para continuar.... ')
         print(f"\n{Fore.CYAN}■■■■■■{Fore.RESET} Listado de procesos {Fore.CYAN}■■■■■■■{Fore.RESET}")
-        for nombre_proceso, p in self.dicc_procesos.items():
-            estado = "🟢 Vivo" if p.is_alive() else "🔴 Terminado"
-            print(f"• Nombre Proceso = {Fore.CYAN}{nombre_proceso}{Fore.RESET}: PID = {Fore.CYAN}{p.pid}{Fore.RESET} - Demonio = {f'{Fore.GREEN}Si{Fore.RESET}' if p.daemon else F'{Fore.RED}No{Fore.RESET}'} ESTADO = {estado}")
+        for datos in self._gestor_procesos.listar():
+            nombre_proceso = datos["nombre"]
+            estado = "🟢 Vivo" if datos["vivo"] else "🔴 Terminado"
+            print(f"• Nombre Proceso = {Fore.CYAN}{nombre_proceso}{Fore.RESET}: PID = {Fore.CYAN}{datos['pid']}{Fore.RESET} - Demonio = {f'{Fore.GREEN}Si{Fore.RESET}' if datos['demonio'] else f'{Fore.RED}No{Fore.RESET}'} ESTADO = {estado}")
         print()
     
     # ■■■■■■■■■■■■■■■■■■
-    def detener_proceso(self, proceso:str):
-        """ DETIENE UN PROCESO Y LO ELIMINA DEL DICCIONARIO
-        [proceso](str)(int), el nombre o el pid del proceso que se quiere detener.
-        ► CALLED: self.terminator__executor()
-        ■ EJEMPLO: 
-            self.detener_proceso(proceso = 8860)
-        ■ SALIDA: 
-            print de confirmación de la acción.
+    def detener_proceso(self, proceso: str):
+        """Detiene por nombre o PID; la cadena vacia solicita detener todos.
+
+        El gestor conserva los terminados en el registro, como hasta ahora.
+        Ejemplos:
+            menu.detener_proceso(proceso="tarea")
+            menu.detener_proceso(proceso=1234)
         """
-        # EN CASO DE QUE EL NOMBRE SEA UN PID, LO BUSCA EN EL DICCIONARIO 
-        if str(proceso).isdigit():
-            if any(int(proceso) == p.pid for p in self.dicc_procesos.values()):
-                proceso = next(name for name, p in self.dicc_procesos.items() if p.pid == int(proceso))
-            else:
-                print(f"PID {proceso} NOT FOUND en la Lista de Procesos Lanzados.")
-                return
-        elif proceso == '':
+        if proceso == '':
             self.detener_all_procesos()
             return
-
-        if proceso in self.dicc_procesos and self.dicc_procesos[proceso].is_alive():
-            self.dicc_procesos[proceso].terminate()         # TERMINA EL PROCESO.
-            self.dicc_procesos[proceso].join()              # Espera que termine la Terminación OK del proceso
-            print(f"• Proceso {Fore.CYAN}{proceso}{Fore.RESET} ► PID {Fore.CYAN}{self.dicc_procesos[proceso].pid}{Fore.RESET} 🔴 Detenido.")
-        else:
-            if not proceso in self.dicc_procesos:
+        resultado = self._gestor_procesos.detener(proceso)
+        nombre = resultado["nombre"]
+        if resultado["estado"] == "ausente":
+            if str(proceso).isdigit():
+                print(f"PID {proceso} NOT FOUND en la Lista de Procesos Lanzados.")
+            else:
                 print(f"• No se encontró el proceso {Fore.RED}{proceso}")
-            elif not self.dicc_procesos[proceso].is_alive():
-                print(f"• El Proceso '{proceso}' ya estaba {Fore.RED}Detenido.")
+        elif resultado["estado"] == "terminado":
+            print(f"• El Proceso '{nombre}' ya estaba {Fore.RED}Detenido.")
+        else:
+            print(f"• Proceso {Fore.CYAN}{nombre}{Fore.RESET} ► PID {Fore.CYAN}{resultado['pid']}{Fore.RESET} 🔴 Detenido.")
 
     def detener_all_procesos(self):
-        """  
-        ► CALLED: self.detener_proceso()
-        ■ EJEMPLO: 
-            self.detener_all_procesos()
-        ■ SALIDA: 
+        """Solicita confirmacion antes de detener los procesos de este menu.
+
+        Ejemplo: menu.detener_all_procesos(). No recibe parametros.
+        Cancelar o responder algo distinto de s conserva los procesos vivos.
         """
         respuesta = Sdata.get_data(key_dict='S', tipo=str, msg_entrada='¿Estás seguro de que quieres detener todos los procesos? (s/n)', permite_nulo=False)
-        # ■ CANCELAR LA PREGUNTA NUNCA DEBE DETENER NINGUN PROCESO.
         if respuesta is None:
             print("Operación cancelada. No se detendrán los procesos.")
             return
@@ -2091,95 +1674,78 @@ class Over_Main(XindeX):
             return
 
         print("\n🛑 Terminando todos los procesos...")
-        for nombre_proceso, proceso in list(self.dicc_procesos.items()):
-            self.detener_proceso(proceso = proceso.pid)
+        for datos in self._gestor_procesos.listar():
+            self.detener_proceso(proceso=datos["pid"])
             # print(f"Proceso  {Fore.BLUE}{nombre_proceso}{Fore.RESET} - {Fore.CYAN}{proceso.pid}{Fore.RESET} 🔴 Detenido.")
 
     # ███████████████████████ SUB-MENUS - BEGINNERS 
-    def begin_asterisco(self, titulo_menu:str):
-        """ 
-        ■ FUNCION QUE SE EJECUTA CUANDO SE HACE '**b' . 
-            ■ ■ Crea un SUB-MENU del directorio.
-            ■ ■ Se sale de este sub-Menu con <<< y vuelves al principal.
-        
-        [titulo_menu](str): titulo del menu Sobre el que se va a establecer el nuevo menu genetico.
-        ► CALLED: self.terminator__executor() de Over_Main
-        ■ EJEMPLO: 
-            self.begin_asterisco(titulo_menu = titulo_menu)
-        ■ SALIDA: 
-            Crea un nuevo menu llamando a mystyca y cuando sale, sale hacia atrás en la pila y recompone los valores iniciales.
+    def begin_asterisco(self, titulo_menu: str):
+        """Abre un nivel interno con ** y recupera el contexto del padre al salir.
+
+        Parametros:
+            titulo_menu: identificador del nivel que se desea abrir.
+
+        En la salida normal recompone y dibuja el padre como hasta ahora.
+        Si falla la apertura o la recomposicion, finally recupera el estado
+        anterior y la excepcion conserva su traceback. No deshace procesos,
+        datos de las acciones ni cambios de configuracion del usuario.
+
+        Ejemplo, con el nivel interno ya registrado y el padre activo:
+            menu.begin_asterisco(titulo_menu="Ciencias__submenu_1")
         """
-        
-        if not self.menu_dvd: return None   # Valida.
-        
-        # ■■■■■■■■ ME GUARDO EL MENU PPAL
-        menu_dvd_aux = self.menu_dvd
-        head_datapush_aux = self.head_datapush 
-        color_marco_aux = self.color_marco
-        
-        # 
-        # ■■■■■■■■ LLAMO A LA GENERACION DEL NUEVO MENU ■ ES RECURSIVA.
-        self.mystyca(titulo=titulo_menu, head_datapush=self.color_str(texto=titulo_menu, color=Fore.RED), pad_x=self.pad_x)
-        
-        # ■ HA SALIDO POR <<< Y DEJO LAS COSAS COMO ESTABAN ANTES DEL **
-        self.menu_dvd = menu_dvd_aux
-        
-        # CARGA GENETICA
-        self.load_modulo_gentico_x(titulo = self.menu_dvd.titulo)
-        if not self.lst__men_itm_lev_ape_name_padr_ipadr_func or not self.lst_keys or not self.lst_opts_ok: 
+        if not self.menu_dvd:
             return None
-        
-        # IMPRIME GENETICA
-        self.head_datapush = head_datapush_aux
-        self.load_modulo_impresion_x(menu_dvd = self.menu_dvd , 
-                                    lista_m_i_l_a_n_p_i_f = self.lst__men_itm_lev_ape_name_padr_ipadr_func , 
-                                    lst_keys = self.lst_keys ,
-                                    lst_opts_ok = self.lst_opts_ok)
-        
-        # self.F_RANK_Y.color_marco(color=Fore.CYAN)
-        # self.F_RANK_Y_DEF.color_marco(color=Fore.CYAN)
-        # NOTA: NO CARGO EL MODULO RESPUESTAA PQ CUANDO SALGA DE ESTA FUNCION TERMINATOR ME ENVIARÁ AL MODULO RESPUESTA.
-        pass
+
+        # Solo estado temporal: nunca copiar/restaurar todo self.__dict__.
+        campos = (
+            "menu_dvd", "head_datapush", "pad_x", "pasos", "lst_keys",
+            "lst__men_itm_lev_ape_name_padr_ipadr_func",
+            "lst_idx_NUMERIC", "lst_idx_ALF_MAX", "lst_idx_ALF_MIN", "lst_idx_MIXTO",
+            "matriz_opt_ok", "lst_opts_ok", "matriz_impresion_xindex",
+            "longitud_max_xindex", "F_RANK_Y", "F_RANK_Y_DEF",
+        )
+        estado_anterior = {campo: getattr(self, campo) for campo in campos}
+        restaurado = False
+        try:
+            self.mystyca(
+                titulo=titulo_menu,
+                head_datapush=self.color_str(texto=titulo_menu, color=Fore.RED),
+                pad_x=self.pad_x,
+            )
+
+            self.menu_dvd = estado_anterior["menu_dvd"]
+            self.head_datapush = estado_anterior["head_datapush"]
+            self.pad_x = estado_anterior["pad_x"]
+            # Recalcular conserva los cambios intencionados de modo o tipo de indice.
+            self.load_modulo_gentico_x(titulo=self.menu_dvd.titulo)
+            if (not self.lst__men_itm_lev_ape_name_padr_ipadr_func
+                    or not self.lst_keys or not self.lst_opts_ok):
+                return None
+            if not self.load_modulo_impresion_x(
+                menu_dvd=self.menu_dvd,
+                lista_m_i_l_a_n_p_i_f=self.lst__men_itm_lev_ape_name_padr_ipadr_func,
+                lst_keys=self.lst_keys,
+                lst_opts_ok=self.lst_opts_ok,
+            ):
+                return None
+            restaurado = True
+        finally:
+            # Sin redibujar aqui: una segunda averia no debe ocultar la original.
+            if not restaurado:
+                for campo, valor in estado_anterior.items():
+                    setattr(self, campo, valor)
 
     # ███████████████████████ 
     def api_buscar(self, str_like: str):
+        """Muestra coincidencias en el indice actual sin cambiar la seleccion.
+
+        Ejemplo: menu.api_buscar(str_like='"prueba"').
         """
-        Busca una frase en las keys y values del índice y muestra las líneas
-        en una lista plana en forma de columna (usando Franky) sin niveles de tabulación.
-        Finalmente solicita la opción usando el prompt dinámico con el nombre del menú.
-        """
-        # 1. Limpiamos comillas y pasamos a minúsculas para una búsqueda tolerante
-        busqueda = str_like.strip().strip('"').strip("'").lower()
-        resultados = []
-        
-        if not self.matriz_impresion_xindex: 
-            print(f"❌.....No hay menú cargado para buscar.")
-            return None      
-        # ■■ LISTA DE STRING PARA IMPRIMIR 
-        lst_mystyca_impresion = [''.join(mystyca_fila) for mystyca_fila in self.matriz_impresion_xindex]
-        lst_mystyca_impresion = [linea.strip() for linea in lst_mystyca_impresion]
-        
-        resultados = []
-        for i, str_fila in enumerate(lst_mystyca_impresion):
-            if busqueda in str_fila.lower():
-                resultados.append(str_fila.strip())
-        pass        
-        # self.F_RANK_Y_DEF.imprimir(sp_between = 2, ancho_columna = None , fila_from=desde, fila_to=hasta)
-        
-        # 3. Dibujamos los resultados encapsulados en el marco Franky
-        franky_busqueda = F_r_a_n_k_y(dimension = f'{len(resultados)}X{3}', 
-                                    head_datapush = f"Resultados de Búsqueda: '{busqueda}'",  
-                                    pie_datapush=self.pie_datapush , 
-                                    pad_x = self.pad_x )
-        # franky_busqueda.head.push(f"Resultados de Búsqueda para: '{busqueda}'")
-        
-        if resultados:
-            franky_busqueda.push(resultados, eje='Y')
-        else:
-            franky_busqueda.push([f"No se encontraron coincidencias para '{str_like}'"], eje='Y')
-            
-        franky_busqueda.imprimir(sp_between=1)
-        print(f"\n🔍 Búsqueda completada. {len(resultados)} resultado(s) encontrado(s).")
+        if not self.matriz_impresion_xindex:
+            return self._vista_terminal.buscar(self.matriz_impresion_xindex, str_like, None, None)
+        return self._vista_terminal.buscar(
+            self.matriz_impresion_xindex, str_like, self.pie_datapush, self.pad_x,
+        )
 
         
         
@@ -2189,15 +1755,8 @@ class Over_Main(XindeX):
     # ██████████████████████████████████
 
     def color_str(self, texto, color=None):
-        """  Pone un color a un texto.
-        ■ EJEMPLO: 
-            self.mystyca(titulo=titulo_menu, head_datapush=self.color_str(texto=titulo_menu, color=Fore.RED), pad_x=self.pad_x)
-        ■ SALIDA: el texto con el color asignado.
-        """
-        if color is None:
-            return f"{Fore.LIGHTGREEN_EX}{texto}{Style.RESET_ALL}"
-        else:
-            return f"{color}{texto}{Style.RESET_ALL}"
+        """Conserva el coloreado publico. Ejemplo: menu.color_str('IA', Fore.CYAN)."""
+        return self._vista_terminal.color_str(texto, color)
 
     # ██████████████████████████████████
     # █████████████ AYUDA ██████████████
@@ -2205,178 +1764,13 @@ class Over_Main(XindeX):
     
     @staticmethod
     def ayuda_xindex():
-        xindex = ['<<<', '<' , '?', '??', 'help']
-        overmain = ['**P', '<< index >>' , '=>' , '=' , '2-5']
-        """  
-        ■ SALIDA: 
-        """
-        d = {
-            '<<<' : f'{Fore.GREEN}<<<{Fore.RESET}',
-            '?' : f'{Fore.GREEN}?{Fore.RESET}',
-            '??' : f'{Fore.GREEN}??{Fore.RESET}',
-            'help' : f'{Fore.GREEN}help{Fore.RESET}',
-            '<' : f'{Fore.GREEN}<{Fore.RESET}', 
-            '@' : f'{Fore.GREEN}@{Fore.RESET}',
-            '$' : f'{Fore.GREEN}${Fore.RESET}',
-            '=' : f'{Fore.GREEN}={Fore.RESET}',
-            '#' : f'{Fore.GREEN}#{Fore.RESET}',
-            '**' : f'{Fore.GREEN}**{Fore.RESET}',
-            'GUION' : f'5{Fore.GREEN}-{Fore.RESET}12',
-            '=>' : f'{Fore.GREEN}=>{Fore.RESET}',
-            '[c12]' : f'{Fore.GREEN}[c12]{Fore.RESET}',
-            '[a]' : f'{Fore.GREEN}[{Fore.RESET}a{Fore.GREEN}]{Fore.RESET}',
-            'list' : f'{Fore.GREEN}list{Fore.RESET}',
-            'listar' : f'{Fore.GREEN}listar{Fore.RESET}',
-            'kill' : f'{Fore.GREEN}kill{Fore.RESET}',
-            'stop' : f'{Fore.GREEN}stop{Fore.RESET}',
-            'ERR' : f'{Fore.RED}ERROR :::: {Fore.RESET}',
-        }
-        print(Sdata.big_text(texto=f'Ayuda   X i n d e X', color=Fore.CYAN))
-        ENE = '\n'
-        txt = ''
-        txt += f'■ ■ ■ ■ ■ ■ ■ ■ Clase XindeX'
-        txt += ENE + f'{d['<<<']}\t SALIR'
-        txt += ENE + f'{d['?']}\t Muestra el MENU de DEFINICION(la Funcion que se Ejecuta en cada Item) '
-        txt += ENE + f'\t También muestra el modo de ejecución (En el Head):'
-        txt += ENE + f'\t{' '*3}• Todos se ejecutan  (Exec All)'
-        txt += ENE + f'\t{' '*3}• Solo se ejecutan los hijos (Mode Directory)'
-        txt += ENE + f'{d['<']}\t Limpia la terminal e imprime el Indice'
-        txt += ENE + f'{d['??']}\t Muestra la ayuda de las Acciones sobre el Indice(éste menu)'
-        txt += ENE + f'{d['help']}\t Muestra la ayuda sobre los parámetros para la clase XindeX / Over_Main.'
-        txt += ENE + f'\t la clase XindeX/Over_Main.'  
-        txt += ENE + f'{d['#']}\t Switch al modo de ejecución(padres + hijos ó sólo hijos)'  
-        txt += ENE + f'{d['@']}\t Cambia el estilo del Menu(default/franky/moderno/vacio/...)'  
-        txt += ENE + f'{d['$']}\t Cambia el Color del Marco(red/lred/gray/cyan/yellow/...)'  
-        txt += ENE + f'\n■ ■ ■ ■ ■ ■ ■ ■ Clase Over-Main'
-        txt += ENE + f'{d['=']}a1\t Modo LIKE , Muestra todo lo que empieza por a.1 !!'  
-        txt += ENE + f'\t ATENCION: Muestra el menu filtrado pero admite cualquier entrada al menu. '  
-        txt += ENE + f'{d['=']}a.1\t {d['ERR']}NO muestra nada  pq hay que Ponerlo SIN PUNTO (a1)'  
-        txt += ENE + f'\n{d['GUION']}\t Muestra el Menu desde la fila 1 hasta la fila 5 (ambas incluidas)'  
-        txt += ENE + f'\n{d['**']}b\t Modo Sub-Menu . MUESTRA EL MENU SI b ES PADRE (DIRECTORY)'  
-        txt += ENE + f'\t ATENCION: Genera otro nuevo menu y re-ordena los indices. Se sale con {d['<<<']} '
-        txt += ENE + f'{d['**']}a1\t {d['ERR']}No está permitido SI  a.1 es HIJO. '  
-        txt += ENE + f'\n{d['=>']}b11\t LANZA Un PROCESO En Modo INDEPENDIENTE del Proceso PPAL. Si el P'  
-        txt += ENE + f'{d['=>']}a\t {d['ERR']}No Se ejecuta pq [a] es PADRE (DIRECTORY) si b_mode_all=False'  
-        txt += ENE + f'\t Sin Sin embargo si b_mode_all=True, y tiene asignada una funcion, se ejecuta como Background.'  
-        txt += ENE + f'\n{d['[c12]']}\t LANZA Un PROCESO En {Fore.CYAN}Modo DEPENDIENTE{Fore.RESET} (DEMONIO) DEL PROGRAMA PPAL.'  
-        txt += ENE + f'\t Cuando el PPal Acaba, el demonio acaba abruptamente tb.'  
-        txt += ENE + f'{d['[a]']}\t {d['ERR']}No Se ejecuta pq [a] es PADRE (DIRECTORY) SI b_mode_all=False. '  
-        txt += ENE + f'\t Sin embargo si b_mode_all=True, y tiene asignada una funcion, se ejecuta como {Fore.CYAN}Demonio{Fore.RESET}.'  
-        # txt += ENE + f'{Fore.GREEN}►{Fore.RESET}\t (Alt+16) IMPRIME LA {Fore.CYAN}LISTA DE PROCESOS{Fore.RESET} (con PID)'  
-        txt += ENE + f'\n{d['list']}\t Imprime la LISTA DE PROCESOS (con PID)'  
-        txt += ENE + f'{d['listar']}\t Imprime la LISTA DE PROCESOS (con PID)'  
-        # txt += ENE + f'{Fore.GREEN}■ 886{Fore.RESET}\t (Alt+254) {Fore.CYAN}Detiene el Proceso{Fore.RESET} ( ■ 886 ) Si Existe'  
-        txt += ENE + f'{d['kill']} 886\tDetiene el Proceso ( ■ 886 ) Si Existe'  
-        txt += ENE + f'{d['stop']} 886\tDetiene el Proceso ( ■ 886 ) Si Existe'  
-
-        print(f'{txt}')
+        """Muestra la ayuda original. Ejemplo: Over_Main.ayuda_xindex()."""
+        return VistaTerminal.ayuda_xindex()
     
     # DESCRIPCION DE LOS PARAMETROS
     @staticmethod
     def ayuda_funciones():        
 
-        print(Sdata.big_text(texto=f'Ayuda Funciones XindeX', color=Fore.CYAN))
-        ENE = '\n'
-        txt = ''
-        txt += ENE + f'{Fore.BLUE}■ ■ ■ ■ ■ {Style.RESET_ALL} Imports Usados '  
-        txt += ENE + f'from {Fore.YELLOW}classXindeX{Style.RESET_ALL} import {Fore.YELLOW}XindeX{Style.RESET_ALL}'  
-        txt += ENE + f'from {Fore.YELLOW}classXindeX{Style.RESET_ALL} import {Fore.YELLOW}Over_Main{Style.RESET_ALL}'  
-        txt += ENE + f'from {Fore.YELLOW}XindeX.dato_seguro{Style.RESET_ALL} import {Fore.YELLOW}Sdata{Style.RESET_ALL}'
-        
-        txt += ENE + f'\n{Fore.CYAN}■■■■■■■■■■■■■{Fore.RESET} PARAMETROS Over_Main'  
-        txt += ENE + f'The_X_Men = {Fore.YELLOW}Over_Main{Fore.RESET}({Fore.GREEN}tipo_index{Fore.RESET} = a,{Fore.GREEN}b_mode_all{Fore.RESET} = True, {Fore.GREEN}b_loop{Fore.RESET} = True )'  
-        txt += ENE
-        txt += ENE + f'[{Fore.GREEN}tipo_index{Fore.RESET}] (str) ► Tipo de XindeX a crear, puede ser:'  
-        txt += ENE + f'\t • Numerico(byDef): 1'  
-        txt += ENE + f'\t • Alfabetico Min: a'  
-        txt += ENE + f'\t • Alfabetico May: A'  
-        txt += ENE + f'\t • Mixto May: A1, 1A'  
-        txt += ENE + f'\t • Mixto Min: a1, 1a'  
-        txt += ENE + f'[{Fore.GREEN}b_mode_all{Fore.RESET}] (bool)'  
-        txt += ENE + f'\t • True: (byDef) Solo se ejecutan los terminales que son hijos de un padre. (DIRECTORY)'  
-        txt += ENE + f'\t • False: Se ejecutan tanto directorios como hijos.'  
-        txt += ENE + f'[{Fore.GREEN}b_loop{Fore.RESET}] (bool)        '  
-        txt += ENE + f'\t • True: (byDef) Ejecuta Items del XindeX y solo sale por {Fore.GREEN}<<<{Fore.RESET}'  
-        txt += ENE + f'\t • False: Solo ejecutamos una vez y retorna respuesta'  
-        
-        txt += ENE + f'\n{Fore.CYAN}■■■■■■■■■■■■■{Fore.RESET} PARAMETROS AddX'  
-        txt += ENE + f'The_X_Men.{Fore.YELLOW}addX{Fore.RESET}( {Fore.GREEN}titulo{Fore.RESET} = sub-Xindex, {Fore.GREEN}padre{Fore.RESET} = Menu1, {Fore.GREEN}ipadre{Fore.RESET} = Info XindeX, {Fore.GREEN}lst_items{Fore.RESET} = [ (item_1, func_1), (item_n, func_n) ])'  
-        txt += ENE
-        txt += ENE + f'{Fore.GREEN}titulo{Fore.RESET}(str)::: Nombre e identificador Principal del menu.'  
-        txt += ENE + f'{Fore.GREEN}padre{Fore.RESET}(str)::: Indice en el padre donde se añade el nuevo menu.'  
-        txt += ENE + f'\t • Puede ser una posicion (entero) o el nombre del menu(str).'  
-        txt += ENE + f'\t • Tb puede ser None en caso de un menu sin padre o Principal.'  
-        txt += ENE + f'{Fore.GREEN}lst_items{Fore.RESET}(list[tuple]):::  Par nombre del item - funcion asociada.'  
-        
-        txt += ENE + f'\n{Fore.CYAN}■■■■■■■■■■■■■{Fore.RESET} PARAMETROS Mystyca'  
-        txt += ENE + f'retorno = The_X_Men.{Fore.YELLOW}mystyca{Fore.RESET}( {Fore.GREEN}titulo{Fore.RESET} = Menu1, {Fore.GREEN}head_datapush{Fore.RESET} = XINDEX - OVER-MAIN,{Fore.GREEN}pad_x{Fore.RESET} = 50 )'  
-        txt += ENE
-        txt += ENE + f'[{Fore.GREEN}titulo{Fore.RESET}](str)'
-        txt += ENE + f'\t • nombre / Id del Menu Añadido( con addX ) y Configurado (con padre e ipadre). '
-        txt += ENE + f'\t • Tb puede ser None en caso de un menu sin padre o Principal.'        
-        txt += ENE + f'[{Fore.GREEN}head_datapush{Fore.RESET}](str)'  
-        txt += ENE + f'\t • Texto cabecera del Menu' 
-        txt += ENE + f'\t • Si None, no lleva cabecera'
-        txt += ENE + f'[{Fore.GREEN}pad_x{Fore.RESET}](int)::: Espacio entre el final del caracter más a la derecha y el marco derecho del XindeX'
-
-        txt += ENE + f"""{Fore.YELLOW}
-■ CONSEJO: COPIA , PEGA Y ADAPTA EL CODIGO VERDE A TUS NECESIDADES{Fore.RESET}"""
-        
-        txt += ENE + f""" {Fore.GREEN}
-
-# 0 ■ ■ ■ ■ CREO UN ARCHIVO over_main.py y escribo en él el bloque de código siguiente 
-#           para crear un XindeX básico. 
-from XindeX.classXindeX import Over_Main       
-from XindeX.dato_seguro import Sdata  # ■ (OPCIONAL PERO RECOMENDADO) Para pedir datos Seguros al usuario .
-    
-# 1 ■ ■ ■ ■ CREO LOS MENUS Y SUS FUNCIONES ASOCIADAS 
-Menu1 = The_X_Men.addX(titulo='menu_principal', padre=None , ipadre=None, 
-                lst_items = [ 
-                    ("Tema 1" , func_tema_1) ,
-                    ("Tema 2" , func_tema_2) , 
-                    ("Tema 3" , None) , 
-                    ("Tema 4" , None), 
-                    ("Tema 5" , func_tema_5) , 
-                ])
-
-# 2 ■ ■ ■ ■ Creo un sub-menu dentro del menu_principal desde 'Tema 2'
-The_X_Men.addX( titulo='sub_menu_1', padre='menu_principal' , ipadre='Tema 2' , 
-                lst_items = [ 
-                ("KNN", func_knn) , 
-                ("SVM", func_svm) , 
-                ("StandarSacale", None) , 
-                ])    
-
-# 3 ■ ■ ■ ■  LLAMO A MYSTYCA PARA VISUALIZAR EL MENU 
-retorno = The_X_Men.mystyca( titulo='menu_principal', head_datapush  = " Formularios DVD " , pad_x=5 )
-{Fore.RESET}"""
-        
-        txt += ENE + """ 
-# 4 ■■■■■ RETORNO DE MYSTYCA (Opcional)
-print(f"::: T H E   E N D  en MAIN() ::: '{'retorno if retorno else 'no retorno'} ")
-""" 
-        
-        txt += ENE + f"""{Fore.LIGHTCYAN_EX}
-... y luego tienes que definir las funciones en este mismo archivo o importarlas
-
-• Si quieres usar el indice como motor de ejecución puedes usar un archivo de funciones aparte 
-  ( para tener el código más limpio ).
-• Si es un indice para realizar pruebas sobre clases puedes escribir las funciones en este mismo archivo 
-  ( para mantener el orquestador centralizado en un mismo sitio ).
-POR EJEMPLO: Si quiero usar un archivo de funciones aparte:
-{Fore.RESET}"""
-
-        txt += ENE + f""" {Fore.GREEN} 
-import archivo_funciones as af 
-The_X_Men.addX( titulo='fam', padre='menu_principal'   , ipadre='Tema 2' , 
-                lst_items = [ 
-                ("KNN", af.funcion_knn) , 
-                ("SVM", af.funcion_svm) , 
-                ("StandarSacale", None) , 
-                ])    
-
-{Fore.RESET}"""
-
-
-        print(txt)
+        """Muestra la ayuda original. Ejemplo: Over_Main.ayuda_funciones()."""
+        return VistaTerminal.ayuda_funciones()
 

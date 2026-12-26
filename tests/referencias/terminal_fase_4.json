@@ -1,0 +1,877 @@
+{
+  "principal_a": {
+    "salida": "■ MENU: Principal\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  Prueba de terminal                                        █\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  a. Grupo                                                  █\n█      a.1. Uno                                              █\n█      a.2. Dos                                              █\n█  b. Libre                                                  █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n█  Salir <<<  |  Help-Exec ?  |  Repeat  <  |  Info  ??      █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n",
+    "prompts": [
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ "
+    ],
+    "matriz": [
+      [
+        "",
+        "a",
+        ".",
+        " ",
+        "Grupo",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "    ",
+        "a.1",
+        ".",
+        " ",
+        "Uno",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "    ",
+        "a.2",
+        ".",
+        " ",
+        "Dos",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "b",
+        ".",
+        " ",
+        "Libre",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "indices": [
+      "a",
+      "a.1",
+      "a.2",
+      "b"
+    ],
+    "ancho": 12,
+    "ejecuciones": [],
+    "retorno": true
+  },
+  "principal_A": {
+    "salida": "■ MENU: Principal\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  A. Grupo                                                  █\n█      A.1. Uno                                              █\n█      A.2. Dos                                              █\n█  B. Libre                                                  █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n█  Salir <<<  |  Help-Exec ?  |  Repeat  <  |  Info  ??      █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n",
+    "prompts": [
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ "
+    ],
+    "matriz": [
+      [
+        "",
+        "A",
+        ".",
+        " ",
+        "Grupo",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "    ",
+        "A.1",
+        ".",
+        " ",
+        "Uno",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "    ",
+        "A.2",
+        ".",
+        " ",
+        "Dos",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "B",
+        ".",
+        " ",
+        "Libre",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "indices": [
+      "A",
+      "A.1",
+      "A.2",
+      "B"
+    ],
+    "ancho": 12,
+    "ejecuciones": [],
+    "retorno": true
+  },
+  "principal_1": {
+    "salida": "■ MENU: Principal\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  Primera                                                   █\n█  Segunda                                                   █\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  1. Grupo                                                  █\n█      1.1. Uno                                              █\n█      1.2. Dos                                              █\n█  2. Libre                                                  █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n█  Salir <<<  |  Help-Exec ?  |  Repeat  <  |  Info  ??      █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n",
+    "prompts": [
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ "
+    ],
+    "matriz": [
+      [
+        "",
+        "1",
+        ".",
+        " ",
+        "Grupo",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "    ",
+        "1.1",
+        ".",
+        " ",
+        "Uno",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "    ",
+        "1.2",
+        ".",
+        " ",
+        "Dos",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "2",
+        ".",
+        " ",
+        "Libre",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "indices": [
+      "1",
+      "1.1",
+      "1.2",
+      "2"
+    ],
+    "ancho": 12,
+    "ejecuciones": [],
+    "retorno": true
+  },
+  "definiciones_todos": {
+    "salida": "■ MENU: Principal\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  Prueba de terminal                                        █\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  a. Grupo                                                  █\n█      a.1. Uno                                              █\n█      a.2. Dos                                              █\n█  b. Libre                                                  █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n█  Salir <<<  |  Help-Exec ?  |  Repeat  <  |  Info  ??      █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  Prueba de terminal       |  Se ejecutan Padres(D) e Hijos(X)     █\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  a. Grupo             (D)    (grupo)                              █\n█      a.1. Uno         (X)    (uno)                                █\n█      a.2. Dos         (X)    (dos)                                █\n█  b. Libre             (X)    (libre)                              █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n█  Salir <<<  |  Help-Exec ?  |  Repeat  <  |  Info  ??             █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n",
+    "prompts": [
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ ",
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ "
+    ],
+    "matriz": [
+      [
+        "",
+        "a",
+        ".",
+        " ",
+        "Grupo",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "    ",
+        "a.1",
+        ".",
+        " ",
+        "Uno",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "    ",
+        "a.2",
+        ".",
+        " ",
+        "Dos",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "b",
+        ".",
+        " ",
+        "Libre",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "indices": [
+      "a",
+      "a.1",
+      "a.2",
+      "b"
+    ],
+    "ancho": 12,
+    "ejecuciones": [],
+    "retorno": true
+  },
+  "definiciones_hijos": {
+    "salida": "■ MENU: Principal\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  Prueba de terminal                                        █\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  a. Grupo                                                  █\n█      a.1. Uno                                              █\n█      a.2. Dos                                              █\n█  b. Libre                                                  █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n█  Salir <<<  |  Help-Exec ?  |  Repeat  <  |  Info  ??      █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  Prueba de terminal       |  Sólo se ejecutan los Hijos(X)     █\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  a. Grupo             (-)    (grupo)                           █\n█      a.1. Uno         (X)    (uno)                             █\n█      a.2. Dos         (X)    (dos)                             █\n█  b. Libre             (X)    (libre)                           █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n█  Salir <<<  |  Help-Exec ?  |  Repeat  <  |  Info  ??          █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  Prueba de terminal       |  Se ejecutan Padres(D) e Hijos(X)     █\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  a. Grupo             (D)    (grupo)                              █\n█      a.1. Uno         (X)    (uno)                                █\n█      a.2. Dos         (X)    (dos)                                █\n█  b. Libre             (X)    (libre)                              █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n█  Salir <<<  |  Help-Exec ?  |  Repeat  <  |  Info  ??             █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n",
+    "prompts": [
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ ",
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ ",
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ ",
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ "
+    ],
+    "matriz": [
+      [
+        "",
+        "a",
+        ".",
+        " ",
+        "Grupo",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "    ",
+        "a.1",
+        ".",
+        " ",
+        "Uno",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "    ",
+        "a.2",
+        ".",
+        " ",
+        "Dos",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "b",
+        ".",
+        " ",
+        "Libre",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "indices": [
+      "a",
+      "a.1",
+      "a.2",
+      "b"
+    ],
+    "ancho": 12,
+    "ejecuciones": [],
+    "retorno": true
+  },
+  "repetir": {
+    "salida": "■ MENU: Principal\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  Prueba de terminal                                        █\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  a. Grupo                                                  █\n█      a.1. Uno                                              █\n█      a.2. Dos                                              █\n█  b. Libre                                                  █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n█  Salir <<<  |  Help-Exec ?  |  Repeat  <  |  Info  ??      █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  Prueba de terminal                                        █\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  a. Grupo                                                  █\n█      a.1. Uno                                              █\n█      a.2. Dos                                              █\n█  b. Libre                                                  █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n█  Salir <<<  |  Help-Exec ?  |  Repeat  <  |  Info  ??      █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n",
+    "prompts": [
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ ",
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ "
+    ],
+    "matriz": [
+      [
+        "",
+        "a",
+        ".",
+        " ",
+        "Grupo",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "    ",
+        "a.1",
+        ".",
+        " ",
+        "Uno",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "    ",
+        "a.2",
+        ".",
+        " ",
+        "Dos",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "b",
+        ".",
+        " ",
+        "Libre",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "indices": [
+      "a",
+      "a.1",
+      "a.2",
+      "b"
+    ],
+    "ancho": 12,
+    "ejecuciones": [],
+    "retorno": true
+  },
+  "filtros": {
+    "salida": "■ MENU: Principal\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  Prueba de terminal                                        █\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  a. Grupo                                                  █\n█      a.1. Uno                                              █\n█      a.2. Dos                                              █\n█  b. Libre                                                  █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n█  Salir <<<  |  Help-Exec ?  |  Repeat  <  |  Info  ??      █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  Prueba de terminal                                        █\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  a. Grupo          (D)   (grupo)                           █\n█      a.1. Uno      (X)   (uno)                             █\n█      a.2. Dos      (X)   (dos)                             █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n█  Salir <<<  |  Help-Exec ?  |  Repeat  <  |  Info  ??      █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  Prueba de terminal                                        █\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█      a.1. Uno      (X)   (uno)                             █\n█      a.2. Dos      (X)   (dos)                             █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n█  Salir <<<  |  Help-Exec ?  |  Repeat  <  |  Info  ??      █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  Prueba de terminal                                        █\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█      a.1. Uno      (X)   (uno)                             █\n█      a.2. Dos      (X)   (dos)                             █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n█  Salir <<<  |  Help-Exec ?  |  Repeat  <  |  Info  ??      █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n",
+    "prompts": [
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ ",
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ ",
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ ",
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ "
+    ],
+    "matriz": [
+      [
+        "",
+        "a",
+        ".",
+        " ",
+        "Grupo",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "    ",
+        "a.1",
+        ".",
+        " ",
+        "Uno",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "    ",
+        "a.2",
+        ".",
+        " ",
+        "Dos",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "b",
+        ".",
+        " ",
+        "Libre",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "indices": [
+      "a",
+      "a.1",
+      "a.2",
+      "b"
+    ],
+    "ancho": 12,
+    "ejecuciones": [],
+    "retorno": true
+  },
+  "busquedas": {
+    "salida": "■ MENU: Principal\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  Prueba de terminal                                        █\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  a. Grupo                                                  █\n█      a.1. Uno                                              █\n█      a.2. Dos                                              █\n█  b. Libre                                                  █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n█  Salir <<<  |  Help-Exec ?  |  Repeat  <  |  Info  ??      █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  Resultados de Búsqueda: 'uno'                             █\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  a.1. Uno                                                  █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n█  Salir <<<  |  Help-Exec ?  |  Repeat  <  |  Info  ??      █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n\n🔍 Búsqueda completada. 1 resultado(s) encontrado(s).\n",
+    "prompts": [
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ ",
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ "
+    ],
+    "matriz": [
+      [
+        "",
+        "a",
+        ".",
+        " ",
+        "Grupo",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "    ",
+        "a.1",
+        ".",
+        " ",
+        "Uno",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "    ",
+        "a.2",
+        ".",
+        " ",
+        "Dos",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "b",
+        ".",
+        " ",
+        "Libre",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "indices": [
+      "a",
+      "a.1",
+      "a.2",
+      "b"
+    ],
+    "ancho": 12,
+    "ejecuciones": [],
+    "retorno": true
+  },
+  "ayudas": {
+    "salida": "■ MENU: Principal\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  Prueba de terminal                                        █\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  a. Grupo                                                  █\n█      a.1. Uno                                              █\n█      a.2. Dos                                              █\n█  b. Libre                                                  █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n█  Salir <<<  |  Help-Exec ?  |  Repeat  <  |  Info  ??      █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n   _               _         __  __  _             _        __  __\n  /_\\ _  _ _  _ __| |__ _    \\ \\/ / (_)  _ _    __| |  ___  \\ \\/ /\n / _ \\ || | || / _` / _` |    >  <  | | | ' \\  / _` | / -_)  >  < \n/_/ \\_\\_, |\\_,_\\__,_\\__,_|   /_/\\_\\ |_| |_||_| \\__,_| \\___| /_/\\_\\\n      |__/                                                        \n\n■ ■ ■ ■ ■ ■ ■ ■ Clase XindeX\n<<<\t SALIR\n?\t Muestra el MENU de DEFINICION(la Funcion que se Ejecuta en cada Item) \n\t También muestra el modo de ejecución (En el Head):\n\t   • Todos se ejecutan  (Exec All)\n\t   • Solo se ejecutan los hijos (Mode Directory)\n<\t Limpia la terminal e imprime el Indice\n??\t Muestra la ayuda de las Acciones sobre el Indice(éste menu)\nhelp\t Muestra la ayuda sobre los parámetros para la clase XindeX / Over_Main.\n\t la clase XindeX/Over_Main.\n#\t Switch al modo de ejecución(padres + hijos ó sólo hijos)\n@\t Cambia el estilo del Menu(default/franky/moderno/vacio/...)\n$\t Cambia el Color del Marco(red/lred/gray/cyan/yellow/...)\n\n■ ■ ■ ■ ■ ■ ■ ■ Clase Over-Main\n=a1\t Modo LIKE , Muestra todo lo que empieza por a.1 !!\n\t ATENCION: Muestra el menu filtrado pero admite cualquier entrada al menu. \n=a.1\t ERROR :::: NO muestra nada  pq hay que Ponerlo SIN PUNTO (a1)\n\n5-12\t Muestra el Menu desde la fila 1 hasta la fila 5 (ambas incluidas)\n\n**b\t Modo Sub-Menu . MUESTRA EL MENU SI b ES PADRE (DIRECTORY)\n\t ATENCION: Genera otro nuevo menu y re-ordena los indices. Se sale con <<< \n**a1\t ERROR :::: No está permitido SI  a.1 es HIJO. \n\n=>b11\t LANZA Un PROCESO En Modo INDEPENDIENTE del Proceso PPAL. Si el P\n=>a\t ERROR :::: No Se ejecuta pq [a] es PADRE (DIRECTORY) si b_mode_all=False\n\t Sin Sin embargo si b_mode_all=True, y tiene asignada una funcion, se ejecuta como Background.\n\n[c12]\t LANZA Un PROCESO En Modo DEPENDIENTE (DEMONIO) DEL PROGRAMA PPAL.\n\t Cuando el PPal Acaba, el demonio acaba abruptamente tb.\n[a]\t ERROR :::: No Se ejecuta pq [a] es PADRE (DIRECTORY) SI b_mode_all=False. \n\t Sin embargo si b_mode_all=True, y tiene asignada una funcion, se ejecuta como Demonio.\n\nlist\t Imprime la LISTA DE PROCESOS (con PID)\nlistar\t Imprime la LISTA DE PROCESOS (con PID)\nkill 886\tDetiene el Proceso ( ■ 886 ) Si Existe\nstop 886\tDetiene el Proceso ( ■ 886 ) Si Existe\n   _               _        ___             _                 \n  /_\\ _  _ _  _ __| |__ _  | __|  _ _ _  __(_)___ _ _  ___ ___\n / _ \\ || | || / _` / _` | | _| || | ' \\/ _| / _ \\ ' \\/ -_|_-<\n/_/ \\_\\_, |\\_,_\\__,_\\__,_| |_| \\_,_|_||_\\__|_\\___/_||_\\___/__/\n      |__/                                                    \n__  ___         _    __  __\n\\ \\/ (_)_ _  __| |___\\ \\/ /\n >  <| | ' \\/ _` / -_)>  < \n/_/\\_\\_|_||_\\__,_\\___/_/\\_\\\n                           \n\n\n■ ■ ■ ■ ■  Imports Usados \nfrom classXindeX import XindeX\nfrom classXindeX import Over_Main\nfrom XindeX.dato_seguro import Sdata\n\n■■■■■■■■■■■■■ PARAMETROS Over_Main\nThe_X_Men = Over_Main(tipo_index = a,b_mode_all = True, b_loop = True )\n\n[tipo_index] (str) ► Tipo de XindeX a crear, puede ser:\n\t • Numerico(byDef): 1\n\t • Alfabetico Min: a\n\t • Alfabetico May: A\n\t • Mixto May: A1, 1A\n\t • Mixto Min: a1, 1a\n[b_mode_all] (bool)\n\t • True: (byDef) Solo se ejecutan los terminales que son hijos de un padre. (DIRECTORY)\n\t • False: Se ejecutan tanto directorios como hijos.\n[b_loop] (bool)        \n\t • True: (byDef) Ejecuta Items del XindeX y solo sale por <<<\n\t • False: Solo ejecutamos una vez y retorna respuesta\n\n■■■■■■■■■■■■■ PARAMETROS AddX\nThe_X_Men.addX( titulo = sub-Xindex, padre = Menu1, ipadre = Info XindeX, lst_items = [ (item_1, func_1), (item_n, func_n) ])\n\ntitulo(str)::: Nombre e identificador Principal del menu.\npadre(str)::: Indice en el padre donde se añade el nuevo menu.\n\t • Puede ser una posicion (entero) o el nombre del menu(str).\n\t • Tb puede ser None en caso de un menu sin padre o Principal.\nlst_items(list[tuple]):::  Par nombre del item - funcion asociada.\n\n■■■■■■■■■■■■■ PARAMETROS Mystyca\nretorno = The_X_Men.mystyca( titulo = Menu1, head_datapush = XINDEX - OVER-MAIN,pad_x = 50 )\n\n[titulo](str)\n\t • nombre / Id del Menu Añadido( con addX ) y Configurado (con padre e ipadre). \n\t • Tb puede ser None en caso de un menu sin padre o Principal.\n[head_datapush](str)\n\t • Texto cabecera del Menu\n\t • Si None, no lleva cabecera\n[pad_x](int)::: Espacio entre el final del caracter más a la derecha y el marco derecho del XindeX\n\n■ CONSEJO: COPIA , PEGA Y ADAPTA EL CODIGO VERDE A TUS NECESIDADES\n \n\n# 0 ■ ■ ■ ■ CREO UN ARCHIVO over_main.py y escribo en él el bloque de código siguiente \n#           para crear un XindeX básico. \nfrom XindeX.classXindeX import Over_Main       \nfrom XindeX.dato_seguro import Sdata  # ■ (OPCIONAL PERO RECOMENDADO) Para pedir datos Seguros al usuario .\n    \n# 1 ■ ■ ■ ■ CREO LOS MENUS Y SUS FUNCIONES ASOCIADAS \nMenu1 = The_X_Men.addX(titulo='menu_principal', padre=None , ipadre=None, \n                lst_items = [ \n                    (\"Tema 1\" , func_tema_1) ,\n                    (\"Tema 2\" , func_tema_2) , \n                    (\"Tema 3\" , None) , \n                    (\"Tema 4\" , None), \n                    (\"Tema 5\" , func_tema_5) , \n                ])\n\n# 2 ■ ■ ■ ■ Creo un sub-menu dentro del menu_principal desde 'Tema 2'\nThe_X_Men.addX( titulo='sub_menu_1', padre='menu_principal' , ipadre='Tema 2' , \n                lst_items = [ \n                (\"KNN\", func_knn) , \n                (\"SVM\", func_svm) , \n                (\"StandarSacale\", None) , \n                ])    \n\n# 3 ■ ■ ■ ■  LLAMO A MYSTYCA PARA VISUALIZAR EL MENU \nretorno = The_X_Men.mystyca( titulo='menu_principal', head_datapush  = \" Formularios DVD \" , pad_x=5 )\n\n \n# 4 ■■■■■ RETORNO DE MYSTYCA (Opcional)\nprint(f\"::: T H E   E N D  en MAIN() ::: '{'retorno if retorno else 'no retorno'} \")\n\n\n... y luego tienes que definir las funciones en este mismo archivo o importarlas\n\n• Si quieres usar el indice como motor de ejecución puedes usar un archivo de funciones aparte \n  ( para tener el código más limpio ).\n• Si es un indice para realizar pruebas sobre clases puedes escribir las funciones en este mismo archivo \n  ( para mantener el orquestador centralizado en un mismo sitio ).\nPOR EJEMPLO: Si quiero usar un archivo de funciones aparte:\n\n  \nimport archivo_funciones as af \nThe_X_Men.addX( titulo='fam', padre='menu_principal'   , ipadre='Tema 2' , \n                lst_items = [ \n                (\"KNN\", af.funcion_knn) , \n                (\"SVM\", af.funcion_svm) , \n                (\"StandarSacale\", None) , \n                ])    \n\n\n",
+    "prompts": [
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ ",
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ ",
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ "
+    ],
+    "matriz": [
+      [
+        "",
+        "a",
+        ".",
+        " ",
+        "Grupo",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "    ",
+        "a.1",
+        ".",
+        " ",
+        "Uno",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "    ",
+        "a.2",
+        ".",
+        " ",
+        "Dos",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "b",
+        ".",
+        " ",
+        "Libre",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "indices": [
+      "a",
+      "a.1",
+      "a.2",
+      "b"
+    ],
+    "ancho": 12,
+    "ejecuciones": [],
+    "retorno": true
+  },
+  "estilo_color": {
+    "salida": "■ MENU: Principal\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  Prueba de terminal                                        █\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  a. Grupo                                                  █\n█      a.1. Uno                                              █\n█      a.2. Dos                                              █\n█  b. Libre                                                  █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n█  Salir <<<  |  Help-Exec ?  |  Repeat  <  |  Info  ??      █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n::: Estilo Marco cambiado a doble ::: \nColor  cambiado correctamente \nColor  cambiado correctamente \n════════════════════════════════════════════════════════════════\n║  Prueba de terminal                                          ║\n════════════════════════════════════════════════════════════════\n║  a. Grupo                                                    ║\n║      a.1. Uno                                                ║\n║      a.2. Dos                                                ║\n║  b. Libre                                                    ║\n════════════════════════════════════════════════════════════════\n║  Salir <<<  |  Help-Exec ?  |  Repeat  <  |  Info  ??        ║\n════════════════════════════════════════════════════════════════\n::: Color Marco cambiado a lcyan ::: \n════════════════════════════════════════════════════════════════\n║  Prueba de terminal                                          ║\n════════════════════════════════════════════════════════════════\n║  a. Grupo                                                    ║\n║      a.1. Uno                                                ║\n║      a.2. Dos                                                ║\n║  b. Libre                                                    ║\n════════════════════════════════════════════════════════════════\n║  Salir <<<  |  Help-Exec ?  |  Repeat  <  |  Info  ??        ║\n════════════════════════════════════════════════════════════════\n═══════════════════════════════════════════════════════════════════════\n║  Prueba de terminal       |  Se ejecutan Padres(D) e Hijos(X)       ║\n═══════════════════════════════════════════════════════════════════════\n║  a. Grupo             (D)    (grupo)                                ║\n║      a.1. Uno         (X)    (uno)                                  ║\n║      a.2. Dos         (X)    (dos)                                  ║\n║  b. Libre             (X)    (libre)                                ║\n═══════════════════════════════════════════════════════════════════════\n║  Salir <<<  |  Help-Exec ?  |  Repeat  <  |  Info  ??               ║\n═══════════════════════════════════════════════════════════════════════\n",
+    "prompts": [
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ ",
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ ",
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ ",
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ ",
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ "
+    ],
+    "matriz": [
+      [
+        "",
+        "a",
+        ".",
+        " ",
+        "Grupo",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "    ",
+        "a.1",
+        ".",
+        " ",
+        "Uno",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "    ",
+        "a.2",
+        ".",
+        " ",
+        "Dos",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "b",
+        ".",
+        " ",
+        "Libre",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "indices": [
+      "a",
+      "a.1",
+      "a.2",
+      "b"
+    ],
+    "ancho": 12,
+    "ejecuciones": [],
+    "retorno": true
+  },
+  "cancelar_estilo_color": {
+    "salida": "■ MENU: Principal\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  Prueba de terminal                                        █\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  a. Grupo                                                  █\n█      a.1. Uno                                              █\n█      a.2. Dos                                              █\n█  b. Libre                                                  █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n█  Salir <<<  |  Help-Exec ?  |  Repeat  <  |  Info  ??      █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n",
+    "prompts": [
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ ",
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ ",
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ "
+    ],
+    "matriz": [
+      [
+        "",
+        "a",
+        ".",
+        " ",
+        "Grupo",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "    ",
+        "a.1",
+        ".",
+        " ",
+        "Uno",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "    ",
+        "a.2",
+        ".",
+        " ",
+        "Dos",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "b",
+        ".",
+        " ",
+        "Libre",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "indices": [
+      "a",
+      "a.1",
+      "a.2",
+      "b"
+    ],
+    "ancho": 12,
+    "ejecuciones": [],
+    "retorno": true
+  },
+  "submenus": {
+    "salida": "■ MENU: Principal\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  Prueba de terminal                                        █\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  a. Grupo                                                  █\n█      a.1. Uno                                              █\n█      a.2. Dos                                              █\n█  b. Libre                                                  █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n█  Salir <<<  |  Help-Exec ?  |  Repeat  <  |  Info  ??      █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n■ MENU: Hijo\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  Hijo                                                      █\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  a. Uno                                                    █\n█  b. Dos                                                    █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n█  Salir <<<  |  Help-Exec ?  |  Repeat  <  |  Info  ??      █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  Hijo       |  Se ejecutan Padres(D) e Hijos(X)            █\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  a. Uno         (X)    (uno)                               █\n█  b. Dos         (X)    (dos)                               █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n█  Salir <<<  |  Help-Exec ?  |  Repeat  <  |  Info  ??      █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  Prueba de terminal                                        █\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  a. Grupo                                                  █\n█      a.1. Uno                                              █\n█      a.2. Dos                                              █\n█  b. Libre                                                  █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n█  Salir <<<  |  Help-Exec ?  |  Repeat  <  |  Info  ??      █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  Prueba de terminal                                        █\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  a. Grupo                                                  █\n█      a.1. Uno                                              █\n█      a.2. Dos                                              █\n█  b. Libre                                                  █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n█  Salir <<<  |  Help-Exec ?  |  Repeat  <  |  Info  ??      █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n",
+    "prompts": [
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ ",
+      "■ \u001b[92m(Hijo)\u001b[0m INTRO___ ",
+      "■ \u001b[92m(Hijo)\u001b[0m INTRO___ ",
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ ",
+      "■ \u001b[92m(Principal)\u001b[0m INTRO___ "
+    ],
+    "matriz": [
+      [
+        "",
+        "a",
+        ".",
+        " ",
+        "Grupo",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "    ",
+        "a.1",
+        ".",
+        " ",
+        "Uno",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "    ",
+        "a.2",
+        ".",
+        " ",
+        "Dos",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "b",
+        ".",
+        " ",
+        "Libre",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "indices": [
+      "a",
+      "a.1",
+      "a.2",
+      "b"
+    ],
+    "ancho": 12,
+    "ejecuciones": [],
+    "retorno": true
+  },
+  "ruta": {
+    "salida": "■ MENU: Principal\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  Prueba de terminal                                        █\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  a. Grupo                                                  █\n█      a.1. Uno                                              █\n█      a.2. Dos                                              █\n█  b. Libre                                                  █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n█  Salir <<<  |  Help-Exec ?  |  Repeat  <  |  Info  ??      █\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n",
+    "prompts": [
+      "■ (Asignaturas) (Ciencias) \u001b[92m(IA)\u001b[0m INTRO___ "
+    ],
+    "matriz": [
+      [
+        "",
+        "a",
+        ".",
+        " ",
+        "Grupo",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "    ",
+        "a.1",
+        ".",
+        " ",
+        "Uno",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "    ",
+        "a.2",
+        ".",
+        " ",
+        "Dos",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "b",
+        ".",
+        " ",
+        "Libre",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "indices": [
+      "a",
+      "a.1",
+      "a.2",
+      "b"
+    ],
+    "ancho": 12,
+    "ejecuciones": [],
+    "retorno": true
+  },
+  "xindex_base": {
+    "salida": "■ MENU: Principal\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  Prueba de terminal\u001b[0m                                                     \u001b[0m█\n▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n█  a. Grupo    \u001b[0m                                                           \u001b[0m█\n█      a.1. Uno\u001b[0m                                                           \u001b[0m█\n█      a.2. Dos\u001b[0m                                                           \u001b[0m█\n█  b. Libre    \u001b[0m                                                           \u001b[0m█\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n█  Salir \"<<<\"  ||  Help-Exec \"?\"  ||  Repeat  \"<\"   || (Info)  \"??\" \u001b[0m     \u001b[0m█\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n",
+    "prompts": [
+      "Intro Opcion "
+    ],
+    "matriz": [
+      [
+        "",
+        "a",
+        ".",
+        " ",
+        "Grupo",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "    ",
+        "a.1",
+        ".",
+        " ",
+        "Uno",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "    ",
+        "a.2",
+        ".",
+        " ",
+        "Dos",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "b",
+        ".",
+        " ",
+        "Libre",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "indices": [
+      "a",
+      "a.1",
+      "a.2",
+      "b"
+    ],
+    "ancho": 12,
+    "ejecuciones": [],
+    "retorno": true
+  }
+}

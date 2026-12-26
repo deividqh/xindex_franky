@@ -4,6 +4,8 @@ Este módulo se ocupa únicamente de hablar con el usuario por consola.
 La validación y la transformación de los datos siguen perteneciendo a Sdata.
 """
 
+from colorama import Fore, Style
+
 from .sdata import PETICION_ABORTADA, SIN_VALOR_POR_DEFECTO, Sdata
 
 
@@ -17,12 +19,21 @@ def pedir_dato(key_dict:str, tipo=str, msg_entrada='Intro... ',
     nombre_tipo = _nombre_tipo(tipo_normalizado)
     es_obligatorio = obligatorio if obligatorio is not None else not permite_nulo
     mensaje_nulo = 'NOT NULL' if es_obligatorio else 'NULL'
-    aviso_cancelar = ' - [ <<< PARA CANCELAR ]' if es_obligatorio else ''
+    gris = Fore.LIGHTBLACK_EX
+    reset = Style.RESET_ALL
+    color_nulo = Fore.LIGHTYELLOW_EX if es_obligatorio else Fore.LIGHTGREEN_EX
+    aviso_cancelar = (
+        f'{gris}[ {Fore.LIGHTRED_EX}<<< ABORT{reset}{gris} ]{reset}'
+        if es_obligatorio else ''
+    )
 
     while True:
         entrada = input(
-            f'K[ {key_dict} ] - {mensaje}{aviso_cancelar}  - '
-            f'( {nombre_tipo} - {mensaje_nulo} )..... '
+            f'{reset}{aviso_cancelar}{gris} - {reset}'
+            f'{Style.BRIGHT}{Fore.LIGHTWHITE_EX}{mensaje}{reset}'
+            f'{gris}  - ( {reset}{Fore.YELLOW}{nombre_tipo}{reset}'
+            f'{gris} - {reset}{color_nulo}{mensaje_nulo}{reset}'
+            f'{gris} ) ____ {reset}'
         )
 
         if es_obligatorio and entrada.strip() == '<<<':
@@ -62,7 +73,7 @@ def _nombre_tipo(tipo):
 def _crear_mensaje(msg_entrada, tipo):
     """Prepara el texto visible sin intervenir en la validación."""
     if tipo == 'BETWEEN':
-        return f'Elige Entre: [ {msg_entrada} ]'
+        return f'ELIGE ENTRE: {msg_entrada} '
     return msg_entrada
 
 

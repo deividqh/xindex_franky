@@ -1,11 +1,11 @@
-[Asignaturas]
+[Asignaturas] AS ASIG
 Humanidades    				>>> [Humanidades]
 Ciencias       				>>> [Ciencias]
 
-[Humanidades]
+[Humanidades]   AS HUM
 Historia       				>>> funcion_historia
     Historia Medieval
-        Alta Edad Media             >>> alta
+        Alta Edad Media             >>> alta edad
         Baja Edad Media             >>> baja
     Guerra Mundial
         Primera Guerra Mundial      >>> mundial
@@ -15,7 +15,7 @@ Geografia de España
     Rios de España                  >>> rios
     Sistemas Montañosos             >>> sistemas
 
-[Ciencias]
+[Ciencias] AS CI
 Matematicas
     Teorema de Pitagoras            >>> pitagoras
     Teorema de Tales                >>> tales
